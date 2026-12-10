@@ -12,14 +12,27 @@ const ADMIN_EMAIL = "vditvemissora@gmail.com";
 const DEVICE_TRIAL_FLAG_KEY = "orcamentos_device_trial_used_v1";
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
+const PLAN_LABELS = {
+  semanal: { name: "Plano Semanal", suffix: "/semana" },
+  mensal: { name: "Plano Mensal", suffix: "/mês" },
+  anual: { name: "Plano Anual", suffix: "/ano" },
+  vitalicio: { name: "Plano Vitalício", suffix: " pagamento único" }
+};
+
 const DEFAULT_SITE_CONFIG = {
   title: "Orçamentos no balcão, controle de clientes e recibos em segundos.",
   subtitle: "Abandone o caderno e as contas na calculadora. Atenda vários clientes ao mesmo tempo pelo celular ou computador, aplique promoções com um clique e envie o pedido pronto no WhatsApp.",
-  normalPrice: "49,90",
-  promoPrice: "29,90",
-  promoText: "Oferta Especial de Lançamento • Garanta o desconto antes que encerre!",
   whatsapp: "5531999999999",
-  promoActive: false
+  promoActive: false,
+  promoText: "Oferta Especial em Todos os Planos • Garanta seu desconto antes que encerre!",
+  normalPriceSemanal: "19,90",
+  promoPriceSemanal: "9,90",
+  normalPriceMensal: "49,90",
+  promoPriceMensal: "29,90",
+  normalPriceAnual: "399,90",
+  promoPriceAnual: "249,90",
+  normalPriceVitalicio: "799,90",
+  promoPriceVitalicio: "499,90"
 };
 
 const firebaseConfig = {
@@ -114,15 +127,26 @@ function renderStarsVisual(rating) {
   return "★".repeat(n) + "☆".repeat(5 - n);
 }
 
-// ================= CONFIGURAÇÕES DO SITE (ADMIN + DIRTY STATE + MODAL 3 OPÇÕES) =================
+// ================= CONFIGURAÇÕES DO SITE (ADMIN + TODOS OS PLANOS + DIRTY STATE) =================
 function populateAdminConfigInputs(cfg) {
   document.getElementById("cfgTitle").value = cfg.title ?? DEFAULT_SITE_CONFIG.title;
   document.getElementById("cfgSubtitle").value = cfg.subtitle ?? DEFAULT_SITE_CONFIG.subtitle;
-  document.getElementById("cfgNormalPrice").value = cfg.normalPrice ?? DEFAULT_SITE_CONFIG.normalPrice;
-  document.getElementById("cfgPromoPrice").value = cfg.promoPrice ?? DEFAULT_SITE_CONFIG.promoPrice;
   document.getElementById("cfgWhatsapp").value = cfg.whatsapp ?? DEFAULT_SITE_CONFIG.whatsapp;
   document.getElementById("cfgPromoActive").checked = Boolean(cfg.promoActive);
   document.getElementById("cfgPromoText").value = cfg.promoText ?? DEFAULT_SITE_CONFIG.promoText;
+
+  document.getElementById("cfgNormalPriceSemanal").value = cfg.normalPriceSemanal ?? DEFAULT_SITE_CONFIG.normalPriceSemanal;
+  document.getElementById("cfgPromoPriceSemanal").value = cfg.promoPriceSemanal ?? DEFAULT_SITE_CONFIG.promoPriceSemanal;
+
+  document.getElementById("cfgNormalPriceMensal").value = cfg.normalPriceMensal ?? cfg.normalPrice ?? DEFAULT_SITE_CONFIG.normalPriceMensal;
+  document.getElementById("cfgPromoPriceMensal").value = cfg.promoPriceMensal ?? cfg.promoPrice ?? DEFAULT_SITE_CONFIG.promoPriceMensal;
+
+  document.getElementById("cfgNormalPriceAnual").value = cfg.normalPriceAnual ?? DEFAULT_SITE_CONFIG.normalPriceAnual;
+  document.getElementById("cfgPromoPriceAnual").value = cfg.promoPriceAnual ?? DEFAULT_SITE_CONFIG.promoPriceAnual;
+
+  document.getElementById("cfgNormalPriceVitalicio").value = cfg.normalPriceVitalicio ?? DEFAULT_SITE_CONFIG.normalPriceVitalicio;
+  document.getElementById("cfgPromoPriceVitalicio").value = cfg.promoPriceVitalicio ?? DEFAULT_SITE_CONFIG.promoPriceVitalicio;
+
   document.getElementById("adminPromoSwitchBox").classList.toggle("active", Boolean(cfg.promoActive));
   setDirtyState(false);
 }
@@ -140,35 +164,51 @@ function setDirtyState(dirty) {
   }
 }
 
+function getPlanPricing(cfg, planKey) {
+  const cap = planKey.charAt(0).toUpperCase() + planKey.slice(1);
+  const normal = cfg[`normalPrice${cap}`] || (planKey === "mensal" && cfg.normalPrice) || DEFAULT_SITE_CONFIG[`normalPrice${cap}`];
+  const promo = cfg[`promoPrice${cap}`] || (planKey === "mensal" && cfg.promoPrice) || DEFAULT_SITE_CONFIG[`promoPrice${cap}`];
+  return { normal, promo };
+}
+
 function applySiteConfigToLanding(cfg) {
   document.getElementById("siteHeroTitle").textContent = cfg.title || DEFAULT_SITE_CONFIG.title;
   document.getElementById("siteHeroSubtitle").textContent = cfg.subtitle || DEFAULT_SITE_CONFIG.subtitle;
 
   const promoBanner = document.getElementById("sitePromoBanner");
   const promoTextEl = document.getElementById("sitePromoTextDisplay");
-  const oldPriceEl = document.getElementById("siteOldPriceDisplay");
-  const activePriceEl = document.getElementById("siteActivePriceDisplay");
-  const promoBadgeEl = document.getElementById("planPromoBadge");
-  const mensalCardEl = document.getElementById("planCard-mensal");
+  const isPromo = Boolean(cfg.promoActive);
 
-  const normalPrice = cfg.normalPrice || DEFAULT_SITE_CONFIG.normalPrice;
-  const promoPrice = cfg.promoPrice || DEFAULT_SITE_CONFIG.promoPrice;
-
-  if (cfg.promoActive) {
+  if (isPromo) {
     promoBanner.classList.add("active");
     promoTextEl.textContent = cfg.promoText || DEFAULT_SITE_CONFIG.promoText;
-    oldPriceEl.style.display = "block";
-    oldPriceEl.textContent = `De R$ ${normalPrice}`;
-    activePriceEl.innerHTML = `R$ ${promoPrice}<span style="font-size: 0.75rem; font-weight: 500;">/mês</span>`;
-    promoBadgeEl.style.display = "inline-block";
-    mensalCardEl.classList.add("has-promo");
   } else {
     promoBanner.classList.remove("active");
-    oldPriceEl.style.display = "none";
-    activePriceEl.innerHTML = `R$ ${normalPrice}<span style="font-size: 0.75rem; font-weight: 500;">/mês</span>`;
-    promoBadgeEl.style.display = "none";
-    mensalCardEl.classList.remove("has-promo");
   }
+
+  ["semanal", "mensal", "anual", "vitalicio"].forEach(planKey => {
+    const cardEl = document.getElementById(`planCard-${planKey}`);
+    const oldEl = document.getElementById(`oldPrice-${planKey}`);
+    const activeEl = document.getElementById(`activePrice-${planKey}`);
+    const badgeEl = cardEl?.querySelector(".promo-badge-plan");
+    const { normal, promo } = getPlanPricing(cfg, planKey);
+    const suffix = PLAN_LABELS[planKey].suffix;
+
+    if (!cardEl || !oldEl || !activeEl) return;
+
+    if (isPromo) {
+      oldEl.style.display = "block";
+      oldEl.textContent = `De R$ ${normal}`;
+      activeEl.innerHTML = `R$ ${promo}<span style="font-size: 0.74rem; font-weight: 500;">${suffix}</span>`;
+      if (badgeEl) badgeEl.style.display = "inline-block";
+      cardEl.classList.add("has-promo");
+    } else {
+      oldEl.style.display = "none";
+      activeEl.innerHTML = `R$ ${normal}<span style="font-size: 0.74rem; font-weight: 500;">${suffix}</span>`;
+      if (badgeEl) badgeEl.style.display = "none";
+      cardEl.classList.remove("has-promo");
+    }
+  });
 }
 
 async function saveAdminConfig() {
@@ -176,11 +216,17 @@ async function saveAdminConfig() {
   const newCfg = {
     title: document.getElementById("cfgTitle").value.trim() || DEFAULT_SITE_CONFIG.title,
     subtitle: document.getElementById("cfgSubtitle").value.trim() || DEFAULT_SITE_CONFIG.subtitle,
-    normalPrice: document.getElementById("cfgNormalPrice").value.trim() || DEFAULT_SITE_CONFIG.normalPrice,
-    promoPrice: document.getElementById("cfgPromoPrice").value.trim() || DEFAULT_SITE_CONFIG.promoPrice,
     whatsapp: cleanDigits(document.getElementById("cfgWhatsapp").value) || DEFAULT_SITE_CONFIG.whatsapp,
     promoActive: document.getElementById("cfgPromoActive").checked,
     promoText: document.getElementById("cfgPromoText").value.trim() || DEFAULT_SITE_CONFIG.promoText,
+    normalPriceSemanal: document.getElementById("cfgNormalPriceSemanal").value.trim() || DEFAULT_SITE_CONFIG.normalPriceSemanal,
+    promoPriceSemanal: document.getElementById("cfgPromoPriceSemanal").value.trim() || DEFAULT_SITE_CONFIG.promoPriceSemanal,
+    normalPriceMensal: document.getElementById("cfgNormalPriceMensal").value.trim() || DEFAULT_SITE_CONFIG.normalPriceMensal,
+    promoPriceMensal: document.getElementById("cfgPromoPriceMensal").value.trim() || DEFAULT_SITE_CONFIG.promoPriceMensal,
+    normalPriceAnual: document.getElementById("cfgNormalPriceAnual").value.trim() || DEFAULT_SITE_CONFIG.normalPriceAnual,
+    promoPriceAnual: document.getElementById("cfgPromoPriceAnual").value.trim() || DEFAULT_SITE_CONFIG.promoPriceAnual,
+    normalPriceVitalicio: document.getElementById("cfgNormalPriceVitalicio").value.trim() || DEFAULT_SITE_CONFIG.normalPriceVitalicio,
+    promoPriceVitalicio: document.getElementById("cfgPromoPriceVitalicio").value.trim() || DEFAULT_SITE_CONFIG.promoPriceVitalicio,
     updatedAt: Date.now()
   };
 
@@ -200,7 +246,6 @@ async function saveAdminConfig() {
   return true;
 }
 
-// Proteção ao fechar guia (X) ou recarregar (F5)
 window.addEventListener("beforeunload", (e) => {
   if (temAlteracoesNaoSalvas) {
     e.preventDefault();
@@ -208,7 +253,6 @@ window.addEventListener("beforeunload", (e) => {
   }
 });
 
-// Intercepta saída (botão Sair ou troca de aba) quando há alterações não salvas
 function requestSafeExit(actionCallback) {
   if (!temAlteracoesNaoSalvas) {
     actionCallback();
@@ -255,7 +299,6 @@ document.querySelectorAll(".admin-cfg-field").forEach((el) => {
 
 document.getElementById("btnSaveAdminConfig").addEventListener("click", saveAdminConfig);
 
-// Listener em tempo real da coleção orcamentos_config
 onSnapshot(doc(db, "orcamentos_config", "landing"), (snap) => {
   const data = snap.exists() ? { ...DEFAULT_SITE_CONFIG, ...snap.data() } : { ...DEFAULT_SITE_CONFIG };
   savedSiteConfig = { ...data };
@@ -351,9 +394,12 @@ function setAuthMode(mode) {
   document.getElementById("registerFields").style.display = mode === "register" ? "block" : "none";
 
   if (mode === "register") {
-    document.getElementById("btnSubmitAuth").textContent = selectedPlan === "trial"
-      ? "Experimentar Grátis por 7 Dias"
-      : "Criar Conta e Assinar Plano";
+    if (selectedPlan === "trial") {
+      document.getElementById("btnSubmitAuth").textContent = "Experimentar Grátis por 7 Dias";
+    } else {
+      const planInfo = PLAN_LABELS[selectedPlan] || { name: "Plano" };
+      document.getElementById("btnSubmitAuth").textContent = `Criar Conta e Assinar ${planInfo.name}`;
+    }
   } else {
     document.getElementById("btnSubmitAuth").textContent = "Entrar na Loja";
   }
@@ -430,14 +476,12 @@ document.getElementById("btnSubmitAuth").addEventListener("click", async () => {
         return;
       }
 
-      // 1. Validação matemática real do CPF
       if (!isValidCPF(cpfDigits)) {
         showLoginError("Informe um CPF válido para continuar.");
         return;
       }
 
       if (selectedPlan === "trial") {
-        // 2. Bloqueio silencioso por dispositivo (localStorage) + banco (orcamentos_cpfs_usados)
         if (localStorage.getItem(DEVICE_TRIAL_FLAG_KEY) === "1") {
           showLoginError(GENERIC_TRIAL_BLOCK_MSG);
           return;
@@ -456,7 +500,6 @@ document.getElementById("btnSubmitAuth").addEventListener("click", async () => {
         const now = Date.now();
         const expiresAt = now + SEVEN_DAYS_MS;
 
-        // Marca o aparelho e salva o CPF limpo na coleção dedicada
         localStorage.setItem(DEVICE_TRIAL_FLAG_KEY, "1");
         await setDoc(cpfRef, {
           cpf: cpfDigits,
@@ -481,17 +524,19 @@ document.getElementById("btnSubmitAuth").addEventListener("click", async () => {
           }
         });
       } else {
-        // Cadastro direto no plano pago (aguardando confirmação de pagamento via WhatsApp)
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
         const uid = cred.user.uid;
         const now = Date.now();
+        const planMeta = PLAN_LABELS[selectedPlan] || { name: selectedPlan };
+        const { normal, promo } = getPlanPricing(savedSiteConfig, selectedPlan);
+        const chosenPrice = savedSiteConfig.promoActive ? promo : normal;
 
         await setDoc(doc(db, "orcamentos_usuarios", uid), {
           uid,
           email,
           storeName: storeNameInput,
           cpf: cpfDigits,
-          plan: "mensal",
+          plan: selectedPlan,
           active: false,
           createdAt: now,
           expiresAt: now,
@@ -504,7 +549,7 @@ document.getElementById("btnSubmitAuth").addEventListener("click", async () => {
         });
 
         const zap = cleanDigits(savedSiteConfig.whatsapp) || DEFAULT_SITE_CONFIG.whatsapp;
-        const msg = `Olá! Acabei de cadastrar a loja *${storeNameInput}* (${email}) no Plano Mensal do Pedido Rápido PDV e gostaria de ativar meu acesso.`;
+        const msg = `Olá! Acabei de cadastrar a loja *${storeNameInput}* (${email}) no *${planMeta.name}* (R$ ${chosenPrice}) do Pedido Rápido PDV e gostaria de ativar meu acesso.`;
         window.open(`https://wa.me/${zap}?text=${encodeURIComponent(msg)}`, "_blank");
       }
     } else {
@@ -593,20 +638,23 @@ function startStoreListeners(storeId) {
     }
 
     const now = Date.now();
-    const expired = data.expiresAt && now > data.expiresAt;
+    const isLifetime = data.plan === "vitalicio";
+    const expired = !isLifetime && data.expiresAt && now > data.expiresAt;
     const blocked = data.active === false;
 
     if (snap.exists() && (blocked || expired)) {
       document.getElementById("appScreen").style.display = "none";
       document.getElementById("expiredScreen").style.display = "block";
       document.getElementById("expiredReasonText").textContent = expired
-        ? `Seu período de 7 dias encerrou em ${new Date(data.expiresAt).toLocaleDateString("pt-BR")}. Ative sua assinatura pelo WhatsApp para continuar com todos os seus dados salvos.`
+        ? `Seu período de acesso encerrou em ${new Date(data.expiresAt).toLocaleDateString("pt-BR")}. Ative sua assinatura pelo WhatsApp para continuar com todos os seus dados salvos.`
         : "Sua assinatura está aguardando ativação. Fale conosco pelo WhatsApp para liberar o acesso.";
     } else {
       document.getElementById("expiredScreen").style.display = "none";
       document.getElementById("appScreen").style.display = "block";
       const badge = document.getElementById("licenseStatusBadge");
-      if (data.expiresAt) {
+      if (isLifetime) {
+        badge.textContent = "Vitalício Ativo";
+      } else if (data.expiresAt) {
         const daysLeft = Math.max(1, Math.ceil((data.expiresAt - now) / (1000 * 60 * 60 * 24)));
         badge.textContent = data.plan === "trial"
           ? `Teste Grátis (${daysLeft}d restantes)`
@@ -659,8 +707,9 @@ function startAdminUsersListener() {
     }
 
     listEl.innerHTML = users.map(u => {
-      const isExpired = u.expiresAt && Date.now() > u.expiresAt;
-      const validStr = u.expiresAt ? new Date(u.expiresAt).toLocaleDateString("pt-BR") : "-";
+      const isLifetime = u.plan === "vitalicio";
+      const isExpired = !isLifetime && u.expiresAt && Date.now() > u.expiresAt;
+      const validStr = isLifetime ? "Vitalício" : (u.expiresAt ? new Date(u.expiresAt).toLocaleDateString("pt-BR") : "-");
       const statusHtml = u.active === false
         ? '<span style="background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:6px; font-size:0.72rem; font-weight:700;">BLOQUEADA / INATIVA</span>'
         : isExpired
@@ -673,8 +722,9 @@ function startAdminUsersListener() {
             <div class="item-title">${u.storeName || "Sem nome"} ${statusHtml}</div>
             <div class="item-meta">${u.email} • Plano: <strong>${u.plan || "-"}</strong> • Validade: <strong>${validStr}</strong></div>
           </div>
-          <div style="display:flex; gap:6px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn-secondary" style="background:#dcfce7; color:#15803d;" data-add-days="${u.id}">+30 dias</button>
+            <button type="button" class="btn-secondary" style="background:#dbeafe; color:#1d4ed8;" data-set-vitalicio="${u.id}">Vitalício</button>
             <button type="button" class="btn-secondary" data-toggle-user="${u.id}" data-active="${u.active !== false}">${u.active === false ? "Ativar" : "Bloquear"}</button>
           </div>
         </div>
@@ -688,10 +738,20 @@ function startAdminUsersListener() {
         const base = (u.expiresAt && u.expiresAt > Date.now()) ? u.expiresAt : Date.now();
         await updateDoc(doc(db, "orcamentos_usuarios", u.id), {
           active: true,
-          plan: "mensal",
+          plan: u.plan === "trial" ? "mensal" : (u.plan || "mensal"),
           expiresAt: base + 30 * 24 * 60 * 60 * 1000
         });
         showToast("+30 dias adicionados!");
+      });
+    });
+
+    listEl.querySelectorAll("[data-set-vitalicio]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        await updateDoc(doc(db, "orcamentos_usuarios", btn.dataset.setVitalicio), {
+          active: true,
+          plan: "vitalicio"
+        });
+        showToast("Plano Vitalício ativado!");
       });
     });
 
@@ -1063,7 +1123,6 @@ function renderActiveOrder() {
   }
 }
 
-// Autocomplete e inclusão de itens no pedido
 const prodNameInput = document.getElementById("prodName");
 const prodQtyInput = document.getElementById("prodQty");
 const prodPriceInput = document.getElementById("prodPrice");
