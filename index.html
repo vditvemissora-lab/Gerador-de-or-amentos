@@ -1,4 +1,646 @@
-<div class="promo-box" id="adminPromoSwitchBox" style="margin-top:4px; flex-direction:column; align-items:stretch;">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedido Rápido PDV — Orçamentos no Balcão e WhatsApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= TELA INICIAL (LANDING + SIMULADOR + PLANOS + AVALIAÇÕES) ================= -->
+  <div id="loginScreen" class="landing-wrapper">
+    <header class="nav-header">
+      <div class="brand-logo">
+        <span id="siteBrandName">Pedido Rápido PDV</span>
+        <span class="brand-tag" id="siteBrandTag">Nuvem & Tempo Real</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-nav-login" id="btnNavLogin">Entrar na Loja</button>
+        <button type="button" class="btn-nav-cta" id="btnNavTrial">Experimente Grátis por 7 Dias</button>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <div>
+        <span class="hero-pill" id="siteHeroPill">Feito para Depósitos, Materiais de Construção e Lojas</span>
+        <h1 class="hero-title" id="siteHeroTitle">Orçamentos no balcão, controle de clientes e recibos em segundos.</h1>
+        <p class="hero-subtitle" id="siteHeroSubtitle">
+          Abandone o caderno e as contas na calculadora. Atenda vários clientes ao mesmo tempo pelo celular ou computador, aplique promoções com um clique e envie o pedido pronto no WhatsApp.
+        </p>
+        <ul class="hero-bullets">
+          <li><strong>✓ Experimente grátis por 7 dias:</strong> Liberação imediata sem cartão e sem compromisso.</li>
+          <li><strong>✓ Cadastro inteligente por CPF:</strong> Puxa telefone e endereço do cliente na próxima compra.</li>
+          <li><strong>✓ Multi-atendentes em tempo real:</strong> Balcão e entrega sincronizados na mesma loja.</li>
+          <li><strong>✓ Cupom e WhatsApp prontos:</strong> Gera recibo térmico/A4 ou texto formatado para o cliente.</li>
+        </ul>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-hero-main" id="btnHeroTrial">Experimente Grátis por 7 Dias</button>
+          <button type="button" class="btn-hero-sec" id="btnHeroLogin">Já tenho conta</button>
+        </div>
+      </div>
+
+      <!-- SIMULADOR INTERATIVO DO PDV -->
+      <div class="browser-mockup">
+        <div class="browser-chrome">
+          <div class="window-dots">
+            <span style="background:#ef4444;"></span>
+            <span style="background:#f59e0b;"></span>
+            <span style="background:#22c55e;"></span>
+          </div>
+          <div class="browser-url-bar">
+            <span>🔒</span>
+            <span>app.pedidorapidopdv.com.br</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="live-badge" id="simModeBadge">AO VIVO</span>
+            <button type="button" class="btn-sim-control" id="btnToggleSimControl">Testar eu mesmo</button>
+          </div>
+        </div>
+
+        <div class="sim-status-ribbon">
+          <span id="simNarratorLabel">Demonstrando o sistema real por dentro...</span>
+          <span id="simStepCounter" class="step-pill">1/5</span>
+        </div>
+
+        <div class="sim-viewport sim-compact" id="simViewport">
+          <div class="real-cursor" id="simPointer">
+            <div class="cursor-ripple"></div>
+            <svg id="cursorArrow" width="22" height="22" viewBox="0 0 24 24" fill="#111827" stroke="#ffffff" stroke-width="1.6">
+              <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.45 0 .67-.53.35-.85L6.35 2.86a.5.5 0 0 0-.85.35Z"/>
+            </svg>
+            <svg id="cursorHand" width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" stroke="#111827" stroke-width="1.6" style="display:none;">
+              <path d="M9 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5V11h1a1.5 1.5 0 0 1 1.5 1.5V16a5 5 0 0 1-5 5h-2a5 5 0 0 1-4.5-2.8L4.3 14.8a1.4 1.4 0 0 1 2.2-1.6L9 15v-4Z"/>
+            </svg>
+            <svg id="cursorText" width="18" height="22" viewBox="0 0 18 24" fill="none" stroke="#111827" stroke-width="2" style="display:none;">
+              <path d="M5 3h8M5 21h8M9 3v18"/>
+            </svg>
+          </div>
+
+          <div class="top-bar sim-topbar">
+            <div class="store-badge" style="font-size: 0.88rem;">
+              <span>Depósito São José</span>
+              <span class="license-pill">Período de Teste (7d)</span>
+            </div>
+            <div class="attendant-info" style="font-size: 0.76rem;">
+              <span>Atendente: <strong>Balcão 1</strong></span>
+            </div>
+          </div>
+
+          <div class="tabs sim-tabs">
+            <button type="button" class="tab-btn active" id="simTabOrder">Atendimento (2)</button>
+            <button type="button" class="tab-btn" id="simTabCatalog">Catálogo (<span id="simCatBadge">4</span>)</button>
+            <button type="button" class="tab-btn" id="simTabReceipt">Cupom</button>
+            <button type="button" class="tab-btn" id="simTabZap">WhatsApp</button>
+          </div>
+
+          <div id="simPaneOrder">
+            <div class="clients-bar">
+              <div class="client-pill active" id="simClientPill1">
+                <span>João Pedro (Obra Centro)</span>
+                <span style="opacity:0.8; font-size:0.72rem;" id="simPill1Count">(0)</span>
+              </div>
+              <div class="client-pill">
+                <span>Dona Maria</span>
+                <span style="opacity:0.8; font-size:0.72rem;">(3)</span>
+              </div>
+              <button type="button" class="client-pill-new" id="simNewClientBtn">+ Novo Cliente</button>
+            </div>
+
+            <div class="sim-mini-card">
+              <div class="grid-form" style="margin-bottom: 8px;">
+                <div class="full-mobile autocomplete-wrapper">
+                  <label>Produto (digite para buscar no catálogo)</label>
+                  <input type="text" id="simInputProd" placeholder="Comece a digitar..." autocomplete="off" />
+                  <div class="autocomplete-list" id="simAcList"></div>
+                </div>
+                <div>
+                  <label>Quantidade</label>
+                  <input type="text" id="simInputQty" value="1" />
+                </div>
+                <div>
+                  <label>Valor Unit. (R$)</label>
+                  <input type="text" id="simInputPrice" placeholder="0,00" />
+                </div>
+              </div>
+
+              <div class="promo-box" id="simPromoBox">
+                <label class="toggle-label">
+                  <span class="switch">
+                    <input type="checkbox" id="simPromoSwitch" />
+                    <span class="slider"></span>
+                  </span>
+                  <span>Promoção ON/OFF</span>
+                </label>
+
+                <div class="promo-inputs" id="simPromoInputs" style="opacity: 0.45; pointer-events: none;">
+                  <select id="simDiscountType" style="width:105px; padding:4px 6px; font-size:0.75rem;">
+                    <option value="promoPrice">Preço Promo</option>
+                    <option value="percent">% Desconto</option>
+                  </select>
+                  <input type="text" id="simDiscountVal" placeholder="Valor" style="width:72px; padding:4px 6px; font-size:0.75rem;" />
+                </div>
+              </div>
+
+              <button type="button" class="btn-primary" id="simBtnAdd">+ Adicionar ao Pedido (Enter)</button>
+            </div>
+
+            <div class="sim-mini-card" style="margin-bottom: 0;">
+              <div id="simItemsContainer"></div>
+
+              <div class="summary-line" style="font-size:0.78rem; margin-top:6px;">
+                <span>Subtotal bruto:</span>
+                <span id="simGrossVal">R$ 0,00</span>
+              </div>
+              <div class="summary-line summary-discount" id="simDiscRow" style="display:none; font-size:0.78rem;">
+                <span>Descontos promocionais:</span>
+                <span id="simDiscVal">- R$ 0,00</span>
+              </div>
+              <div class="summary-total">
+                <span>Valor Final:</span>
+                <span id="simFinalVal" style="color:#15803d;">R$ 0,00</span>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:9px;">
+                <button type="button" class="btn-receipt" style="grid-column:span 1; padding:8px; font-size:0.76rem;" id="simBtnGoReceipt">Gerar Recibo / Cupom</button>
+                <button type="button" class="btn-whatsapp" style="padding:8px; font-size:0.76rem;" id="simBtnGoZap">Fechar e Enviar WhatsApp</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="simPaneCatalog" style="display:none;">
+            <div class="sim-mini-card">
+              <div style="font-weight:700; font-size:0.84rem; margin-bottom:8px;">Cadastrar Produto no Catálogo</div>
+              <div class="grid-form" style="margin-bottom:8px;">
+                <div class="full-mobile">
+                  <label>Nome do Produto</label>
+                  <input type="text" id="simCatInputName" placeholder="Ex: Cimento CP II 50kg" />
+                </div>
+                <div>
+                  <label>Normal (R$)</label>
+                  <input type="text" id="simCatInputPrice" placeholder="0,00" />
+                </div>
+                <div>
+                  <label>Promoção (R$)</label>
+                  <input type="text" id="simCatInputPromo" placeholder="Opcional" />
+                </div>
+              </div>
+              <button type="button" class="btn-primary" id="simBtnSaveProduct">Salvar no Catálogo da Loja</button>
+            </div>
+            <div class="sim-mini-card" style="margin-bottom:0;">
+              <div id="simCatListContainer"></div>
+            </div>
+          </div>
+
+          <div id="simPaneReceipt" style="display:none;">
+            <div class="receipt-paper" id="simReceiptBox" style="padding:11px; font-size:0.72rem;"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+              <button type="button" class="btn-secondary" style="padding:8px; font-size:0.76rem;" id="simBackFromReceipt">← Voltar ao Pedido</button>
+              <button type="button" class="btn-whatsapp" style="padding:8px; font-size:0.76rem;" id="simZapFromReceipt">Enviar WhatsApp →</button>
+            </div>
+          </div>
+
+          <div id="simPaneZap" style="display:none;">
+            <div class="sim-zap-preview" id="simZapBox"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+              <button type="button" class="btn-secondary" style="padding:8px; font-size:0.76rem;" id="simBackFromZap">← Editar Pedido</button>
+              <button type="button" class="btn-primary" style="padding:8px; font-size:0.76rem;" id="simUseMyStoreBtn">Usar na Minha Loja →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-footer-bar">
+          <span>Clique em qualquer campo acima para digitar e testar você mesmo</span>
+          <span style="color:#4ade80;">● Sincronizado</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS E CADASTRO -->
+    <section id="authSection" class="section-block">
+      <div class="section-heading">
+        <h2>Comece agora • Cancele quando quiser</h2>
+        <p>Experimente grátis por 7 dias sem compromisso ou escolha o plano ideal para sua loja.</p>
+      </div>
+
+      <!-- FAIXA PROMOCIONAL CONTROLADA PELO INTERRUPTOR OU AGENDA DO ADMIN -->
+      <div id="sitePromoBanner" class="promo-campaign-banner">
+        <div>
+          <span class="promo-badge-tag">CONDIÇÃO ESPECIAL ATIVA</span>
+          <div id="sitePromoTextDisplay" class="promo-banner-title">Oferta especial por tempo limitado!</div>
+        </div>
+        <button type="button" class="btn-promo-zap" id="btnPromoBannerAction">Falar no WhatsApp</button>
+      </div>
+
+      <div class="auth-section-grid">
+        <div class="login-box">
+          <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Selecione uma opção:</h3>
+          <div class="plans-grid">
+            <!-- TESTE GRÁTIS 7 DIAS -->
+            <div class="plan-card trial-card selected" id="planCard-trial" data-plan="trial">
+              <div class="plan-header">
+                <span>Experimente grátis por 7 dias</span>
+                <span class="plan-tag">LIBERAÇÃO IMEDIATA</span>
+              </div>
+              <div class="plan-price">R$ 0,00 <span style="font-size: 0.78rem; font-weight: 500; color: #374151;">por 7 dias • Sem compromisso</span></div>
+              <div class="plan-desc">Acesso completo liberado na hora após concluir seu cadastro.</div>
+            </div>
+
+            <!-- 4 PLANOS PAGOS (SEMANAL, MENSAL, ANUAL, VITALÍCIO) -->
+            <div class="paid-plans-subgrid">
+              <div class="plan-card" id="planCard-semanal" data-plan="semanal">
+                <div class="plan-header">
+                  <span>Plano Semanal</span>
+                  <span class="plan-tag promo-badge-plan" style="display:none;">PROMOÇÃO</span>
+                </div>
+                <span class="plan-old-price" id="oldPrice-semanal" style="display:none;"></span>
+                <div class="plan-price" id="activePrice-semanal">R$ 19,90<span style="font-size: 0.74rem; font-weight: 500;">/semana</span></div>
+                <div class="plan-desc">7 dias de acesso • Sem fidelidade</div>
+              </div>
+
+              <div class="plan-card" id="planCard-mensal" data-plan="mensal">
+                <div class="plan-header">
+                  <span>Plano Mensal</span>
+                  <span class="plan-tag promo-badge-plan" style="display:none;">PROMOÇÃO</span>
+                </div>
+                <span class="plan-old-price" id="oldPrice-mensal" style="display:none;"></span>
+                <div class="plan-price" id="activePrice-mensal">R$ 49,90<span style="font-size: 0.74rem; font-weight: 500;">/mês</span></div>
+                <div class="plan-desc">30 dias de acesso • Suporte WhatsApp</div>
+              </div>
+
+              <div class="plan-card" id="planCard-anual" data-plan="anual">
+                <div class="plan-header">
+                  <span>Plano Anual</span>
+                  <span class="plan-tag promo-badge-plan" style="display:none;">PROMOÇÃO</span>
+                </div>
+                <span class="plan-old-price" id="oldPrice-anual" style="display:none;"></span>
+                <div class="plan-price" id="activePrice-anual">R$ 399,90<span style="font-size: 0.74rem; font-weight: 500;">/ano</span></div>
+                <div class="plan-desc">365 dias de acesso • Economia garantida</div>
+              </div>
+
+              <div class="plan-card" id="planCard-vitalicio" data-plan="vitalicio">
+                <div class="plan-header">
+                  <span>Plano Vitalício</span>
+                  <span class="plan-tag promo-badge-plan" style="display:none;">PROMOÇÃO</span>
+                </div>
+                <span class="plan-old-price" id="oldPrice-vitalicio" style="display:none;"></span>
+                <div class="plan-price" id="activePrice-vitalicio">R$ 799,90<span style="font-size: 0.74rem; font-weight: 500;"> pagamento único</span></div>
+                <div class="plan-desc">Acesso permanente sem mensalidades</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-box">
+          <div class="auth-switch">
+            <button type="button" id="btnModeRegister" class="active">Criar Conta da Loja</button>
+            <button type="button" id="btnModeLogin">Já tenho conta</button>
+          </div>
+
+          <div id="loginErrorBox" class="error-banner"></div>
+
+          <div id="registerFields">
+            <div class="form-group">
+              <label for="registerStoreName">Nome da Loja / Depósito *</label>
+              <input type="text" id="registerStoreName" placeholder="Ex: Depósito Central" />
+            </div>
+
+            <div class="form-group">
+              <label for="registerCpfInput">CPF do Responsável *</label>
+              <input type="text" id="registerCpfInput" placeholder="000.000.000-00" maxlength="14" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="attendantNameInput">Seu Nome (Atendente neste aparelho)</label>
+            <input type="text" id="attendantNameInput" placeholder="Ex: João, Maria, Balcão 1..." />
+          </div>
+
+          <div class="form-group">
+            <label for="loginEmail">E-mail de Acesso da Loja *</label>
+            <input type="email" id="loginEmail" placeholder="contato@sualoja.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Senha (mínimo 6 caracteres) *</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" />
+          </div>
+
+          <button type="button" class="btn-primary" id="btnSubmitAuth">Experimentar Grátis por 7 Dias</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES PÚBLICAS (1 A 5 ESTRELAS) -->
+    <section class="section-block">
+      <div class="section-heading">
+        <h2>Avaliações de quem usa no balcão</h2>
+        <p>Opiniões reais registradas pelos lojistas no sistema.</p>
+      </div>
+      <div id="publicReviewsList" class="reviews-grid">
+        <div class="empty-state" style="grid-column: 1 / -1;">Carregando avaliações...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= TELA DE PERÍODO ENCERRADO ================= -->
+  <div id="expiredScreen" class="login-box" style="max-width: 440px; margin: 30px auto; display: none; text-align: center;">
+    <h1 style="color: var(--danger); margin-bottom: 10px;">Período de Acesso Encerrado</h1>
+    <p id="expiredReasonText" style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">
+      Seu período de 7 dias de teste gratuito foi concluído. Ative sua assinatura para continuar usando o sistema com todos os seus produtos e clientes salvos.
+    </p>
+    <button type="button" class="btn-whatsapp" style="width: 100%; margin-bottom: 8px;" id="btnExpiredWhatsApp">Ativar Assinatura pelo WhatsApp</button>
+    <button type="button" class="btn-secondary" style="width: 100%;" id="btnExpiredLogout">Sair / Trocar Conta</button>
+  </div>
+
+  <!-- ================= SISTEMA INTERNO DA LOJA + ADMIN ================= -->
+  <div id="appScreen" class="landing-wrapper" style="max-width: 880px; display: none;">
+    <div class="top-bar">
+      <div class="store-badge">
+        <span id="headerStoreName">Minha Loja</span>
+        <span class="license-pill" id="licenseStatusBadge">Ativa</span>
+      </div>
+      <div class="attendant-info">
+        <span>Atendente: <strong id="currentAttendantDisplay">-</strong></span>
+        <button type="button" class="btn-logout" id="btnLogout">Sair</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="order" id="tabBtnOrder">Atendimento (<span id="openCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="closed" id="tabBtnClosed">Fechados (<span id="closedCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="catalog" id="tabBtnCatalog">Catálogo (<span id="catalogCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="clients" id="tabBtnClients">Clientes (<span id="clientsCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="settings" id="tabBtnSettings">Loja & Avaliar</button>
+      <button type="button" class="tab-btn admin-tab" data-tab="admin" id="tabBtnAdmin" style="display: none;">Configurações (Admin)</button>
+    </div>
+
+    <!-- ABA ATENDIMENTO -->
+    <div id="tabOrder" class="tab-content active">
+      <div class="clients-bar" id="clientsBar"></div>
+
+      <div id="activeOrderArea">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+            <div style="flex: 1; min-width: 200px;">
+              <label for="clientName">Nome do Cliente / Identificação do Pedido</label>
+              <input type="text" id="clientName" placeholder="Ex: Dona Maria / Obra Centro / Balcão" />
+            </div>
+            <div style="display: flex; gap: 6px; align-self: flex-end;">
+              <button type="button" class="btn-secondary" id="btnSaveClientFicha">Salvar Ficha</button>
+              <button type="button" class="btn-secondary" id="btnDuplicateOrder">Duplicar</button>
+              <button type="button" class="btn-danger-outline" id="btnDeleteOrder">Excluir</button>
+            </div>
+          </div>
+
+          <div class="grid-client-details">
+            <div>
+              <label for="clientCpf">CPF (valida e puxa cadastro)</label>
+              <input type="text" id="clientCpf" placeholder="000.000.000-00" maxlength="14" />
+              <span id="cpfStatusLabel" class="cpf-status"></span>
+            </div>
+            <div>
+              <label for="clientPhone">Telefone / WhatsApp</label>
+              <input type="text" id="clientPhone" placeholder="(00) 99999-9999" />
+            </div>
+            <div class="full-mobile">
+              <label for="clientAddress">Endereço / Local de Entrega</label>
+              <input type="text" id="clientAddress" placeholder="Rua, número, bairro..." />
+            </div>
+          </div>
+
+          <div class="grid-form">
+            <div class="full-mobile autocomplete-wrapper">
+              <label for="prodName">Produto (digite para buscar no catálogo)</label>
+              <input type="text" id="prodName" placeholder="Comece a digitar..." autocomplete="off" />
+              <div class="autocomplete-list" id="autocompleteList"></div>
+            </div>
+            <div>
+              <label for="prodQty">Quantidade</label>
+              <input type="number" id="prodQty" value="1" min="0.01" step="any" />
+            </div>
+            <div>
+              <label for="prodPrice">Valor Unit. (R$)</label>
+              <input type="number" id="prodPrice" placeholder="0,00" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <div class="promo-box" id="promoBox">
+            <label class="toggle-label">
+              <span class="switch">
+                <input type="checkbox" id="promoToggle" />
+                <span class="slider"></span>
+              </span>
+              <span>Promoção ON/OFF</span>
+            </label>
+
+            <div class="promo-inputs" id="promoInputs" style="opacity: 0.45; pointer-events: none;">
+              <select id="discountType">
+                <option value="promoPrice">Preço Promo (R$)</option>
+                <option value="percent">% Desconto</option>
+                <option value="fixed">R$ Desconto</option>
+              </select>
+              <input type="number" id="discountValue" placeholder="Valor" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="btnAddItem">+ Adicionar ao Pedido (Enter)</button>
+        </div>
+
+        <div class="card">
+          <div id="itemsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="summary-line">
+            <span>Subtotal bruto:</span>
+            <span id="grossTotal">R$ 0,00</span>
+          </div>
+          <div class="summary-line summary-discount" id="discountRow" style="display: none;">
+            <span>Descontos promocionais:</span>
+            <span id="discountTotal">- R$ 0,00</span>
+          </div>
+          <div class="summary-total">
+            <span>Valor Final:</span>
+            <span id="finalTotal">R$ 0,00</span>
+          </div>
+
+          <div class="payment-grid">
+            <div>
+              <label for="paymentMethod">Forma de Pagamento</label>
+              <select id="paymentMethod">
+                <option value="A definir">A definir</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Pix">Pix</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Anotado / A Prazo">Anotado / A Prazo</option>
+              </select>
+            </div>
+            <div>
+              <label for="amountPaid">Valor Recebido (para Troco)</label>
+              <input type="number" id="amountPaid" placeholder="Opcional (R$)" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <div class="actions-grid">
+            <button type="button" class="btn-close-save" id="btnCloseOnly">Fechar Orçamento (Salvar)</button>
+            <button type="button" class="btn-whatsapp" id="btnCloseAndZap">Fechar e Enviar WhatsApp</button>
+            <button type="button" class="btn-receipt" id="btnOpenReceipt">Gerar Recibo / Cupom (Balcão & Papel)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA FECHADOS -->
+    <div id="tabClosed" class="tab-content">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap;">
+          <h2 class="card-title">Orçamentos Fechados</h2>
+          <input type="text" id="closedSearch" placeholder="Buscar cliente ou CPF..." style="max-width: 240px; padding: 7px 10px; font-size: 0.85rem;" />
+        </div>
+        <div id="closedList"></div>
+      </div>
+    </div>
+
+    <!-- ABA CATÁLOGO -->
+    <div id="tabCatalog" class="tab-content">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 12px;">Cadastrar / Atualizar Produto no Catálogo</h2>
+        <div class="grid-form">
+          <div class="full-mobile">
+            <label for="catName">Nome do Produto</label>
+            <input type="text" id="catName" placeholder="Ex: Cimento CP II 50kg" />
+          </div>
+          <div>
+            <label for="catPrice">Preço Normal (R$)</label>
+            <input type="number" id="catPrice" placeholder="0,00" min="0" step="0.01" />
+          </div>
+          <div>
+            <label for="catPromoPrice">Preço Promoção (R$)</label>
+            <input type="number" id="catPromoPrice" placeholder="Opcional" min="0" step="0.01" />
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="btnAddCatalogProd">Salvar no Catálogo da Loja</button>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap;">
+          <h2 class="card-title">Produtos da Loja</h2>
+          <input type="text" id="catalogSearch" placeholder="Filtrar catálogo..." style="max-width: 240px; padding: 7px 10px; font-size: 0.85rem;" />
+        </div>
+        <div id="catalogList"></div>
+      </div>
+    </div>
+
+    <!-- ABA CLIENTES -->
+    <div id="tabClients" class="tab-content">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 12px;">Cadastrar / Atualizar Cliente por CPF</h2>
+        <div class="grid-client-details" style="border-bottom: none; padding-bottom: 0;">
+          <div>
+            <label for="crmCpf">CPF *</label>
+            <input type="text" id="crmCpf" placeholder="000.000.000-00" maxlength="14" />
+          </div>
+          <div>
+            <label for="crmName">Nome Completo *</label>
+            <input type="text" id="crmName" placeholder="Ex: João da Silva" />
+          </div>
+          <div class="full-mobile">
+            <label for="crmPhone">Telefone / WhatsApp</label>
+            <input type="text" id="crmPhone" placeholder="(00) 99999-9999" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="crmAddress">Endereço Completo</label>
+          <input type="text" id="crmAddress" placeholder="Rua, número, bairro, cidade..." />
+        </div>
+        <button type="button" class="btn-primary" id="btnSaveClientTab">Validar CPF e Salvar Cliente</button>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap;">
+          <h2 class="card-title">Base de Clientes da Loja</h2>
+          <input type="text" id="crmSearch" placeholder="Buscar por nome, CPF ou telefone..." style="max-width: 260px; padding: 7px 10px; font-size: 0.85rem;" />
+        </div>
+        <div id="crmList"></div>
+      </div>
+    </div>
+
+    <!-- ABA DADOS DA LOJA & AVALIAR (1 A 5 ESTRELAS) -->
+    <div id="tabSettings" class="tab-content">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 12px;">Dados da Loja (Cabeçalho do Recibo e WhatsApp)</h2>
+        <div class="form-group">
+          <label for="setStoreName">Nome da Loja / Estabelecimento</label>
+          <input type="text" id="setStoreName" placeholder="Ex: Depósito Central" />
+        </div>
+        <div class="form-group">
+          <label for="setStoreDoc">CNPJ ou CPF (opcional)</label>
+          <input type="text" id="setStoreDoc" placeholder="00.000.000/0001-00" />
+        </div>
+        <div class="form-group">
+          <label for="setStorePhone">Telefone / WhatsApp da Loja</label>
+          <input type="text" id="setStorePhone" placeholder="(00) 99999-9999" />
+        </div>
+        <div class="form-group">
+          <label for="setStoreAddress">Endereço / Cidade</label>
+          <input type="text" id="setStoreAddress" placeholder="Rua Principal, Centro" />
+        </div>
+        <button type="button" class="btn-primary" id="btnSaveStoreSettings">Salvar Dados da Loja</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 6px;">Avaliar o Sistema (1 a 5 Estrelas)</h2>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+          Sua avaliação (de 1 a 5 estrelas) é exibida publicamente na página inicial para transparência total.
+        </p>
+        <div class="form-group">
+          <label for="reviewStars">Nota (1 a 5 estrelas)</label>
+          <select id="reviewStars">
+            <option value="5">★★★★★ (5 estrelas - Excelente)</option>
+            <option value="4">★★★★☆ (4 estrelas - Muito bom)</option>
+            <option value="3">★★★☆☆ (3 estrelas - Regular / Bom)</option>
+            <option value="2">★★☆☆☆ (2 estrelas - Ruim)</option>
+            <option value="1">★☆☆☆☆ (1 estrela - Péssimo)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reviewComment">Seu comentário sobre o sistema</label>
+          <textarea id="reviewComment" rows="3" placeholder="Conte o que achou do uso no dia a dia..."></textarea>
+        </div>
+        <button type="button" class="btn-whatsapp" style="width: 100%;" id="btnSubmitReview">Publicar Avaliação</button>
+      </div>
+    </div>
+
+    <!-- ABA CONFIGURAÇÕES DO SITE (ADMIN) -->
+    <div id="tabAdmin" class="tab-content">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <div>
+            <h2 class="card-title">Configurações do Site, Chaves e Agenda de Promoções</h2>
+            <p style="font-size:0.82rem; color:var(--muted);">Arme cada plano na hora pela chave manual ou programe o dia/hora de início e término no calendário.</p>
+          </div>
+          <span id="dirtyStateBadge" class="dirty-badge">✓ Tudo salvo</span>
+        </div>
+
+        <div class="form-group">
+          <label for="cfgTitle">Título Principal da Página</label>
+          <input type="text" id="cfgTitle" class="admin-cfg-field" />
+        </div>
+
+        <div class="form-group">
+          <label for="cfgSubtitle">Subtítulo / Descrição</label>
+          <textarea id="cfgSubtitle" rows="2" class="admin-cfg-field"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="cfgWhatsapp">WhatsApp de Atendimento / Vendas (55 + DDD + Número)</label>
+          <input type="text" id="cfgWhatsapp" class="admin-cfg-field" />
+        </div>
+
+        <!-- FAIXA PROMOCIONAL NO TOPO COM CHAVE MANUAL + AGENDA -->
+        <div class="promo-box" id="adminPromoSwitchBox" style="margin-top:4px; flex-direction:column; align-items:stretch;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <label class="toggle-label" for="cfgPromoActive">
               <span class="switch">
@@ -182,3 +824,51 @@
             </div>
           </div>
         </div>
+
+        <button type="button" class="btn-primary" id="btnSaveAdminConfig">Salvar Alterações</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 12px;">Moderar Avaliações Publicadas (1 a 5 Estrelas)</h2>
+        <div id="adminReviewsList"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 12px;">Usuários / Lojas Cadastradas (Teste Grátis & Assinaturas)</h2>
+        <div id="adminUsersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE PROTEÇÃO CONTRA SAÍDA SEM SALVAR (3 OPÇÕES) ================= -->
+  <div class="modal-backdrop" id="unsavedModal">
+    <div class="receipt-modal" style="max-width: 440px;">
+      <h3 style="font-size: 1.08rem; margin-bottom: 8px; color: #111827;">Alterações não salvas</h3>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 16px;">
+        Você modificou as configurações do site e ainda não salvou. O que deseja fazer antes de sair?
+      </p>
+      <div style="display: grid; gap: 8px;">
+        <button type="button" class="btn-primary" id="btnModalSaveAndExit">Salvar e Sair</button>
+        <button type="button" class="btn-secondary" id="btnModalDiscardAndExit">Sair e manter configurações antigas</button>
+        <button type="button" class="btn-danger-outline" id="btnModalKeepEditing">Continuar editando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DO RECIBO / CUPOM ================= -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="receipt-modal">
+      <div class="receipt-paper" id="receiptPaper"></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;">
+        <button type="button" class="btn-primary" onclick="window.print()">Imprimir Cupom</button>
+        <button type="button" class="btn-secondary" id="btnCopyReceipt">Copiar Texto</button>
+        <button type="button" class="btn-danger-outline" style="grid-column: span 2;" id="btnCloseReceipt">Fechar Visualização</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
