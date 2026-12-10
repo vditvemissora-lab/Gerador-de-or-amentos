@@ -280,7 +280,6 @@
       color: #111827;
     }
 
-    /* Cursor de Mouse Realista (Seta / Mão / Texto) */
     .real-cursor {
       position: absolute;
       z-index: 90;
@@ -315,7 +314,6 @@
       100% { transform: scale(1.7); opacity: 0; }
     }
 
-    /* Efeito de campo sendo digitado ao vivo */
     .typing-active {
       border-color: #2563eb !important;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
@@ -386,6 +384,54 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+
+    /* ================= BANNER DE CAMPANHA & PLANOS ================= */
+    .promo-campaign-banner {
+      display: none;
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.22);
+    }
+
+    .promo-campaign-banner.active {
+      display: flex;
+    }
+
+    .promo-timer-badge {
+      background: #111827;
+      color: #fde047;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .plan-old-price {
+      display: block;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .plan-card.has-promo {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .plan-card.has-promo.selected {
+      border-color: #dc2626;
+      background: #fef2f2;
     }
 
     /* ================= RESTANTE DO ESTILO DO SISTEMA REAL ================= */
@@ -586,6 +632,20 @@
       border-radius: 12px;
       padding: 15px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .review-photo {
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      background: #f9fafb;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: zoom-in;
     }
 
     .review-stars {
@@ -1027,7 +1087,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       justify-content: center;
       align-items: center;
@@ -1114,8 +1174,8 @@
 <div id="loginScreen" class="landing-wrapper">
   <header class="nav-header">
     <div class="brand-logo">
-      <span>Pedido Rápido PDV</span>
-      <span class="brand-tag">Nuvem & Tempo Real</span>
+      <span id="siteBrandName">Pedido Rápido PDV</span>
+      <span class="brand-tag" id="siteBrandTag">Nuvem & Tempo Real</span>
     </div>
     <div class="nav-actions">
       <button type="button" class="btn-nav-login" onclick="goToAuth('login')">Entrar na Loja</button>
@@ -1125,9 +1185,9 @@
 
   <section class="hero-grid">
     <div>
-      <span class="hero-pill">Feito para Depósitos, Materiais de Construção e Lojas</span>
-      <h1 class="hero-title">Orçamentos no balcão, controle de clientes e recibos em segundos.</h1>
-      <p class="hero-subtitle">
+      <span class="hero-pill" id="siteHeroPill">Feito para Depósitos, Materiais de Construção e Lojas</span>
+      <h1 class="hero-title" id="siteHeroTitle">Orçamentos no balcão, controle de clientes e recibos em segundos.</h1>
+      <p class="hero-subtitle" id="siteHeroSubtitle">
         Abandone o caderno e as contas na calculadora. Atenda vários clientes ao mesmo tempo pelo celular ou computador, aplique promoções com um clique e envie o pedido pronto no WhatsApp.
       </p>
       <ul class="hero-bullets">
@@ -1142,7 +1202,7 @@
       </div>
     </div>
 
-    <!-- SIMULADOR IDÊNTICO AO PDV REAL COM CURSOR INTELIGENTE E DIGITAÇÃO COM SELEÇÃO -->
+    <!-- SIMULADOR IDÊNTICO AO PDV REAL COM CURSOR INTELIGENTE -->
     <div class="browser-mockup">
       <div class="browser-chrome">
         <div class="window-dots">
@@ -1166,24 +1226,19 @@
       </div>
 
       <div class="sim-viewport sim-compact" id="simViewport" onmousedown="activateUserControl()">
-        <!-- Cursor realista (Seta / Mão / Barra de texto) -->
         <div class="real-cursor" id="simPointer">
           <div class="cursor-ripple"></div>
-          <!-- Ícone Seta -->
           <svg id="cursorArrow" width="22" height="22" viewBox="0 0 24 24" fill="#111827" stroke="#ffffff" stroke-width="1.6" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));">
             <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.45 0 .67-.53.35-.85L6.35 2.86a.5.5 0 0 0-.85.35Z"/>
           </svg>
-          <!-- Ícone Mãozinha -->
           <svg id="cursorHand" width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" stroke="#111827" stroke-width="1.6" style="display:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));">
             <path d="M9 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5V11h1a1.5 1.5 0 0 1 1.5 1.5V16a5 5 0 0 1-5 5h-2a5 5 0 0 1-4.5-2.8L4.3 14.8a1.4 1.4 0 0 1 2.2-1.6L9 15v-4Z"/>
           </svg>
-          <!-- Ícone Barra de Texto I -->
           <svg id="cursorText" width="18" height="22" viewBox="0 0 18 24" fill="none" stroke="#111827" stroke-width="2" style="display:none; filter:drop-shadow(0 0 2px #ffffff);">
             <path d="M5 3h8M5 21h8M9 3v18"/>
           </svg>
         </div>
 
-        <!-- TOP BAR IDÊNTICA AO APP REAL -->
         <div class="top-bar" style="padding: 9px 12px; margin-bottom: 10px;">
           <div class="store-badge" style="font-size: 0.88rem;">
             <span id="simStoreTitle">Depósito São José</span>
@@ -1194,7 +1249,6 @@
           </div>
         </div>
 
-        <!-- ABAS IDÊNTICAS AO APP REAL -->
         <div class="tabs" style="margin-bottom: 10px; padding: 4px;">
           <button type="button" class="tab-btn active" id="simTabOrder" onclick="simSelectTab('order')">Atendimento (2)</button>
           <button type="button" class="tab-btn" id="simTabCatalog" onclick="simSelectTab('catalog')">Catálogo (<span id="simCatBadge">4</span>)</button>
@@ -1202,7 +1256,6 @@
           <button type="button" class="tab-btn" id="simTabZap" onclick="simSelectTab('zap')">WhatsApp</button>
         </div>
 
-        <!-- ABA 1: ATENDIMENTO REAL -->
         <div id="simPaneOrder">
           <div class="clients-bar">
             <div class="client-pill active" id="simClientPill1">
@@ -1233,7 +1286,6 @@
               </div>
             </div>
 
-            <!-- CAIXA DE PROMOÇÃO COM SWITCH DESLIZANTE REAL -->
             <div class="promo-box" id="simPromoBox">
               <label class="toggle-label">
                 <span class="switch">
@@ -1278,7 +1330,6 @@
           </div>
         </div>
 
-        <!-- ABA 2: CATÁLOGO REAL -->
         <div id="simPaneCatalog" style="display:none;">
           <div class="sim-mini-card">
             <div style="font-weight:700; font-size:0.84rem; margin-bottom:8px;">Cadastrar Produto no Catálogo</div>
@@ -1303,7 +1354,6 @@
           </div>
         </div>
 
-        <!-- ABA 3: CUPOM TÉRMICO IDÊNTICO AO REAL -->
         <div id="simPaneReceipt" style="display:none;">
           <div class="receipt-paper" id="simReceiptBox" style="padding:11px; font-size:0.72rem;"></div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
@@ -1312,7 +1362,6 @@
           </div>
         </div>
 
-        <!-- ABA 4: WHATSAPP PRONTO -->
         <div id="simPaneZap" style="display:none;">
           <div style="background:#dcfce7; border:1px solid #86efac; color:#14532d; padding:12px; border-radius:10px; font-size:0.76rem; line-height:1.4;" id="simZapBox"></div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
@@ -1359,6 +1408,32 @@
       <p>Comece testando gratuitamente por 7 dias. Se não gostar, não paga nada.</p>
     </div>
 
+    <!-- BANNER AUTOMÁTICO DE CAMPANHA / OFERTA PROGRAMADA -->
+    <div id="sitePromoBanner" class="promo-campaign-banner">
+      <div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span style="background:#fde047; color:#111827; font-size:0.7rem; font-weight:800; padding:2px 8px; border-radius:99px; text-transform:uppercase;">Oferta por Tempo Limitado</span>
+          <span id="sitePromoSpotsBadge" style="background:#111827; color:#4ade80; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:99px; display:none;">Restam 0 vagas</span>
+        </div>
+        <div id="sitePromoTitle" style="font-size:1.05rem; font-weight:800; margin-top:4px;">Oferta Exclusiva • Só Hoje!</div>
+        <div id="sitePromoSubtitle" style="font-size:0.82rem; opacity:0.92;">Garanta o valor promocional antes que o cronômetro ou as vagas acabem.</div>
+      </div>
+      <div class="promo-timer-badge" id="sitePromoCountdown">Termina em: 00d 00h 00m 00s</div>
+    </div>
+
+    <!-- CAIXA DE CUPOM PROMOCIONAL DE VÍDEO / YOUTUBE -->
+    <div style="background:#fff; border:1px dashed #2563eb; border-radius:12px; padding:12px 16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="font-size:0.86rem;">
+        <strong style="color:#1d4ed8;">🎟️ Viu algum cupom no YouTube ou vídeo?</strong>
+        <span id="appliedCouponInfo" style="display:block; font-size:0.78rem; color:var(--muted);">Digite o código abaixo para liberar vagas com preço exclusivo.</span>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <input type="text" id="visitorCouponInput" placeholder="Ex: YOUTUBE10" style="text-transform:uppercase; font-weight:700; width:155px; padding:8px 10px; font-size:0.85rem;" />
+        <button type="button" class="btn-primary" style="width:auto; padding:8px 14px; font-size:0.84rem;" onclick="applyVisitorCoupon()">Aplicar Cupom</button>
+        <button type="button" id="btnClearCoupon" class="btn-secondary" style="display:none; padding:8px 10px; font-size:0.8rem;" onclick="clearVisitorCoupon()">Remover</button>
+      </div>
+    </div>
+
     <div class="auth-section-grid">
       <div class="login-box">
         <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Escolha seu plano para ativar:</h3>
@@ -1377,7 +1452,8 @@
               <span>Plano Mensal</span>
               <span class="plan-tag">Sem fidelidade</span>
             </div>
-            <div class="plan-price">R$ 49,90<span style="font-size: 0.75rem; font-weight: 500;">/mês</span></div>
+            <span class="plan-old-price" id="oldPrice30" style="display:none;"></span>
+            <div class="plan-price" id="sitePrice30">R$ 49,90<span style="font-size: 0.75rem; font-weight: 500;">/mês</span></div>
             <div class="plan-desc">30 dias • Cancele a qualquer momento</div>
           </div>
 
@@ -1386,7 +1462,8 @@
               <span>Trimestral</span>
               <span class="plan-tag">Economize 13%</span>
             </div>
-            <div class="plan-price">R$ 129,90<span style="font-size: 0.75rem; font-weight: 500;">/trimestre</span></div>
+            <span class="plan-old-price" id="oldPrice90" style="display:none;"></span>
+            <div class="plan-price" id="sitePrice90">R$ 129,90<span style="font-size: 0.75rem; font-weight: 500;">/trimestre</span></div>
             <div class="plan-desc">90 dias (equivale a R$ 43,30/mês)</div>
           </div>
 
@@ -1395,7 +1472,8 @@
               <span>Plano Anual</span>
               <span class="plan-tag">Mais escolhido</span>
             </div>
-            <div class="plan-price">R$ 449,90<span style="font-size: 0.75rem; font-weight: 500;">/ano</span></div>
+            <span class="plan-old-price" id="oldPrice365" style="display:none;"></span>
+            <div class="plan-price" id="sitePrice365">R$ 449,90<span style="font-size: 0.75rem; font-weight: 500;">/ano</span></div>
             <div class="plan-desc">365 dias (3 meses grátis na prática)</div>
           </div>
 
@@ -1404,7 +1482,8 @@
               <span>Licença Vitalícia</span>
               <span class="plan-tag">Pagamento único</span>
             </div>
-            <div class="plan-price">R$ 999,90<span style="font-size: 0.75rem; font-weight: 500;">/único</span></div>
+            <span class="plan-old-price" id="oldPrice0" style="display:none;"></span>
+            <div class="plan-price" id="sitePrice0">R$ 999,90<span style="font-size: 0.75rem; font-weight: 500;">/único</span></div>
             <div class="plan-desc">Acesso permanente sem mensalidades</div>
           </div>
         </div>
@@ -1465,7 +1544,7 @@
   <section class="section-block">
     <div class="section-heading">
       <h2>Experiência de quem já usa no balcão</h2>
-      <p>Avaliações reais enviadas pelas lojas e depósitos cadastrados no sistema.</p>
+      <p>Avaliações e prints reais enviados pelas lojas e depósitos cadastrados no sistema.</p>
     </div>
     <div id="publicReviewsList" class="reviews-grid">
       <div class="empty-state" style="grid-column: 1 / -1;">Carregando avaliações das lojas...</div>
@@ -1736,7 +1815,154 @@
     </div>
   </div>
 
+  <!-- ABA ADMINISTRADOR COMPLETA (CMS + AGENDA DE CUPONS + CHAVES + MODERAÇÃO) -->
   <div id="tabAdmin" class="tab-content">
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom: 12px;">Editar Textos, Preços Normais e WhatsApp do Site</h2>
+      <div class="grid-form">
+        <div>
+          <label for="cmsBrandName">Nome da Marca</label>
+          <input type="text" id="cmsBrandName" placeholder="Pedido Rápido PDV" />
+        </div>
+        <div>
+          <label for="cmsBrandTag">Etiqueta ao lado da Marca</label>
+          <input type="text" id="cmsBrandTag" placeholder="Nuvem & Tempo Real" />
+        </div>
+        <div>
+          <label for="cmsWhatsapp">Seu WhatsApp (55 + DDD + Número)</label>
+          <input type="text" id="cmsWhatsapp" placeholder="5531999999999" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cmsHeroPill">Faixa de Destaque (Acima do Título)</label>
+        <input type="text" id="cmsHeroPill" />
+      </div>
+
+      <div class="form-group">
+        <label for="cmsHeroTitle">Título Principal da Página Inicial</label>
+        <input type="text" id="cmsHeroTitle" />
+      </div>
+
+      <div class="form-group">
+        <label for="cmsHeroSubtitle">Subtítulo / Descrição</label>
+        <textarea id="cmsHeroSubtitle" rows="2"></textarea>
+      </div>
+
+      <div class="grid-form" style="grid-template-columns: repeat(4, 1fr);">
+        <div>
+          <label for="cmsPrice30">Mensal (R$)</label>
+          <input type="text" id="cmsPrice30" placeholder="49,90" />
+        </div>
+        <div>
+          <label for="cmsPrice90">Trimestral (R$)</label>
+          <input type="text" id="cmsPrice90" placeholder="129,90" />
+        </div>
+        <div>
+          <label for="cmsPrice365">Anual (R$)</label>
+          <input type="text" id="cmsPrice365" placeholder="449,90" />
+        </div>
+        <div>
+          <label for="cmsPrice0">Vitalício (R$)</label>
+          <input type="text" id="cmsPrice0" placeholder="999,90" />
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="saveSiteContent()">Salvar Informações Gerais do Site</button>
+    </div>
+
+    <div class="card" style="border-color: #f59e0b;">
+      <h2 class="card-title" style="color:#b45309; margin-bottom:12px;">Agenda de Campanhas & Cupons de Vídeo (Com Limite de Vagas)</h2>
+
+      <div class="grid-form">
+        <div>
+          <label for="calPromoTitle">Nome / Vídeo de Origem</label>
+          <input type="text" id="calPromoTitle" placeholder="Ex: Vídeo YouTube #01 - Oferta Relâmpago" />
+        </div>
+        <div>
+          <label for="calPromoCode">Código do Cupom (vazio = banner aberto no site)</label>
+          <input type="text" id="calPromoCode" placeholder="Ex: YOUTUBE10" style="text-transform:uppercase; font-weight:700;" />
+        </div>
+        <div>
+          <label for="calPromoMaxUses">Limite de Vagas (0 = ilimitado)</label>
+          <input type="number" id="calPromoMaxUses" value="10" min="0" />
+        </div>
+      </div>
+
+      <div class="grid-form" style="grid-template-columns: 1fr 1fr 1.4fr;">
+        <div>
+          <label for="calPromoStart">Data e Hora de Início</label>
+          <input type="datetime-local" id="calPromoStart" />
+        </div>
+        <div>
+          <label for="calPromoEnd">Data e Hora de Término</label>
+          <input type="datetime-local" id="calPromoEnd" />
+        </div>
+        <div>
+          <label for="calPromoSubtitle">Frase de Chamada no Banner</label>
+          <input type="text" id="calPromoSubtitle" placeholder="Ex: Liberado apenas para os 10 primeiros inscritos!" />
+        </div>
+      </div>
+
+      <div class="grid-form" style="grid-template-columns: repeat(4, 1fr);">
+        <div>
+          <label for="calPrice30">Promo Mensal (R$)</label>
+          <input type="text" id="calPrice30" placeholder="29,90" />
+        </div>
+        <div>
+          <label for="calPrice90">Promo Trimestral (R$)</label>
+          <input type="text" id="calPrice90" placeholder="79,90" />
+        </div>
+        <div>
+          <label for="calPrice365">Promo Anual (R$)</label>
+          <input type="text" id="calPrice365" placeholder="299,90" />
+        </div>
+        <div>
+          <label for="calPrice0">Promo Vitalício (R$)</label>
+          <input type="text" id="calPrice0" placeholder="699,90" />
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <button type="button" class="btn-secondary" style="font-size:0.78rem;" onclick="fillCalendarPreset(1)">Preencher: Só Hoje (24h)</button>
+        <button type="button" class="btn-secondary" style="font-size:0.78rem;" onclick="fillCalendarPreset(7)">Preencher: 7 Dias</button>
+        <button type="button" class="btn-secondary" style="font-size:0.78rem;" onclick="fillCalendarPreset(30)">Preencher: 30 Dias</button>
+      </div>
+
+      <button class="btn-primary" style="background:#d97706;" onclick="scheduleNewCampaign()">+ Agendar Campanha / Cupom Limitado</button>
+
+      <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+        <div style="font-weight:700; font-size:0.88rem; margin-bottom:8px;">Calendário de Campanhas & Cupons Cadastrados</div>
+        <div id="adminCampaignsList"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom: 12px;">Adicionar Foto / Print do WhatsApp nos Depoimentos</h2>
+      <div class="grid-form">
+        <div class="full-mobile">
+          <label for="adminReviewStore">Nome da Loja / Cliente</label>
+          <input type="text" id="adminReviewStore" placeholder="Ex: Depósito São José" />
+        </div>
+        <div>
+          <label for="adminReviewPhoto">Foto ou Print (Galeria)</label>
+          <input type="file" id="adminReviewPhoto" accept="image/*" />
+        </div>
+        <div>
+          <label for="adminReviewStars">Nota</label>
+          <select id="adminReviewStars">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="adminReviewText">Comentário / Legenda (opcional se enviar foto)</label>
+        <input type="text" id="adminReviewText" placeholder="Ex: Pedido fechado e enviado em 10 segundos no WhatsApp" />
+      </div>
+      <button class="btn-whatsapp" style="width: 100%;" onclick="addAdminWhatsAppReview()">Publicar Foto / Depoimento</button>
+    </div>
+
     <div class="card">
       <h2 class="card-title" style="margin-bottom: 12px;">Gerar Nova Chave de Licença para Cliente</h2>
       <div class="grid-form">
@@ -1766,12 +1992,13 @@
     </div>
 
     <div class="card">
-      <h2 class="card-title" style="margin-bottom: 12px;">Moderar Avaliações Publicadas na Página Inicial</h2>
+      <h2 class="card-title" style="margin-bottom: 12px;">Moderar Avaliações e Prints na Página Inicial</h2>
       <div id="adminReviewsList"></div>
     </div>
   </div>
 </div>
 
+<!-- MODAL DE RECIBO / CUPOM -->
 <div class="modal-backdrop" id="receiptModal">
   <div class="receipt-modal">
     <div class="receipt-paper" id="receiptPaper"></div>
@@ -1779,6 +2006,16 @@
       <button class="btn-primary" onclick="window.print()">Imprimir Cupom</button>
       <button class="btn-secondary" onclick="copyReceiptText()">Copiar Texto</button>
       <button class="btn-danger-outline" style="grid-column: span 2;" onclick="closeReceiptModal()">Fechar Visualização</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE AMPLIAÇÃO DE FOTO DO DEPOIMENTO -->
+<div class="modal-backdrop" id="photoZoomModal" onclick="closePhotoModal()">
+  <div style="max-width: 92vw; max-height: 92vh; text-align: center;" onclick="event.stopPropagation()">
+    <img id="zoomedReviewImg" src="" alt="Print Ampliado" style="max-width: 100%; max-height: 82vh; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);" />
+    <div style="margin-top: 10px;">
+      <button type="button" class="btn-secondary" onclick="closePhotoModal()">Fechar Imagem</button>
     </div>
   </div>
 </div>
@@ -1793,12 +2030,11 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
-    onSnapshot, query, orderBy
+    onSnapshot, query, orderBy, runTransaction
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const ADMIN_EMAIL = "vditvemissora@gmail.com";
-  // Coloque seu WhatsApp com 55 + DDD + Número (ex: "5531999999999")
-  const SUPPORT_WHATSAPP = "";
+  let dynamicWhatsapp = "";
 
   const errorBox = document.getElementById("loginErrorBox");
   function showLoginError(msg) {
@@ -1834,6 +2070,10 @@
   let selectedAcIndex = -1;
   let filteredSuggestions = [];
   let currentReceiptText = "";
+  let siteConfigData = {};
+  let scheduledCampaigns = [];
+  let activeVisitorCouponCode = "";
+  let promoTimerInterval = null;
   let unsubConfig = null, unsubCatalog = null, unsubClients = null, unsubOrders = null, unsubLicense = null, unsubAdminKeys = null;
 
   const PLAN_LABELS = {
@@ -1855,7 +2095,363 @@
     setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  // ================= SIMULADOR ULTRA-REALISTA DO PDV =================
+  window.openPhotoModal = function(src) {
+    document.getElementById("zoomedReviewImg").src = src;
+    document.getElementById("photoZoomModal").classList.add("open");
+  };
+
+  window.closePhotoModal = function() {
+    document.getElementById("photoZoomModal").classList.remove("open");
+  };
+
+  // ================= CMS & AGENDA DE CAMPANHAS / CUPONS =================
+  function toLocalDatetimeInput(ms) {
+    if (!ms) return "";
+    const d = new Date(ms);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  window.saveSiteContent = async function() {
+    if (!isAdminUser) return;
+    await setDoc(doc(db, "config_site", "landing"), {
+      brandName: document.getElementById("cmsBrandName").value.trim(),
+      brandTag: document.getElementById("cmsBrandTag").value.trim(),
+      whatsapp: cleanDigits(document.getElementById("cmsWhatsapp").value),
+      heroPill: document.getElementById("cmsHeroPill").value.trim(),
+      heroTitle: document.getElementById("cmsHeroTitle").value.trim(),
+      heroSubtitle: document.getElementById("cmsHeroSubtitle").value.trim(),
+      price30: document.getElementById("cmsPrice30").value.trim(),
+      price90: document.getElementById("cmsPrice90").value.trim(),
+      price365: document.getElementById("cmsPrice365").value.trim(),
+      price0: document.getElementById("cmsPrice0").value.trim(),
+      updatedAt: Date.now()
+    }, { merge: true });
+    showToast("Informações do site atualizadas ao vivo!");
+  };
+
+  window.fillCalendarPreset = function(days) {
+    const now = Date.now();
+    document.getElementById("calPromoStart").value = toLocalDatetimeInput(now);
+    document.getElementById("calPromoEnd").value = toLocalDatetimeInput(now + days * 24 * 60 * 60 * 1000);
+    if (!document.getElementById("calPromoTitle").value.trim()) {
+      document.getElementById("calPromoTitle").value = days === 1
+        ? "Oferta Exclusiva • Só Hoje!"
+        : `Oferta Especial • ${days} Dias`;
+    }
+  };
+
+  window.scheduleNewCampaign = async function() {
+    if (!isAdminUser) return;
+    const title = document.getElementById("calPromoTitle").value.trim() || "Oferta Exclusiva";
+    const code = document.getElementById("calPromoCode").value.trim().toUpperCase().replace(/\s+/g, "");
+    const maxUses = parseInt(document.getElementById("calPromoMaxUses").value, 10) || 0;
+    const subtitle = document.getElementById("calPromoSubtitle").value.trim() || "Garanta o valor promocional antes que as vagas acabem.";
+    const startVal = document.getElementById("calPromoStart").value;
+    const endVal = document.getElementById("calPromoEnd").value;
+
+    const startMs = startVal ? new Date(startVal).getTime() : 0;
+    const endMs = endVal ? new Date(endVal).getTime() : 0;
+
+    if (!startMs || !endMs || endMs <= startMs) {
+      showToast("Selecione data/hora de início e término válidas.");
+      return;
+    }
+
+    await addDoc(collection(db, "campanhas_promo"), {
+      title,
+      code,
+      maxUses,
+      usedCount: 0,
+      subtitle,
+      startMs,
+      endMs,
+      price30: document.getElementById("calPrice30").value.trim(),
+      price90: document.getElementById("calPrice90").value.trim(),
+      price365: document.getElementById("calPrice365").value.trim(),
+      price0: document.getElementById("calPrice0").value.trim(),
+      active: true,
+      createdAt: Date.now()
+    });
+
+    document.getElementById("calPromoTitle").value = "";
+    document.getElementById("calPromoCode").value = "";
+    document.getElementById("calPromoSubtitle").value = "";
+    showToast(code ? `Cupom ${code} criado com ${maxUses || "ilimitadas"} vagas!` : "Campanha agendada no calendário!");
+  };
+
+  window.deleteCampaign = async function(id) {
+    if (!isAdminUser) return;
+    if (confirm("Remover esta campanha/cupom da agenda?")) {
+      await deleteDoc(doc(db, "campanhas_promo", id));
+      showToast("Campanha removida.");
+    }
+  };
+
+  window.downloadCampaignICS = function(id) {
+    const c = scheduledCampaigns.find(item => item.id === id);
+    if (!c) return;
+    const toICSDate = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const icsContent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Pedido Rapido PDV//Agenda Promo//PT",
+      "BEGIN:VEVENT",
+      `UID:promo-${c.id}@pedidorapidopdv`,
+      `DTSTAMP:${toICSDate(Date.now())}`,
+      `DTSTART:${toICSDate(c.startMs)}`,
+      `DTEND:${toICSDate(c.endMs)}`,
+      `SUMMARY:Promoção no Site: ${c.title}${c.code ? " (" + c.code + ")" : ""}`,
+      `DESCRIPTION:${c.subtitle} | Vagas: ${c.maxUses || "Ilimitadas"}`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `campanha-${c.title.toLowerCase().replace(/\s+/g, "-")}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  window.applyVisitorCoupon = function() {
+    const typed = document.getElementById("visitorCouponInput").value.trim().toUpperCase();
+    if (!typed) {
+      showToast("Digite o código do cupom primeiro.");
+      return;
+    }
+
+    const now = Date.now();
+    const camp = scheduledCampaigns.find(c => c.active !== false && c.code === typed);
+
+    if (!camp) {
+      showToast("Cupom inválido ou não encontrado.");
+      return;
+    }
+    if (now < camp.startMs) {
+      showToast(`Este cupom só libera em ${new Date(camp.startMs).toLocaleString("pt-BR")}.`);
+      return;
+    }
+    if (now > camp.endMs) {
+      showToast("O prazo deste cupom já encerrou.");
+      return;
+    }
+    if (camp.maxUses > 0 && (camp.usedCount || 0) >= camp.maxUses) {
+      showToast("Todas as vagas deste cupom já foram preenchidas.");
+      return;
+    }
+
+    activeVisitorCouponCode = typed;
+    document.getElementById("btnClearCoupon").style.display = "inline-block";
+    applyPricingAndPromoState();
+    showToast(`Cupom ${typed} aplicado! Preços promocionais liberados.`);
+  };
+
+  window.clearVisitorCoupon = function() {
+    activeVisitorCouponCode = "";
+    document.getElementById("visitorCouponInput").value = "";
+    document.getElementById("btnClearCoupon").style.display = "none";
+    applyPricingAndPromoState();
+    showToast("Cupom removido.");
+  };
+
+  async function consumePromoSpotIfApplicable(campaignId) {
+    if (!campaignId) return true;
+    const campRef = doc(db, "campanhas_promo", campaignId);
+    try {
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(campRef);
+        if (!snap.exists()) throw new Error("Campanha não encontrada.");
+        const data = snap.data();
+        const used = Number(data.usedCount) || 0;
+        const max = Number(data.maxUses) || 0;
+        if (max > 0 && used >= max) {
+          throw new Error("As vagas desta promoção acabaram de esgotar!");
+        }
+        tx.update(campRef, { usedCount: used + 1 });
+      });
+      return true;
+    } catch (e) {
+      showToast(e.message || "Vagas esgotadas para esta oferta.");
+      return false;
+    }
+  }
+
+  function getEffectiveActiveCampaign() {
+    const now = Date.now();
+    const hasSpots = (c) => !(c.maxUses > 0 && (c.usedCount || 0) >= c.maxUses);
+
+    if (activeVisitorCouponCode) {
+      const couponCamp = scheduledCampaigns.find(
+        c => c.active !== false && c.code === activeVisitorCouponCode && now >= c.startMs && now <= c.endMs && hasSpots(c)
+      );
+      if (couponCamp) return couponCamp;
+      activeVisitorCouponCode = "";
+    }
+
+    return scheduledCampaigns.find(
+      c => c.active !== false && !c.code && now >= c.startMs && now <= c.endMs && hasSpots(c)
+    ) || null;
+  }
+
+  function renderAdminCampaignsList() {
+    const listEl = document.getElementById("adminCampaignsList");
+    if (!listEl) return;
+    if (scheduledCampaigns.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">Nenhuma campanha ou cupom agendado ainda.</div>';
+      return;
+    }
+
+    const now = Date.now();
+    listEl.innerHTML = scheduledCampaigns.map(c => {
+      const exhausted = c.maxUses > 0 && (c.usedCount || 0) >= c.maxUses;
+      let badge = "";
+      if (exhausted) {
+        badge = '<span style="background:#fee2e2; color:#b91c1c; padding:2px 7px; border-radius:99px; font-size:0.7rem; font-weight:700;">ESGOTADO</span>';
+      } else if (now >= c.startMs && now <= c.endMs) {
+        badge = '<span style="background:#dcfce7; color:#15803d; padding:2px 7px; border-radius:99px; font-size:0.7rem; font-weight:700;">NO AR AGORA</span>';
+      } else if (now < c.startMs) {
+        badge = '<span style="background:#dbeafe; color:#1d4ed8; padding:2px 7px; border-radius:99px; font-size:0.7rem; font-weight:700;">AGENDADA</span>';
+      } else {
+        badge = '<span style="background:#f3f4f6; color:#6b7280; padding:2px 7px; border-radius:99px; font-size:0.7rem; font-weight:700;">ENCERRADA</span>';
+      }
+
+      const startStr = new Date(c.startMs).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+      const endStr = new Date(c.endMs).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+      const codeTag = c.code
+        ? `<span class="key-code-box" style="font-size:0.74rem;">Cupom: ${c.code}</span>`
+        : `<span style="font-size:0.74rem; color:#2563eb; font-weight:700;">Banner Aberto no Site</span>`;
+      const spotsStr = c.maxUses > 0 ? `Vagas: <strong>${c.usedCount || 0} / ${c.maxUses}</strong>` : "Vagas: Ilimitadas";
+
+      return `
+        <div class="item-row" style="flex-wrap:wrap;">
+          <div style="flex:1; min-width:220px;">
+            <div class="item-title">${c.title} ${codeTag} ${badge}</div>
+            <div class="item-meta">De <strong>${startStr}</strong> até <strong>${endStr}</strong> • ${spotsStr}</div>
+            <div class="item-meta">Preços: Mensal R$ ${c.price30 || "-"} • Trim. R$ ${c.price90 || "-"} • Anual R$ ${c.price365 || "-"} • Vitalício R$ ${c.price0 || "-"}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-secondary" style="padding:5px 9px; font-size:0.75rem;" onclick="downloadCampaignICS('${c.id}')">+ Agenda Celular</button>
+            <button type="button" class="btn-icon" onclick="deleteCampaign('${c.id}')">✕</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function applyPricingAndPromoState() {
+    const d = siteConfigData;
+    const now = Date.now();
+    const activeCamp = getEffectiveActiveCampaign();
+
+    const banner = document.getElementById("sitePromoBanner");
+    const spotsBadge = document.getElementById("sitePromoSpotsBadge");
+    const couponInfoEl = document.getElementById("appliedCouponInfo");
+
+    if (banner) {
+      banner.classList.toggle("active", Boolean(activeCamp));
+      if (activeCamp) {
+        document.getElementById("sitePromoTitle").textContent = activeCamp.title;
+        document.getElementById("sitePromoSubtitle").textContent = activeCamp.subtitle;
+
+        if (activeCamp.maxUses > 0 && spotsBadge) {
+          const remaining = Math.max(0, activeCamp.maxUses - (activeCamp.usedCount || 0));
+          spotsBadge.style.display = "inline-block";
+          spotsBadge.textContent = remaining === 1
+            ? "🔥 ÚLTIMA VAGA RESTANTE!"
+            : `🔥 Restam ${remaining} de ${activeCamp.maxUses} vagas`;
+        } else if (spotsBadge) {
+          spotsBadge.style.display = "none";
+        }
+
+        const diff = Math.max(0, activeCamp.endMs - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        const pad = (n) => String(n).padStart(2, "0");
+        document.getElementById("sitePromoCountdown").textContent =
+          `Termina em: ${days > 0 ? days + "d " : ""}${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+      }
+    }
+
+    if (couponInfoEl) {
+      if (activeCamp && activeCamp.code) {
+        const remText = activeCamp.maxUses > 0
+          ? ` (Restam ${Math.max(0, activeCamp.maxUses - (activeCamp.usedCount || 0))} vagas)`
+          : "";
+        couponInfoEl.innerHTML = `<strong style="color:#15803d;">✓ Cupom ${activeCamp.code} ativo!${remText}</strong>`;
+      } else {
+        couponInfoEl.textContent = "Digite o código abaixo para liberar vagas com preço exclusivo.";
+      }
+    }
+
+    const plans = [
+      { key: "30", suffix: "/mês", def: "49,90", norm: d.price30, promo: activeCamp?.price30, label: "Plano Mensal" },
+      { key: "90", suffix: "/trimestre", def: "129,90", norm: d.price90, promo: activeCamp?.price90, label: "Plano Trimestral" },
+      { key: "365", suffix: "/ano", def: "449,90", norm: d.price365, promo: activeCamp?.price365, label: "Plano Anual" },
+      { key: "0", suffix: "/único", def: "999,90", norm: d.price0, promo: activeCamp?.price0, label: "Licença Vitalícia" }
+    ];
+
+    plans.forEach(p => {
+      const normalVal = p.norm || p.def;
+      const promoVal = (activeCamp && p.promo) ? p.promo : "";
+      const cardEl = document.getElementById(`planCard-${p.key}`);
+      const oldEl = document.getElementById(`oldPrice${p.key}`);
+      const priceEl = document.getElementById(`sitePrice${p.key}`);
+
+      if (cardEl) cardEl.classList.toggle("has-promo", Boolean(promoVal));
+      if (oldEl) {
+        oldEl.style.display = promoVal ? "block" : "none";
+        oldEl.textContent = promoVal ? `De R$ ${normalVal}` : "";
+      }
+      if (priceEl) {
+        const activePrice = promoVal || normalVal;
+        priceEl.innerHTML = `R$ ${activePrice}<span style="font-size: 0.75rem; font-weight: 500;">${p.suffix}</span>`;
+        PLAN_LABELS[p.key] = promoVal
+          ? `${p.label} (OFERTA) - R$ ${promoVal}${p.suffix}`
+          : `${p.label} - R$ ${normalVal}${p.suffix}`;
+      }
+    });
+  }
+
+  onSnapshot(doc(db, "config_site", "landing"), (snap) => {
+    siteConfigData = snap.exists() ? snap.data() : {};
+    const d = siteConfigData;
+
+    if (d.whatsapp !== undefined) dynamicWhatsapp = d.whatsapp;
+    if (d.brandName) document.getElementById("siteBrandName").textContent = d.brandName;
+    if (d.brandTag) document.getElementById("siteBrandTag").textContent = d.brandTag;
+    if (d.heroPill) document.getElementById("siteHeroPill").textContent = d.heroPill;
+    if (d.heroTitle) document.getElementById("siteHeroTitle").textContent = d.heroTitle;
+    if (d.heroSubtitle) document.getElementById("siteHeroSubtitle").textContent = d.heroSubtitle;
+
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ""; };
+    setVal("cmsBrandName", d.brandName || document.getElementById("siteBrandName").textContent);
+    setVal("cmsBrandTag", d.brandTag || document.getElementById("siteBrandTag").textContent);
+    setVal("cmsWhatsapp", d.whatsapp || "");
+    setVal("cmsHeroPill", d.heroPill || document.getElementById("siteHeroPill").textContent);
+    setVal("cmsHeroTitle", d.heroTitle || document.getElementById("siteHeroTitle").textContent);
+    setVal("cmsHeroSubtitle", d.heroSubtitle || document.getElementById("siteHeroSubtitle").textContent);
+    setVal("cmsPrice30", d.price30 || "49,90");
+    setVal("cmsPrice90", d.price90 || "129,90");
+    setVal("cmsPrice365", d.price365 || "449,90");
+    setVal("cmsPrice0", d.price0 || "999,90");
+
+    applyPricingAndPromoState();
+  });
+
+  onSnapshot(query(collection(db, "campanhas_promo"), orderBy("startMs", "asc")), (snap) => {
+    scheduledCampaigns = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderAdminCampaignsList();
+    applyPricingAndPromoState();
+    clearInterval(promoTimerInterval);
+    promoTimerInterval = setInterval(applyPricingAndPromoState, 1000);
+  });
+
+  // ================= SIMULADOR ULTRA-REALISTA DO PDV (SEM ROUBAR FOCO) =================
   let simProducts = [
     { name: "Cimento CP II 50kg", price: 36.90, promo: 33.90 },
     { name: "Areia Média Lavada (m³)", price: 110.00, promo: null },
@@ -1906,18 +2502,15 @@
     }
   }
 
-  // Digitação realista com cursor de texto piscando (|), seleção em azul e Backspace
   async function typeRealistically(inputId, newText, clearFirstWithSelect = false, charDelay = 75, token) {
     const el = document.getElementById(inputId);
     if (!el) return;
 
     el.classList.add("typing-active");
-    el.focus();
 
     if (clearFirstWithSelect && el.value.length > 0) {
-      // Mostra a seleção azul igual usuário real selecionando antes de digitar
-      el.select();
-      await simWait(260, token);
+      el.value = `[${el.value}]`;
+      await simWait(220, token);
       el.value = "|";
       await simWait(140, token);
     }
@@ -1926,13 +2519,11 @@
     for (let i = 0; i < newText.length; i++) {
       if (token !== simToken || simManualMode) throw new Error("stopped");
       current += newText[i];
-      // Mostra o tracinho "|" piscando na ponta do texto enquanto digita
       el.value = current + "|";
       el.dispatchEvent(new Event("input"));
       await simWait(charDelay, token);
     }
 
-    // Deixa o cursor piscando no fim por um instante e remove o "|"
     await simWait(140, token);
     el.value = current;
     el.classList.remove("typing-active");
@@ -2211,35 +2802,29 @@
         document.getElementById("simPromoSwitch").checked = false;
         simSyncPromoSwitch();
 
-        // Etapa 1: Pesquisando Cimento letra por letra com cursor de texto "|"
         document.getElementById("simNarratorLabel").textContent = "1. Digitando produto no balcão (busca automática no catálogo)...";
         document.getElementById("simStepCounter").textContent = "1/5";
         await movePointerTo("simInputProd", "text", true, token);
         await typeRealistically("simInputProd", "cim", false, 120, token);
         await simWait(600, token);
 
-        // Clica no item da lista suspensa com mãozinha
         await movePointerTo("simAcOpt-0", "hand", true, token);
         simChooseCatalogItem("Cimento CP II 50kg");
 
-        // Etapa 2: Seleciona o "1" da quantidade em azul e digita "10" tecla por tecla
         document.getElementById("simNarratorLabel").textContent = "2. Selecionando quantidade, ativando promoção e lançando...";
         document.getElementById("simStepCounter").textContent = "2/5";
         await movePointerTo("simInputQty", "text", true, token);
         await typeRealistically("simInputQty", "10", true, 130, token);
 
-        // Liga a chave deslizante laranja de Promoção
         await movePointerTo("simPromoBox", "hand", true, token);
         document.getElementById("simPromoSwitch").checked = true;
         simSyncPromoSwitch();
         await simWait(550, token);
 
-        // Clica no botão azul "+ Adicionar ao Pedido"
         await movePointerTo("simBtnAdd", "hand", true, token);
         simCommitAddItem();
         await simWait(600, token);
 
-        // Etapa 3: Adiciona segundo item (Areia)
         document.getElementById("simNarratorLabel").textContent = "3. Adicionando segundo item ao mesmo cliente...";
         document.getElementById("simStepCounter").textContent = "3/5";
         await movePointerTo("simInputProd", "text", true, token);
@@ -2255,14 +2840,12 @@
         simCommitAddItem();
         await simWait(850, token);
 
-        // Etapa 4: Gera o Recibo / Cupom Térmico
         document.getElementById("simNarratorLabel").textContent = "4. Gerando Comprovante / Cupom para impressão ou conferência...";
         document.getElementById("simStepCounter").textContent = "4/5";
         await movePointerTo("simBtnGoReceipt", "hand", true, token);
         simSelectTab("receipt");
         await simWait(2300, token);
 
-        // Etapa 5: Envia o resumo formatado no WhatsApp
         document.getElementById("simNarratorLabel").textContent = "5. Enviando orçamento formatado direto no WhatsApp do cliente...";
         document.getElementById("simStepCounter").textContent = "5/5";
         await movePointerTo("simTabZap", "hand", true, token);
@@ -2276,7 +2859,62 @@
 
   startRealisticDemo();
 
-  // ================= MURAL DE AVALIAÇÕES PÚBLICAS =================
+  // ================= MURAL DE AVALIAÇÕES E PRINTS DO WHATSAPP =================
+  function compressImageToBase64(file, maxWidth = 760, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.addAdminWhatsAppReview = async function() {
+    if (!isAdminUser) return;
+    const storeName = document.getElementById("adminReviewStore").value.trim() || "Cliente WhatsApp";
+    const comment = document.getElementById("adminReviewText").value.trim();
+    const stars = parseInt(document.getElementById("adminReviewStars").value, 10) || 5;
+    const fileInput = document.getElementById("adminReviewPhoto");
+    const file = fileInput.files[0];
+
+    if (!file && !comment) {
+      showToast("Selecione uma foto ou escreva um comentário.");
+      return;
+    }
+
+    let photoBase64 = "";
+    if (file) {
+      showToast("Processando e publicando imagem...");
+      photoBase64 = await compressImageToBase64(file);
+    }
+
+    await addDoc(collection(db, "avaliacoes"), {
+      storeId: "admin_whatsapp",
+      storeName,
+      stars,
+      comment,
+      photoBase64,
+      createdAt: Date.now()
+    });
+
+    document.getElementById("adminReviewStore").value = "";
+    document.getElementById("adminReviewText").value = "";
+    fileInput.value = "";
+    showToast("Depoimento publicado na página inicial!");
+  };
+
   onSnapshot(query(collection(db, "avaliacoes"), orderBy("createdAt", "desc")), (snap) => {
     const reviews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     const publicEl = document.getElementById("publicReviewsList");
@@ -2292,10 +2930,17 @@
       publicEl.innerHTML = reviews.map(r => {
         const stars = "★".repeat(Number(r.stars) || 5) + "☆".repeat(5 - (Number(r.stars) || 5));
         const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleDateString("pt-BR") : "";
+        const imgHtml = r.photoBase64
+          ? `<img src="${r.photoBase64}" alt="Depoimento WhatsApp" class="review-photo" onclick="openPhotoModal(this.src)" />`
+          : "";
+        const textHtml = r.comment ? `<div class="review-text">"${r.comment}"</div>` : "";
         return `
           <div class="review-card">
-            <div class="review-stars">${stars}</div>
-            <div class="review-text">"${r.comment}"</div>
+            <div>
+              <div class="review-stars">${stars}</div>
+              ${imgHtml}
+              ${textHtml}
+            </div>
             <div class="review-author">
               <strong>${r.storeName || "Loja Parceira"}</strong>
               <span>${dateStr}</span>
@@ -2311,8 +2956,8 @@
         : reviews.map(r => `
             <div class="item-row">
               <div>
-                <div class="item-title">${r.storeName} (${r.stars}★)</div>
-                <div class="item-meta">${r.comment}</div>
+                <div class="item-title">${r.storeName} (${r.stars}★) ${r.photoBase64 ? '<span style="font-size:0.72rem; color:#2563eb;">[Com Foto]</span>' : ''}</div>
+                <div class="item-meta">${r.comment || "Print do WhatsApp"}</div>
               </div>
               <button class="btn-icon" onclick="deletePublicReview('${r.id}')">✕</button>
             </div>
@@ -2334,6 +2979,7 @@
       storeName: storeSettings.name || "Loja Parceira",
       stars,
       comment,
+      photoBase64: "",
       createdAt: Date.now()
     });
 
@@ -2372,18 +3018,29 @@
       : "Validar Chave e Ativar Loja";
   };
 
-  window.requestKeyViaWhatsApp = function() {
+  window.requestKeyViaWhatsApp = async function() {
     const storeName = document.getElementById("registerStoreName").value.trim() || "Minha Loja";
     const planText = PLAN_LABELS[selectedPlan] || "Plano Mensal";
-    const msg = `Olá! Tenho interesse em ativar o *Pedido Rápido PDV* para a loja *${storeName}* no *${planText}*. Como faço o pagamento para receber a chave de ativação?`;
-    window.open(`https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    const activeCamp = getEffectiveActiveCampaign();
+
+    let couponTag = "";
+    if (activeCamp) {
+      const ok = await consumePromoSpotIfApplicable(activeCamp.id);
+      if (!ok) return;
+      couponTag = activeCamp.code
+        ? ` usando o cupom *${activeCamp.code}* (${activeCamp.title})`
+        : ` na campanha *${activeCamp.title}*`;
+    }
+
+    const msg = `Olá! Tenho interesse em ativar o *Pedido Rápido PDV* para a loja *${storeName}* no *${planText}*${couponTag}. Como faço o pagamento para receber a chave de ativação?`;
+    window.open(`https://wa.me/${dynamicWhatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
   window.renewViaWhatsApp = function() {
     const keyCode = document.getElementById("expiredKeyDisplay").textContent || "-";
     const storeName = storeSettings.name || "Minha Loja";
     const msg = `Olá! Gostaria de renovar/ativar a assinatura do *Pedido Rápido PDV* para a loja *${storeName}* (Licença: ${keyCode}).`;
-    window.open(`https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    window.open(`https://wa.me/${dynamicWhatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
   // ================= VALIDAÇÃO DE CPF & BASE DE CLIENTES =================
@@ -2443,1342 +3100,4 @@
     try {
       const trialSnap = await getDoc(doc(db, "cpfs_teste", digits));
       if (trialSnap.exists()) {
-        statusEl.textContent = "✕ Este CPF já utilizou o teste grátis de 7 dias. Escolha um plano pago.";
-        statusEl.className = "cpf-status cpf-invalid";
-      } else {
-        statusEl.textContent = "✓ CPF válido e liberado para o teste grátis de 7 dias!";
-        statusEl.className = "cpf-status cpf-valid";
-      }
-    } catch (_) {
-      statusEl.textContent = "✓ CPF válido!";
-      statusEl.className = "cpf-status cpf-valid";
-    }
-  };
-
-  function updateCpfStatusUI(cpfRaw, matchedClient = null) {
-    const label = document.getElementById("cpfStatusLabel");
-    const digits = cleanDigits(cpfRaw);
-    if (digits.length === 0) {
-      label.textContent = "";
-      label.className = "cpf-status";
-      return;
-    }
-    if (digits.length < 11) {
-      label.textContent = "Digite os 11 dígitos...";
-      label.className = "cpf-status";
-      return;
-    }
-    if (!isValidCPF(digits)) {
-      label.textContent = "✕ CPF inválido (verifique os números)";
-      label.className = "cpf-status cpf-invalid";
-      return;
-    }
-    if (matchedClient) {
-      label.textContent = "✓ CPF válido • Cadastro encontrado!";
-      label.className = "cpf-status cpf-valid";
-    } else {
-      label.textContent = "✓ CPF válido (novo cliente)";
-      label.className = "cpf-status cpf-valid";
-    }
-  }
-
-  let clientContactTimer = null;
-  window.handleCpfInput = async function(input) {
-    input.value = formatCpf(input.value);
-    const digits = cleanDigits(input.value);
-    const order = getCurrentOrder();
-
-    if (digits.length === 11 && isValidCPF(digits)) {
-      const found = clientsDb.find(c => c.cpf === digits);
-      updateCpfStatusUI(digits, found);
-
-      if (found) {
-        document.getElementById("clientName").value = found.name || "";
-        document.getElementById("clientPhone").value = found.phone || "";
-        document.getElementById("clientAddress").value = found.address || "";
-        showToast(`Cliente localizado: ${found.name}`);
-
-        if (order && currentStoreId) {
-          await updateDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id), {
-            clientCpf: formatCpf(digits),
-            clientName: found.name || order.clientName,
-            clientPhone: found.phone || "",
-            clientAddress: found.address || "",
-            updatedAt: Date.now()
-          });
-        }
-        return;
-      }
-    } else {
-      updateCpfStatusUI(digits, null);
-    }
-
-    handleClientContactInput();
-  };
-
-  window.handleClientContactInput = function() {
-    const order = getCurrentOrder();
-    if (!order || !currentStoreId) return;
-    clearTimeout(clientContactTimer);
-    clientContactTimer = setTimeout(() => {
-      updateDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id), {
-        clientCpf: document.getElementById("clientCpf").value.trim(),
-        clientPhone: document.getElementById("clientPhone").value.trim(),
-        clientAddress: document.getElementById("clientAddress").value.trim(),
-        attendant: attendantName,
-        updatedAt: Date.now()
-      });
-    }, 450);
-  };
-
-  window.saveCurrentClientToBase = async function(silent = false) {
-    if (!currentStoreId) return;
-    const cpfDigits = cleanDigits(document.getElementById("clientCpf").value);
-    const name = document.getElementById("clientName").value.trim();
-    const phone = document.getElementById("clientPhone").value.trim();
-    const address = document.getElementById("clientAddress").value.trim();
-
-    if (!cpfDigits) {
-      if (!silent) showToast("Informe o CPF do cliente para salvar a ficha.");
-      return;
-    }
-    if (!isValidCPF(cpfDigits)) {
-      if (!silent) showToast("CPF inválido! Corrija antes de salvar.");
-      return;
-    }
-    if (!name) {
-      if (!silent) showToast("Informe o nome do cliente.");
-      return;
-    }
-
-    await setDoc(doc(db, "lojas", currentStoreId, "clientes", cpfDigits), {
-      cpf: cpfDigits,
-      cpfFormatted: formatCpf(cpfDigits),
-      name,
-      phone,
-      address,
-      updatedAt: Date.now()
-    }, { merge: true });
-
-    if (!silent) showToast("Ficha do cliente salva na base da loja!");
-  };
-
-  window.saveClientFromTab = async function() {
-    if (!currentStoreId) return;
-    const cpfDigits = cleanDigits(document.getElementById("crmCpf").value);
-    const name = document.getElementById("crmName").value.trim();
-    const phone = document.getElementById("crmPhone").value.trim();
-    const address = document.getElementById("crmAddress").value.trim();
-
-    if (!isValidCPF(cpfDigits)) {
-      showToast("CPF inválido! Verifique os 11 dígitos.");
-      return;
-    }
-    if (!name) {
-      showToast("Informe o nome completo do cliente.");
-      return;
-    }
-
-    await setDoc(doc(db, "lojas", currentStoreId, "clientes", cpfDigits), {
-      cpf: cpfDigits,
-      cpfFormatted: formatCpf(cpfDigits),
-      name,
-      phone,
-      address,
-      updatedAt: Date.now()
-    }, { merge: true });
-
-    document.getElementById("crmCpf").value = "";
-    document.getElementById("crmName").value = "";
-    document.getElementById("crmPhone").value = "";
-    document.getElementById("crmAddress").value = "";
-    showToast("Cliente cadastrado com sucesso!");
-  };
-
-  window.deleteClientRecord = async function(cpf) {
-    if (!currentStoreId) return;
-    if (confirm("Remover este cliente da base da loja?")) {
-      await deleteDoc(doc(db, "lojas", currentStoreId, "clientes", cpf));
-      showToast("Cliente removido.");
-    }
-  };
-
-  window.useClientInCurrentOrder = async function(cpf) {
-    const c = clientsDb.find(item => item.cpf === cpf);
-    const order = getCurrentOrder();
-    if (!c || !order || !currentStoreId) return;
-
-    await updateDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id), {
-      clientCpf: c.cpfFormatted || formatCpf(c.cpf),
-      clientName: c.name,
-      clientPhone: c.phone || "",
-      clientAddress: c.address || "",
-      updatedAt: Date.now()
-    });
-    switchTab("order");
-    showToast(`Cliente ${c.name} vinculado ao pedido!`);
-  };
-
-  function renderClientsDatabase() {
-    document.getElementById("clientsCount").textContent = clientsDb.length;
-    const q = (document.getElementById("crmSearch").value || "").toLowerCase().trim();
-    const filtered = clientsDb.filter(c =>
-      (c.name || "").toLowerCase().includes(q) ||
-      (c.cpf || "").includes(cleanDigits(q)) ||
-      (c.phone || "").toLowerCase().includes(q)
-    );
-
-    const listEl = document.getElementById("crmList");
-    if (filtered.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">Nenhum cliente cadastrado ainda.</div>';
-      return;
-    }
-
-    listEl.innerHTML = filtered.map(c => `
-      <div class="item-row" style="flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 220px;">
-          <div class="item-title">${c.name} <span style="font-size:0.78rem; color:var(--muted);">(${c.cpfFormatted || formatCpf(c.cpf)})</span></div>
-          <div class="item-meta">
-            Tel: <strong>${c.phone || "Não informado"}</strong> • End: ${c.address || "Não informado"}
-          </div>
-        </div>
-        <div class="item-right">
-          <button class="btn-secondary" onclick="useClientInCurrentOrder('${c.cpf}')">Usar no Pedido</button>
-          <button class="btn-icon" onclick="deleteClientRecord('${c.cpf}')">✕</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  // ================= AUTENTICAÇÃO E LICENÇA =================
-  window.setAuthMode = function(mode) {
-    authMode = mode;
-    errorBox.style.display = "none";
-    document.getElementById("btnModeLogin").classList.toggle("active", mode === "login");
-    document.getElementById("btnModeRegister").classList.toggle("active", mode === "register");
-    document.getElementById("registerFields").style.display = mode === "register" ? "block" : "none";
-
-    if (mode === "register") {
-      const isTrial = selectedPlan === "trial";
-      document.getElementById("trialCpfPanel").style.display = isTrial ? "block" : "none";
-      document.getElementById("paidKeyPanel").style.display = isTrial ? "none" : "block";
-      document.getElementById("btnSubmitAuth").textContent = isTrial
-        ? "Validar CPF e Começar Teste Grátis (7 Dias)"
-        : "Validar Chave e Ativar Loja";
-    } else {
-      document.getElementById("btnSubmitAuth").textContent = "Entrar na Loja";
-    }
-  };
-
-  document.getElementById("attendantNameInput").value = attendantName !== "Balcão" ? attendantName : "";
-
-  document.getElementById("btnSubmitAuth").addEventListener("click", async () => {
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-    const pass = document.getElementById("loginPassword").value;
-    const att = document.getElementById("attendantNameInput").value.trim() || "Balcão";
-
-    if (!email || !pass) {
-      showLoginError("Preencha o e-mail e a senha.");
-      return;
-    }
-
-    localStorage.setItem("attendant_name", att);
-    attendantName = att;
-    errorBox.style.display = "none";
-
-    try {
-      if (authMode === "register") {
-        const storeNameInput = document.getElementById("registerStoreName").value.trim();
-        if (!storeNameInput) {
-          showLoginError("Informe o nome da sua loja ou depósito.");
-          return;
-        }
-
-        if (selectedPlan === "trial") {
-          const cpfDigits = cleanDigits(document.getElementById("trialCpfInput").value);
-          if (!isValidCPF(cpfDigits)) {
-            showLoginError("Informe um CPF válido para liberar os 7 dias de teste grátis.");
-            return;
-          }
-
-          const cpfSnap = await getDoc(doc(db, "cpfs_teste", cpfDigits));
-          if (cpfSnap.exists()) {
-            showLoginError("Este CPF já utilizou o período de teste grátis de 7 dias. Escolha um plano pago ao lado para ativar sua loja.");
-            return;
-          }
-
-          pendingNewStoreName = storeNameInput;
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          const uid = cred.user.uid;
-          const trialCode = `TESTE-${Math.floor(1000 + Math.random() * 9000)}-${Math.random().toString(36).substring(2, 5).toUpperCase()}`;
-          const now = Date.now();
-          const expiresAt = now + 7 * 24 * 60 * 60 * 1000;
-
-          await setDoc(doc(db, "cpfs_teste", cpfDigits), {
-            cpf: cpfDigits,
-            cpfFormatted: formatCpf(cpfDigits),
-            uid,
-            email,
-            storeName: storeNameInput,
-            trialCode,
-            usedAt: now
-          });
-
-          await setDoc(doc(db, "chaves", trialCode), {
-            code: trialCode,
-            note: `Teste Grátis 7d • CPF ${formatCpf(cpfDigits)}`,
-            days: 7,
-            isTrial: true,
-            ownerCpf: cpfDigits,
-            usedBy: uid,
-            usedEmail: email,
-            storeName: storeNameInput,
-            blocked: false,
-            createdAt: now,
-            activatedAt: now,
-            expiresAt: expiresAt
-          });
-
-          await setDoc(doc(db, "lojas", uid, "config", "dados"), {
-            name: storeNameInput,
-            doc: formatCpf(cpfDigits),
-            phone: "",
-            address: "",
-            licenseKey: trialCode
-          });
-          return;
-        }
-
-        const keyCode = document.getElementById("licenseKeyInput").value.trim().toUpperCase();
-        if (!keyCode) {
-          showLoginError("Informe a Chave de Ativação ou selecione o Teste Grátis de 7 dias ao lado.");
-          return;
-        }
-
-        const keyRef = doc(db, "chaves", keyCode);
-        const keySnap = await getDoc(keyRef);
-
-        if (!keySnap.exists()) {
-          showLoginError("Chave de ativação inválida ou inexistente.");
-          return;
-        }
-
-        const keyData = keySnap.data();
-        if (keyData.blocked) {
-          showLoginError("Esta chave foi bloqueada pelo administrador.");
-          return;
-        }
-        if (keyData.usedBy) {
-          showLoginError("Esta chave já foi utilizada por outra loja.");
-          return;
-        }
-
-        pendingNewStoreName = storeNameInput;
-        const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        const uid = cred.user.uid;
-
-        const days = Number(keyData.days) || 0;
-        const expiresAt = days > 0 ? Date.now() + days * 24 * 60 * 60 * 1000 : null;
-
-        await updateDoc(keyRef, {
-          usedBy: uid,
-          usedEmail: email,
-          storeName: storeNameInput,
-          activatedAt: Date.now(),
-          expiresAt: expiresAt
-        });
-
-        await setDoc(doc(db, "lojas", uid, "config", "dados"), {
-          name: storeNameInput,
-          doc: "",
-          phone: "",
-          address: "",
-          licenseKey: keyCode
-        });
-      } else {
-        await signInWithEmailAndPassword(auth, email, pass);
-      }
-    } catch (err) {
-      if (err.code === "auth/email-already-in-use") {
-        showLoginError("Este e-mail já está cadastrado. Clique em 'Já tenho conta' para entrar.");
-      } else if (err.code === "auth/weak-password") {
-        showLoginError("A senha precisa ter pelo menos 6 caracteres.");
-      } else if (err.code === "auth/invalid-credential" || err.code === "auth/user-not-found" || err.code === "auth/wrong-password") {
-        showLoginError("E-mail ou senha incorretos.");
-      } else {
-        showLoginError("Erro: " + err.message);
-      }
-    }
-  });
-
-  document.getElementById("btnLogout").addEventListener("click", () => {
-    cleanupListeners();
-    currentStoreId = null;
-    signOut(auth);
-  });
-
-  function cleanupListeners() {
-    if (unsubConfig) unsubConfig();
-    if (unsubCatalog) unsubCatalog();
-    if (unsubClients) unsubClients();
-    if (unsubOrders) unsubOrders();
-    if (unsubLicense) unsubLicense();
-    if (unsubAdminKeys) unsubAdminKeys();
-  }
-
-  onAuthStateChanged(auth, async (user) => {
-    if (user) {
-      currentStoreId = user.uid;
-      isAdminUser = (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
-      activeOrderId = localStorage.getItem(`active_order_${currentStoreId}`) || null;
-
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("expiredScreen").style.display = "none";
-      document.getElementById("appScreen").style.display = "block";
-      document.getElementById("currentAttendantDisplay").textContent = attendantName;
-      document.getElementById("tabBtnAdmin").style.display = isAdminUser ? "inline-block" : "none";
-
-      startStoreListeners(currentStoreId);
-      if (isAdminUser) {
-        startAdminListener();
-      }
-    } else {
-      cleanupListeners();
-      document.getElementById("loginScreen").style.display = "block";
-      document.getElementById("expiredScreen").style.display = "none";
-      document.getElementById("appScreen").style.display = "none";
-    }
-  });
-
-  function startStoreListeners(storeId) {
-    cleanupListeners();
-
-    unsubConfig = onSnapshot(doc(db, "lojas", storeId, "config", "dados"), (snap) => {
-      if (snap.exists()) {
-        storeSettings = { ...storeSettings, ...snap.data() };
-      } else if (pendingNewStoreName) {
-        storeSettings.name = pendingNewStoreName;
-      }
-
-      document.getElementById("headerStoreName").textContent = storeSettings.name || "Minha Loja";
-      document.getElementById("setStoreName").value = storeSettings.name || "";
-      document.getElementById("setStoreDoc").value = storeSettings.doc || "";
-      document.getElementById("setStorePhone").value = storeSettings.phone || "";
-      document.getElementById("setStoreAddress").value = storeSettings.address || "";
-
-      if (!isAdminUser && storeSettings.licenseKey) {
-        watchStoreLicense(storeSettings.licenseKey);
-      } else if (isAdminUser) {
-        document.getElementById("licenseStatusBadge").textContent = "Admin Master";
-      }
-    });
-
-    unsubCatalog = onSnapshot(query(collection(db, "lojas", storeId, "catalogo"), orderBy("name")), (snap) => {
-      catalog = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderCatalog();
-    });
-
-    unsubClients = onSnapshot(query(collection(db, "lojas", storeId, "clientes"), orderBy("name")), (snap) => {
-      clientsDb = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderClientsDatabase();
-    });
-
-    unsubOrders = onSnapshot(query(collection(db, "lojas", storeId, "pedidos"), orderBy("createdAt", "desc")), async (snap) => {
-      allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      const openOrders = allOrders.filter(o => o.status === "open");
-
-      if (openOrders.length === 0) {
-        await createNewOrder(true);
-        return;
-      }
-
-      if (!activeOrderId || !openOrders.some(o => o.id === activeOrderId)) {
-        activeOrderId = openOrders[0].id;
-        localStorage.setItem(`active_order_${storeId}`, activeOrderId);
-      }
-
-      renderClientsBar();
-      renderActiveOrder();
-      renderClosedOrders();
-    });
-  }
-
-  function watchStoreLicense(keyCode) {
-    if (unsubLicense) unsubLicense();
-    unsubLicense = onSnapshot(doc(db, "chaves", keyCode), (snap) => {
-      if (!snap.exists()) return;
-      const data = snap.data();
-      const now = Date.now();
-      const expired = data.expiresAt && now > data.expiresAt;
-
-      if (data.blocked || expired) {
-        document.getElementById("appScreen").style.display = "none";
-        document.getElementById("expiredScreen").style.display = "block";
-        document.getElementById("expiredKeyDisplay").textContent = keyCode;
-        document.getElementById("expiredReasonText").textContent = data.blocked
-          ? "O acesso desta licença foi suspenso pelo administrador."
-          : (data.isTrial
-              ? `Seu teste grátis de 7 dias encerrou em ${new Date(data.expiresAt).toLocaleDateString("pt-BR")}. Escolha um plano para continuar com todos os seus dados salvos!`
-              : `Sua assinatura venceu em ${new Date(data.expiresAt).toLocaleDateString("pt-BR")}. Renove sua licença para continuar.`);
-      } else {
-        document.getElementById("expiredScreen").style.display = "none";
-        document.getElementById("appScreen").style.display = "block";
-        const badge = document.getElementById("licenseStatusBadge");
-        if (data.expiresAt) {
-          const daysLeft = Math.ceil((data.expiresAt - now) / (1000 * 60 * 60 * 24));
-          badge.textContent = data.isTrial
-            ? `Teste Grátis (${daysLeft}d restantes)`
-            : `Ativa (${daysLeft}d restantes)`;
-        } else {
-          badge.textContent = "Licença Vitalícia";
-        }
-      }
-    });
-  }
-
-  function startAdminListener() {
-    unsubAdminKeys = onSnapshot(query(collection(db, "chaves"), orderBy("createdAt", "desc")), (snap) => {
-      const keys = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAdminKeys(keys);
-    });
-  }
-
-  window.generateNewLicenseKey = async function() {
-    if (!isAdminUser) return;
-    const note = document.getElementById("newKeyClientNote").value.trim() || "Cliente Avulso";
-    const days = parseInt(document.getElementById("newKeyDays").value, 10);
-    const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const randomNum = Math.floor(1000 + Math.random() * 9000);
-    const code = `LOJA-${randomNum}-${randomPart}`;
-
-    await setDoc(doc(db, "chaves", code), {
-      code,
-      note,
-      days,
-      isTrial: days === 7,
-      usedBy: null,
-      usedEmail: null,
-      storeName: null,
-      blocked: false,
-      createdAt: Date.now(),
-      activatedAt: null,
-      expiresAt: null
-    });
-
-    document.getElementById("newKeyClientNote").value = "";
-    navigator.clipboard?.writeText(code);
-    showToast(`Chave ${code} gerada e copiada!`);
-  };
-
-  window.copyLicenseKey = function(code) {
-    navigator.clipboard.writeText(code).then(() => {
-      showToast(`Chave ${code} copiada!`);
-    });
-  };
-
-  window.renewLicenseDays = async function(code, currentExpiresAt, addDays) {
-    const base = (currentExpiresAt && currentExpiresAt > Date.now()) ? currentExpiresAt : Date.now();
-    const newExpires = base + addDays * 24 * 60 * 60 * 1000;
-    await updateDoc(doc(db, "chaves", code), {
-      expiresAt: newExpires,
-      isTrial: false,
-      blocked: false
-    });
-    showToast(`+${addDays} dias adicionados à chave ${code}!`);
-  };
-
-  window.toggleBlockLicense = async function(code, currentBlocked) {
-    await updateDoc(doc(db, "chaves", code), { blocked: !currentBlocked });
-    showToast(!currentBlocked ? `Chave ${code} bloqueada!` : `Chave ${code} desbloqueada!`);
-  };
-
-  window.deleteLicenseKey = async function(code) {
-    if (confirm(`Excluir permanentemente a chave ${code}?`)) {
-      await deleteDoc(doc(db, "chaves", code));
-      showToast("Chave excluída.");
-    }
-  };
-
-  function renderAdminKeys(keys) {
-    const listEl = document.getElementById("adminKeysList");
-    if (keys.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">Nenhuma chave gerada ainda.</div>';
-      return;
-    }
-
-    listEl.innerHTML = keys.map(k => {
-      const isUsed = Boolean(k.usedBy);
-      const isExpired = k.expiresAt && Date.now() > k.expiresAt;
-      let statusBadge = "";
-
-      if (k.blocked) {
-        statusBadge = '<span style="background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:6px; font-size:0.72rem; font-weight:700;">BLOQUEADA</span>';
-      } else if (!isUsed) {
-        statusBadge = '<span style="background:#dbeafe; color:#1d4ed8; padding:2px 6px; border-radius:6px; font-size:0.72rem; font-weight:700;">DISPONÍVEL (Não usada)</span>';
-      } else if (isExpired) {
-        statusBadge = '<span style="background:#fef3c7; color:#b45309; padding:2px 6px; border-radius:6px; font-size:0.72rem; font-weight:700;">VENCIDA</span>';
-      } else if (k.isTrial) {
-        statusBadge = '<span style="background:#e0e7ff; color:#3730a3; padding:2px 6px; border-radius:6px; font-size:0.72rem; font-weight:700;">TESTE 7 DIAS</span>';
-      } else {
-        statusBadge = '<span style="background:#dcfce7; color:#15803d; padding:2px 6px; border-radius:6px; font-size:0.72rem; font-weight:700;">ATIVA PAGA</span>';
-      }
-
-      const planLabel = k.days > 0 ? `${k.days} dias` : "Vitalícia";
-      const validStr = k.expiresAt
-        ? `Vence em: <strong>${new Date(k.expiresAt).toLocaleDateString("pt-BR")}</strong>`
-        : (isUsed ? "Sem vencimento" : `Plano: ${planLabel}`);
-
-      return `
-        <div class="item-row" style="flex-wrap: wrap;">
-          <div style="flex: 1; min-width: 230px;">
-            <div class="item-title">
-              <span class="key-code-box">${k.code}</span>
-              ${statusBadge}
-            </div>
-            <div class="item-meta">
-              Obs: <strong>${k.note || "-"}</strong> • ${validStr}
-              ${isUsed ? `<br/>Loja: <strong>${k.storeName || "-"}</strong> (${k.usedEmail})` : ""}
-            </div>
-          </div>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-            <button class="btn-secondary" onclick="copyLicenseKey('${k.code}')">Copiar</button>
-            ${isUsed ? `<button class="btn-secondary" style="background:#dcfce7; color:#15803d;" onclick="renewLicenseDays('${k.code}', ${k.expiresAt || 0}, 30)">+30d</button>` : ""}
-            <button class="btn-secondary" onclick="toggleBlockLicense('${k.code}', ${Boolean(k.blocked)})">${k.blocked ? "Desbloquear" : "Bloquear"}</button>
-            <button class="btn-icon" onclick="deleteLicenseKey('${k.code}')">✕</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  window.switchTab = function(tab) {
-    ["order", "closed", "catalog", "clients", "settings", "admin"].forEach(t => {
-      const content = document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1));
-      const btn = document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1));
-      if (content) content.classList.toggle("active", t === tab);
-      if (btn) btn.classList.toggle("active", t === tab);
-    });
-  };
-
-  function getCurrentOrder() {
-    return allOrders.find(o => o.id === activeOrderId) || null;
-  }
-
-  window.selectOrder = function(id) {
-    activeOrderId = id;
-    localStorage.setItem(`active_order_${currentStoreId}`, id);
-    renderClientsBar();
-    renderActiveOrder();
-  };
-
-  window.createNewOrder = async function(silent = false) {
-    if (!currentStoreId) return;
-    const openCount = allOrders.filter(o => o.status === "open").length;
-    const code = Math.floor(1000 + Math.random() * 9000);
-    const docRef = await addDoc(collection(db, "lojas", currentStoreId, "pedidos"), {
-      code,
-      clientName: `Cliente ${openCount + 1}`,
-      clientCpf: "",
-      clientPhone: "",
-      clientAddress: "",
-      status: "open",
-      sentWhatsApp: false,
-      attendant: attendantName,
-      paymentMethod: "A definir",
-      amountPaid: 0,
-      items: [],
-      createdAt: Date.now(),
-      updatedAt: Date.now()
-    });
-    activeOrderId = docRef.id;
-    localStorage.setItem(`active_order_${currentStoreId}`, activeOrderId);
-    if (!silent) showToast("Novo atendimento aberto!");
-  };
-
-  function renderClientsBar() {
-    const openOrders = allOrders.filter(o => o.status === "open");
-    document.getElementById("openCount").textContent = openOrders.length;
-
-    const bar = document.getElementById("clientsBar");
-    bar.innerHTML = openOrders.map(o => `
-      <div class="client-pill ${o.id === activeOrderId ? "active" : ""}" onclick="selectOrder('${o.id}')">
-        <span>${o.clientName || "Sem nome"}</span>
-        <span style="opacity: 0.75; font-size: 0.78rem;">(${(o.items || []).length})</span>
-      </div>
-    `).join("") + `<button class="client-pill-new" onclick="createNewOrder()">+ Novo Cliente</button>`;
-  }
-
-  let clientSaveTimer = null;
-  document.getElementById("clientName").addEventListener("input", (e) => {
-    const order = getCurrentOrder();
-    if (!order || !currentStoreId) return;
-    clearTimeout(clientSaveTimer);
-    clientSaveTimer = setTimeout(() => {
-      updateDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id), {
-        clientName: e.target.value,
-        attendant: attendantName,
-        updatedAt: Date.now()
-      });
-    }, 400);
-  });
-
-  window.saveOrderMeta = async function() {
-    const order = getCurrentOrder();
-    if (!order || !currentStoreId) return;
-    await updateDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id), {
-      paymentMethod: document.getElementById("paymentMethod").value,
-      amountPaid: parseFloat(document.getElementById("amountPaid").value) || 0,
-      attendant: attendantName,
-      updatedAt: Date.now()
-    });
-  };
-
-  window.duplicateCurrentOrder = async function() {
-    const order = getCurrentOrder();
-    if (!order || !currentStoreId) return;
-    const code = Math.floor(1000 + Math.random() * 9000);
-    const docRef = await addDoc(collection(db, "lojas", currentStoreId, "pedidos"), {
-      code,
-      clientName: `${order.clientName} (Cópia)`,
-      clientCpf: order.clientCpf || "",
-      clientPhone: order.clientPhone || "",
-      clientAddress: order.clientAddress || "",
-      status: "open",
-      sentWhatsApp: false,
-      attendant: attendantName,
-      paymentMethod: order.paymentMethod || "A definir",
-      amountPaid: 0,
-      items: [...(order.items || [])],
-      createdAt: Date.now(),
-      updatedAt: Date.now()
-    });
-    activeOrderId = docRef.id;
-    showToast("Atendimento duplicado!");
-  };
-
-  window.deleteCurrentOrder = async function() {
-    const order = getCurrentOrder();
-    if (!order || !currentStoreId) return;
-    if (confirm(`Excluir o atendimento de "${order.clientName}"?`)) {
-      await deleteDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id));
-      showToast("Atendimento excluído.");
-    }
-  };
-
-  function calcItemTotals(item) {
-    const gross = item.qty * item.price;
-    let discount = 0;
-
-    if (item.promoActive && item.discountValue > 0) {
-      if (item.discountType === "promoPrice") {
-        const diff = Math.max(0, item.price - item.discountValue);
-        discount = Math.min(diff * item.qty, gross);
-      } else if (item.discountType === "percent") {
-        discount = gross * (Math.min(item.discountValue, 100) / 100);
-      } else {
-        discount = Math.min(item.discountValue * item.qty, gross);
-      }
-    }
-    return { gross, discount, net: gross - discount };
-  }
-
-  function calcOrderTotals(order) {
-    let totalGross = 0;
-    let totalDiscount = 0;
-    (order.items || []).forEach(item => {
-      const { gross, discount } = calcItemTotals(item);
-      totalGross += gross;
-      totalDiscount += discount;
-    });
-    return { totalGross, totalDiscount, finalTotal: totalGross - totalDiscount };
-  }
-
-  function renderActiveOrder() {
-    const order = getCurrentOrder();
-    if (!order) return;
-
-    const clientInput = document.getElementById("clientName");
-    if (document.activeElement !== clientInput) clientInput.value = order.clientName || "";
-
-    const cpfInput = document.getElementById("clientCpf");
-    if (document.activeElement !== cpfInput) {
-      cpfInput.value = order.clientCpf || "";
-      const found = clientsDb.find(c => c.cpf === cleanDigits(order.clientCpf));
-      updateCpfStatusUI(order.clientCpf || "", found);
-    }
-
-    const phoneInput = document.getElementById("clientPhone");
-    if (document.activeElement !== phoneInput) phoneInput.value = order.clientPhone || "";
-
-    const addrInput = document.getElementById("clientAddress");
-    if (document.activeElement !== addrInput) addrInput.value = order.clientAddress || "";
-
-    document.getElementById("paymentMethod").value = order.paymentMethod || "A definir";
-    const paidInput = document.getElementById("amountPaid");
-    if (document.activeElement !== paidInput) {
-      paidInput.value = order.amountPaid > 0 ? order.amountPaid : "";
-    }
-
-    const listEl = document.getElementById("itemsList");
-    const items = order.items || [];
-
-    if (items.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">Nenhum item adicionado para este cliente ainda.</div>';
-    } else {
-      listEl.innerHTML = items.map((item, idx) => {
-        const { gross, discount, net } = calcItemTotals(item);
-        let promoBadge = "";
-        if (item.discountValue > 0) {
-          let label = item.discountType === "promoPrice"
-            ? `Promo ${formatBRL(item.discountValue)}/un`
-            : item.discountType === "percent"
-              ? `${item.discountValue}% OFF`
-              : `-${formatBRL(item.discountValue)}/un`;
-
-          promoBadge = item.promoActive
-            ? `<span class="badge-promo" onclick="toggleItemPromo(${idx})">${label} (ON)</span>`
-            : `<span class="badge-promo-off" onclick="toggleItemPromo(${idx})">${label} (OFF)</span>`;
-        }
-
-        return `
-          <div class="item-row">
-            <div>
-              <div class="item-title">
-                <span>${item.name}</span>
-                ${promoBadge}
-              </div>
-              <div class="item-meta">${item.qty}x ${formatBRL(item.price)}</div>
-            </div>
-            <div class="item-right">
-              <div>
-                ${discount > 0 ? `<span class="item-old-price">${formatBRL(gross)}</span>` : ""}
-                <span class="item-price">${formatBRL(net)}</span>
-              </div>
-              <button class="btn-icon" onclick="removeItem(${idx})">✕</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    const { totalGross, totalDiscount, finalTotal } = calcOrderTotals(order);
-    document.getElementById("grossTotal").textContent = formatBRL(totalGross);
-    document.getElementById("finalTotal").textContent = formatBRL(finalTotal);
-
-    const discountRow = document.getElementById("discountRow");
-    if (totalDiscount > 0) {
-      discountRow.style.display = "flex";
-      document.getElementById("discountTotal").textContent = `- ${formatBRL(totalDiscount)}`;
-    } else {
-      discountRow.style.display = "none";
-    }
-  }
-
-  const prodNameInput = document.getElementById("prodName");
-  const prodQtyInput = document.getElementById("prodQty");
-  const prodPriceInput = document.getElementById("prodPrice");
-  const promoToggle = document.getElementById("promoToggle");
-  const discountTypeSelect = document.getElementById("discountType");
-  const discountValueInput = document.getElementById("discountValue");
-  const acList = document.getElementById("autocompleteList");
-
-  prodNameInput.addEventListener("input", () => {
-    const q = prodNameInput.value.toLowerCase().trim();
-    selectedAcIndex = -1;
-    if (!q || catalog.length === 0) {
-      acList.classList.remove("open");
-      return;
-    }
-    filteredSuggestions = catalog.filter(p => p.name.toLowerCase().includes(q));
-    if (filteredSuggestions.length === 0) {
-      acList.classList.remove("open");
-      return;
-    }
-    renderAutocomplete();
-  });
-
-  prodNameInput.addEventListener("keydown", (e) => {
-    if (acList.classList.contains("open")) {
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        selectedAcIndex = (selectedAcIndex + 1) % filteredSuggestions.length;
-        renderAutocomplete();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        selectedAcIndex = (selectedAcIndex - 1 + filteredSuggestions.length) % filteredSuggestions.length;
-        renderAutocomplete();
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        const chosen = selectedAcIndex >= 0 ? filteredSuggestions[selectedAcIndex] : filteredSuggestions[0];
-        if (chosen) applyCatalogProduct(chosen);
-      } else if (e.key === "Escape") {
-        acList.classList.remove("open");
-      }
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      addItem();
-    }
-  });
-
-  [prodQtyInput, prodPriceInput, discountValueInput].forEach(el => {
-    el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        addItem();
-      }
-    });
-  });
-
-  function renderAutocomplete() {
-    acList.innerHTML = filteredSuggestions.map((p, idx) => `
-      <div class="autocomplete-item ${idx === selectedAcIndex ? "selected" : ""}" onclick="applyCatalogProductById('${p.id}')">
-        <span style="font-weight:600;">${p.name}</span>
-        <div style="text-align:right; font-size:0.82rem;">
-          <span>${formatBRL(p.price)}</span>
-          ${p.promoPrice !== null ? `<span style="color:#b45309; font-weight:700; display:block;">Promo: ${formatBRL(p.promoPrice)}</span>` : ""}
-        </div>
-      </div>
-    `).join("");
-    acList.classList.add("open");
-  }
-
-  window.applyCatalogProductById = function(id) {
-    const p = catalog.find(item => item.id === id);
-    if (p) applyCatalogProduct(p);
-  };
-
-  function applyCatalogProduct(p) {
-    prodNameInput.value = p.name;
-    prodPriceInput.value = p.price;
-    if (p.promoPrice !== null && p.promoPrice < p.price) {
-      discountTypeSelect.value = "promoPrice";
-      discountValueInput.value = p.promoPrice;
-    } else {
-      discountTypeSelect.value = "percent";
-      discountValueInput.value = "";
-    }
-    promoToggle.checked = false;
-    togglePromoUI(false);
-    acList.classList.remove("open");
-    prodQtyInput.focus();
-    prodQtyInput.select();
-  }
-
-  window.togglePromoUI = function(shouldFocus = true) {
-    const isChecked = promoToggle.checked;
-    const promoBox = document.getElementById("promoBox");
-    const promoInputs = document.getElementById("promoInputs");
-    promoBox.classList.toggle("active", isChecked);
-    promoInputs.style.opacity = isChecked ? "1" : "0.45";
-    promoInputs.style.pointerEvents = isChecked ? "auto" : "none";
-    if (isChecked && shouldFocus && !discountValueInput.value) {
-      discountValueInput.focus();
-    }
-  };
-
-  window.addItem = async function() {
-    const order = getCurrentOrder();
-    if (!order || !currentStoreId) return;
-
-    const name = prodNameInput.value.trim();
-    const qty = parseFloat(prodQtyInput.value);
-    const price = parseFloat(prodPriceInput.value);
-    const promoActive = promoToggle.checked;
-    const discountType = discountTypeSelect.value;
-    const discountValue = parseFloat(discountValueInput.value) || 0;
-
-    if (!name || isNaN(qty) || qty <= 0 || isNaN(price) || price < 0) {
-      showToast("Preencha produto, quantidade e valor.");
-      return;
-    }
-
-    const updatedItems = [...(order.items || []), {
-      name, qty, price, promoActive, discountType, discountValue
-    }];
-
-    await updateDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id), {
-      items: updatedItems,
-      attendant: attendantName,
-      updatedAt: Date.now()
-    });
-
-    prodNameInput.value = "";
-    prodQtyInput.value = "1";
-    prodPriceInput.value = "";
-    discountValueInput.value = "";
-    promoToggle.checked = false;
-    togglePromoUI(false);
-    prodNameInput.focus();
-  };
-
-  window.toggleItemPromo = async function(idx) {
-    const order = getCurrentOrder();
-    if (!order || !currentStoreId) return;
-    const updatedItems = [...order.items];
-    updatedItems[idx].promoActive = !updatedItems[idx].promoActive;
-    await updateDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id), {
-      items: updatedItems,
-      attendant: attendantName,
-      updatedAt: Date.now()
-    });
-  };
-
-  window.removeItem = async function(idx) {
-    const order = getCurrentOrder();
-    if (!order || !currentStoreId) return;
-    const updatedItems = order.items.filter((_, i) => i !== idx);
-    await updateDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id), {
-      items: updatedItems,
-      attendant: attendantName,
-      updatedAt: Date.now()
-    });
-  };
-
-  function generateWhatsAppText(order) {
-    const { totalGross, totalDiscount, finalTotal } = calcOrderTotals(order);
-    const lines = [];
-    lines.push(`*${(storeSettings.name || "ORÇAMENTO").toUpperCase()}*`);
-    lines.push(`Pedido #${order.code} • Cliente: ${order.clientName}`);
-    if (order.clientCpf) lines.push(`CPF: ${order.clientCpf}`);
-    if (order.clientAddress) lines.push(`Entrega/End: ${order.clientAddress}`);
-    lines.push("------------------------------");
-
-    (order.items || []).forEach(item => {
-      const { discount, net } = calcItemTotals(item);
-      let line = `• ${item.qty}x ${item.name} — ${formatBRL(net)}`;
-      if (discount > 0) line += ` _(Promo)_`;
-      lines.push(line);
-    });
-
-    lines.push("------------------------------");
-    if (totalDiscount > 0) {
-      lines.push(`Subtotal: ${formatBRL(totalGross)}`);
-      lines.push(`Descontos: -${formatBRL(totalDiscount)}`);
-    }
-    lines.push(`*TOTAL FINAL: ${formatBRL(finalTotal)}*`);
-    if (order.paymentMethod && order.paymentMethod !== "A definir") {
-      lines.push(`Pagamento: ${order.paymentMethod}`);
-    }
-    return lines.join("\n");
-  }
-
-  window.closeOrder = async function(sendNow) {
-    const order = getCurrentOrder();
-    if (!order || !currentStoreId || (order.items || []).length === 0) {
-      showToast("Adicione pelo menos um produto antes de fechar.");
-      return;
-    }
-
-    await saveCurrentClientToBase(true);
-
-    await updateDoc(doc(db, "lojas", currentStoreId, "pedidos", order.id), {
-      status: "closed",
-      sentWhatsApp: sendNow,
-      closedAt: Date.now(),
-      attendant: attendantName
-    });
-
-    showToast(sendNow ? "Fechado e abrindo WhatsApp!" : "Orçamento fechado e salvo!");
-
-    if (sendNow) {
-      const text = generateWhatsAppText(order);
-      const phoneDigits = cleanDigits(order.clientPhone);
-      const waTarget = phoneDigits.length >= 10
-        ? (phoneDigits.startsWith("55") ? phoneDigits : `55${phoneDigits}`)
-        : "";
-      window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(text)}`, "_blank");
-    }
-  };
-
-  function renderClosedOrders() {
-    const closed = allOrders.filter(o => o.status === "closed");
-    document.getElementById("closedCount").textContent = closed.length;
-
-    const search = (document.getElementById("closedSearch").value || "").toLowerCase().trim();
-    const filtered = closed.filter(o =>
-      (o.clientName || "").toLowerCase().includes(search) ||
-      (o.clientCpf || "").includes(search)
-    );
-
-    const listEl = document.getElementById("closedList");
-    if (filtered.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">Nenhum orçamento fechado encontrado.</div>';
-      return;
-    }
-
-    listEl.innerHTML = filtered.map(o => {
-      const { finalTotal } = calcOrderTotals(o);
-      const dateStr = o.closedAt ? new Date(o.closedAt).toLocaleString("pt-BR") : "";
-      const statusTag = o.sentWhatsApp
-        ? '<span style="background:#dcfce7; color:#15803d; padding:2px 6px; border-radius:6px; font-size:0.72rem; font-weight:700;">Enviado WhatsApp</span>'
-        : '<span style="background:#fef3c7; color:#b45309; padding:2px 6px; border-radius:6px; font-size:0.72rem; font-weight:700;">Salvo / Aguardando Envio</span>';
-
-      return `
-        <div class="item-row" style="flex-wrap: wrap;">
-          <div style="flex: 1; min-width: 210px;">
-            <div class="item-title">
-              <span>#${o.code} - ${o.clientName}</span>
-              ${statusTag}
-            </div>
-            <div class="item-meta">${dateStr} • Atendente: ${o.attendant || "-"} • Total: <strong>${formatBRL(finalTotal)}</strong></div>
-          </div>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-            <button class="btn-secondary" onclick="openReceiptById('${o.id}')">Recibo</button>
-            <button class="btn-whatsapp" style="padding: 7px 10px; font-size: 0.82rem;" onclick="sendClosedWhatsApp('${o.id}')">WhatsApp</button>
-            <button class="btn-secondary" onclick="reopenOrder('${o.id}')">Reabrir</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  window.sendClosedWhatsApp = async function(id) {
-    const order = allOrders.find(o => o.id === id);
-    if (!order || !currentStoreId) return;
-    await updateDoc(doc(db, "lojas", currentStoreId, "pedidos", id), { sentWhatsApp: true });
-    const text = generateWhatsAppText(order);
-    const phoneDigits = cleanDigits(order.clientPhone);
-    const waTarget = phoneDigits.length >= 10
-      ? (phoneDigits.startsWith("55") ? phoneDigits : `55${phoneDigits}`)
-      : "";
-    window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(text)}`, "_blank");
-  };
-
-  window.reopenOrder = async function(id) {
-    if (!currentStoreId) return;
-    await updateDoc(doc(db, "lojas", currentStoreId, "pedidos", id), { status: "open" });
-    activeOrderId = id;
-    switchTab("order");
-    showToast("Orçamento reaberto para edição!");
-  };
-
-  window.openReceiptById = function(id) {
-    const order = allOrders.find(o => o.id === id);
-    if (order) openReceiptModal(order);
-  };
-
-  window.openReceiptModal = function(order) {
-    if (!order) order = getCurrentOrder();
-    if (!order || (order.items || []).length === 0) {
-      showToast("Adicione itens para gerar o recibo.");
-      return;
-    }
-
-    const { totalGross, totalDiscount, finalTotal } = calcOrderTotals(order);
-    const nowStr = new Date().toLocaleString("pt-BR");
-    const paid = Number(order.amountPaid) || 0;
-    const change = paid > finalTotal ? paid - finalTotal : 0;
-
-    let rowsHtml = "";
-    let textLines = [];
-
-    textLines.push((storeSettings.name || "COMPROVANTE DE PEDIDO").toUpperCase());
-    if (storeSettings.doc) textLines.push(`CNPJ/CPF: ${storeSettings.doc}`);
-    if (storeSettings.phone) textLines.push(`Tel: ${storeSettings.phone}`);
-    if (storeSettings.address) textLines.push(storeSettings.address);
-    textLines.push("========================================");
-    textLines.push(`CUPOM DE PEDIDO #${order.code} (SEM VALOR FISCAL)`);
-    textLines.push(`Data: ${nowStr}`);
-    textLines.push(`Cliente: ${order.clientName || "Consumidor"}`);
-    if (order.clientCpf) textLines.push(`CPF Cliente: ${order.clientCpf}`);
-    if (order.clientPhone) textLines.push(`Tel Cliente: ${order.clientPhone}`);
-    if (order.clientAddress) textLines.push(`End Cliente: ${order.clientAddress}`);
-    textLines.push(`Atendente: ${order.attendant || attendantName}`);
-    textLines.push("----------------------------------------");
-
-    (order.items || []).forEach((item, i) => {
-      const { discount, net } = calcItemTotals(item);
-      const num = String(i + 1).padStart(2, "0");
-      rowsHtml += `
-        <tr>
-          <td>${num}</td>
-          <td>
-            <strong>${item.name}</strong><br/>
-            ${item.qty} x ${formatBRL(item.price)}
-            ${discount > 0 ? `<br/><em>(Desc. Promo: -${formatBRL(discount)})</em>` : ""}
-          </td>
-          <td class="receipt-right"><strong>${formatBRL(net)}</strong></td>
-        </tr>
-      `;
-      textLines.push(`${num} ${item.name}`);
-      textLines.push(`   ${item.qty} x ${formatBRL(item.price)} = ${formatBRL(net)}${discount > 0 ? ` (Desc: -${formatBRL(discount)})` : ""}`);
-    });
-
-    textLines.push("----------------------------------------");
-    if (totalDiscount > 0) {
-      textLines.push(`Subtotal Bruto: ${formatBRL(totalGross)}`);
-      textLines.push(`Total Economizado: -${formatBRL(totalDiscount)}`);
-    }
-    textLines.push(`TOTAL A PAGAR: ${formatBRL(finalTotal)}`);
-    textLines.push(`Forma Pagto: ${order.paymentMethod || "A definir"}`);
-    if (paid > 0) {
-      textLines.push(`Valor Recebido: ${formatBRL(paid)}`);
-      textLines.push(`Troco: ${formatBRL(change)}`);
-    }
-    textLines.push("========================================");
-    textLines.push("Obrigado pela preferencia!");
-
-    currentReceiptText = textLines.join("\n");
-
-    document.getElementById("receiptPaper").innerHTML = `
-      <div class="receipt-center">
-        <strong style="font-size: 1rem;">${(storeSettings.name || "MINHA LOJA").toUpperCase()}</strong><br/>
-        ${storeSettings.doc ? `CNPJ/CPF: ${storeSettings.doc}<br/>` : ""}
-        ${storeSettings.phone ? `Tel: ${storeSettings.phone}<br/>` : ""}
-        ${storeSettings.address ? `${storeSettings.address}<br/>` : ""}
-      </div>
-      <div class="receipt-divider"></div>
-      <div class="receipt-center">
-        <strong>COMPROVANTE DE PEDIDO #${order.code}</strong><br/>
-        <span style="font-size: 0.75rem;">DOCUMENTO AUXILIAR - SEM VALOR FISCAL</span>
-      </div>
-      <div class="receipt-divider"></div>
-      <div>
-        Data: ${nowStr}<br/>
-        Cliente: <strong>${order.clientName || "Consumidor"}</strong><br/>
-        ${order.clientCpf ? `CPF: ${order.clientCpf}<br/>` : ""}
-        ${order.clientPhone ? `Tel: ${order.clientPhone}<br/>` : ""}
-        ${order.clientAddress ? `End: ${order.clientAddress}<br/>` : ""}
-        Atendente: ${order.attendant || attendantName}
-      </div>
-      <div class="receipt-divider"></div>
-      <table class="receipt-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>DESCRIÇÃO / QTD x UNIT</th>
-            <th class="receipt-right">TOTAL</th>
-          </tr>
-        </thead>
-        <tbody>${rowsHtml}</tbody>
-      </table>
-      <div class="receipt-divider"></div>
-      <div style="display:flex; justify-content:space-between;">
-        <span>Subtotal Bruto:</span>
-        <span>${formatBRL(totalGross)}</span>
-      </div>
-      ${totalDiscount > 0 ? `
-        <div style="display:flex; justify-content:space-between;">
-          <span>Descontos Promo:</span>
-          <span>-${formatBRL(totalDiscount)}</span>
-        </div>
-      ` : ""}
-      <div style="display:flex; justify-content:space-between; font-size: 1rem; font-weight: 700; margin-top: 4px;">
-        <span>TOTAL A PAGAR:</span>
-        <span>${formatBRL(finalTotal)}</span>
-      </div>
-      <div class="receipt-divider"></div>
-      <div>
-        Forma de Pagamento: <strong>${order.paymentMethod || "A definir"}</strong><br/>
-        ${paid > 0 ? `Valor Recebido: ${formatBRL(paid)}<br/>Troco: <strong>${formatBRL(change)}</strong><br/>` : ""}
-      </div>
-      <div class="receipt-divider"></div>
-      <div class="receipt-center" style="margin-top: 14px;">
-        _______________________________<br/>
-        Assinatura do Cliente / Conferência<br/><br/>
-        <em>Obrigado pela preferência!</em>
-      </div>
-    `;
-
-    document.getElementById("receiptModal").classList.add("open");
-  };
-
-  window.closeReceiptModal = function() {
-    document.getElementById("receiptModal").classList.remove("open");
-  };
-
-  window.copyReceiptText = function() {
-    navigator.clipboard.writeText(currentReceiptText).then(() => {
-      showToast("Recibo copiado para colar ou preencher talão!");
-    });
-  };
-
-  window.addCatalogProduct = async function() {
-    if (!currentStoreId) return;
-    const name = document.getElementById("catName").value.trim();
-    const price = parseFloat(document.getElementById("catPrice").value);
-    const promoRaw = document.getElementById("catPromoPrice").value;
-    const promoPrice = promoRaw !== "" ? parseFloat(promoRaw) : null;
-
-    if (!name || isNaN(price) || price < 0) {
-      showToast("Informe o nome e o preço normal.");
-      return;
-    }
-
-    const existing = catalog.find(p => p.name.toLowerCase() === name.toLowerCase());
-    if (existing) {
-      await updateDoc(doc(db, "lojas", currentStoreId, "catalogo", existing.id), { name, price, promoPrice });
-      showToast("Produto atualizado na nuvem!");
-    } else {
-      await addDoc(collection(db, "lojas", currentStoreId, "catalogo"), { name, price, promoPrice });
-      showToast("Produto salvo no catálogo da loja!");
-    }
-
-    document.getElementById("catName").value = "";
-    document.getElementById("catPrice").value = "";
-    document.getElementById("catPromoPrice").value = "";
-  };
-
-  window.removeCatalogProduct = async function(id) {
-    if (!currentStoreId) return;
-    if (confirm("Remover este produto do catálogo da loja?")) {
-      await deleteDoc(doc(db, "lojas", currentStoreId, "catalogo", id));
-      showToast("Produto removido.");
-    }
-  };
-
-  function renderCatalog() {
-    document.getElementById("catalogCount").textContent = catalog.length;
-    const filter = (document.getElementById("catalogSearch").value || "").toLowerCase().trim();
-    const filtered = catalog.filter(p => p.name.toLowerCase().includes(filter));
-
-    const listEl = document.getElementById("catalogList");
-    if (filtered.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">Nenhum produto cadastrado no catálogo ainda.</div>';
-      return;
-    }
-
-    listEl.innerHTML = filtered.map(p => `
-      <div class="item-row">
-        <div>
-          <div class="item-title">${p.name}</div>
-          <div class="item-meta">
-            Normal: <strong>${formatBRL(p.price)}</strong>
-            ${p.promoPrice !== null ? ` • Promoção: <strong style="color:#b45309">${formatBRL(p.promoPrice)}</strong>` : ""}
-          </div>
-        </div>
-        <div class="item-right">
-          <button class="btn-secondary" onclick="useCatalogItem('${p.id}')">Usar</button>
-          <button class="btn-icon" onclick="removeCatalogProduct('${p.id}')">✕</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  window.useCatalogItem = function(id) {
-    const p = catalog.find(item => item.id === id);
-    if (!p) return;
-    switchTab("order");
-    applyCatalogProduct(p);
-  };
-
-  window.saveStoreSettings = async function() {
-    if (!currentStoreId) return;
-    const data = {
-      ...storeSettings,
-      name: document.getElementById("setStoreName").value.trim() || "Minha Loja",
-      doc: document.getElementById("setStoreDoc").value.trim(),
-      phone: document.getElementById("setStorePhone").value.trim(),
-      address: document.getElementById("setStoreAddress").value.trim()
-    };
-    await setDoc(doc(db, "lojas", currentStoreId, "config", "dados"), data);
-    showToast("Dados da loja salvos!");
-  };
-
-  Object.defineProperty(window, "currentOrder", {
-    get: () => getCurrentOrder()
-  });
-</script>
-
-</body>
-</html>
+        statusEl.textContent
