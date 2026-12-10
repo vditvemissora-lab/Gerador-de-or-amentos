@@ -220,13 +220,13 @@
     <section id="authSection" class="section-block">
       <div class="section-heading">
         <h2>Comece agora • Cancele quando quiser</h2>
-        <p>Experimente grátis por 7 dias sem compromisso ou assine um plano.</p>
+        <p>Experimente grátis por 7 dias sem compromisso ou escolha o plano ideal para sua loja.</p>
       </div>
 
       <!-- FAIXA PROMOCIONAL CONTROLADA PELO INTERRUPTOR DO ADMIN -->
       <div id="sitePromoBanner" class="promo-campaign-banner">
         <div>
-          <span class="promo-badge-tag">CONDIÇÃO ESPECIAL ATIVA</span>
+          <span class="promo-badge-tag">CONDIÇÃO ESPECIAL ATIVA EM TODOS OS PLANOS</span>
           <div id="sitePromoTextDisplay" class="promo-banner-title">Oferta especial por tempo limitado!</div>
         </div>
         <button type="button" class="btn-promo-zap" id="btnPromoBannerAction">Falar no WhatsApp</button>
@@ -236,6 +236,7 @@
         <div class="login-box">
           <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Selecione uma opção:</h3>
           <div class="plans-grid">
+            <!-- TESTE GRÁTIS 7 DIAS -->
             <div class="plan-card trial-card selected" id="planCard-trial" data-plan="trial">
               <div class="plan-header">
                 <span>Experimente grátis por 7 dias</span>
@@ -245,14 +246,47 @@
               <div class="plan-desc">Acesso completo liberado na hora após concluir seu cadastro.</div>
             </div>
 
-            <div class="plan-card" id="planCard-mensal" data-plan="mensal">
-              <div class="plan-header">
-                <span>Plano Mensal</span>
-                <span class="plan-tag" id="planPromoBadge" style="display:none;">PROMOÇÃO</span>
+            <!-- PLANOS PAGOS (SEMANAL, MENSAL, ANUAL, VITALÍCIO) -->
+            <div class="paid-plans-subgrid">
+              <div class="plan-card" id="planCard-semanal" data-plan="semanal">
+                <div class="plan-header">
+                  <span>Plano Semanal</span>
+                  <span class="plan-tag promo-badge-plan" style="display:none;">PROMOÇÃO</span>
+                </div>
+                <span class="plan-old-price" id="oldPrice-semanal" style="display:none;"></span>
+                <div class="plan-price" id="activePrice-semanal">R$ 19,90<span style="font-size: 0.74rem; font-weight: 500;">/semana</span></div>
+                <div class="plan-desc">7 dias de acesso • Sem fidelidade</div>
               </div>
-              <span class="plan-old-price" id="siteOldPriceDisplay" style="display:none;"></span>
-              <div class="plan-price" id="siteActivePriceDisplay">R$ 49,90<span style="font-size: 0.75rem; font-weight: 500;">/mês</span></div>
-              <div class="plan-desc">Sem fidelidade • Suporte direto via WhatsApp</div>
+
+              <div class="plan-card" id="planCard-mensal" data-plan="mensal">
+                <div class="plan-header">
+                  <span>Plano Mensal</span>
+                  <span class="plan-tag promo-badge-plan" style="display:none;">PROMOÇÃO</span>
+                </div>
+                <span class="plan-old-price" id="oldPrice-mensal" style="display:none;"></span>
+                <div class="plan-price" id="activePrice-mensal">R$ 49,90<span style="font-size: 0.74rem; font-weight: 500;">/mês</span></div>
+                <div class="plan-desc">30 dias de acesso • Suporte WhatsApp</div>
+              </div>
+
+              <div class="plan-card" id="planCard-anual" data-plan="anual">
+                <div class="plan-header">
+                  <span>Plano Anual</span>
+                  <span class="plan-tag promo-badge-plan" style="display:none;">PROMOÇÃO</span>
+                </div>
+                <span class="plan-old-price" id="oldPrice-anual" style="display:none;"></span>
+                <div class="plan-price" id="activePrice-anual">R$ 399,90<span style="font-size: 0.74rem; font-weight: 500;">/ano</span></div>
+                <div class="plan-desc">365 dias de acesso • Economia garantida</div>
+              </div>
+
+              <div class="plan-card" id="planCard-vitalicio" data-plan="vitalicio">
+                <div class="plan-header">
+                  <span>Plano Vitalício</span>
+                  <span class="plan-tag promo-badge-plan" style="display:none;">PROMOÇÃO</span>
+                </div>
+                <span class="plan-old-price" id="oldPrice-vitalicio" style="display:none;"></span>
+                <div class="plan-price" id="activePrice-vitalicio">R$ 799,90<span style="font-size: 0.74rem; font-weight: 500;"> pagamento único</span></div>
+                <div class="plan-desc">Acesso permanente sem mensalidades</div>
+              </div>
             </div>
           </div>
         </div>
@@ -584,7 +618,7 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
           <div>
-            <h2 class="card-title">Configurações do Site e Promoções</h2>
+            <h2 class="card-title">Configurações do Site e Promoções (Todos os Planos)</h2>
             <p style="font-size:0.82rem; color:var(--muted);">Edite os campos pré-preenchidos abaixo. Alterações não salvas são protegidas ao sair.</p>
           </div>
           <span id="dirtyStateBadge" class="dirty-badge">✓ Tudo salvo</span>
@@ -600,19 +634,9 @@
           <textarea id="cfgSubtitle" rows="2" class="admin-cfg-field"></textarea>
         </div>
 
-        <div class="grid-form" style="grid-template-columns: 1fr 1fr 1fr;">
-          <div>
-            <label for="cfgNormalPrice">Valor Normal (R$)</label>
-            <input type="text" id="cfgNormalPrice" class="admin-cfg-field" />
-          </div>
-          <div>
-            <label for="cfgPromoPrice">Valor Promocional (R$)</label>
-            <input type="text" id="cfgPromoPrice" class="admin-cfg-field" />
-          </div>
-          <div>
-            <label for="cfgWhatsapp">WhatsApp (55 + DDD + Número)</label>
-            <input type="text" id="cfgWhatsapp" class="admin-cfg-field" />
-          </div>
+        <div class="form-group">
+          <label for="cfgWhatsapp">WhatsApp de Atendimento / Vendas (55 + DDD + Número)</label>
+          <input type="text" id="cfgWhatsapp" class="admin-cfg-field" />
         </div>
 
         <div class="promo-box" id="adminPromoSwitchBox" style="margin-top:4px;">
@@ -621,13 +645,64 @@
               <input type="checkbox" id="cfgPromoActive" class="admin-cfg-field" />
               <span class="slider"></span>
             </span>
-            <span>Promoção Ativa (exibe faixa promocional e preço com desconto no site)</span>
+            <span>Promoção Ativa (aplica preços promocionais em TODOS os planos: Semanal, Mensal, Anual e Vitalício)</span>
           </label>
         </div>
 
         <div class="form-group">
-          <label for="cfgPromoText">Texto da Promoção (mantido salvo mesmo quando o interruptor está desligado)</label>
+          <label for="cfgPromoText">Texto da Faixa Promocional (mantido salvo mesmo quando desligada)</label>
           <input type="text" id="cfgPromoText" class="admin-cfg-field" />
+        </div>
+
+        <!-- TABELA DE VALORES NORMAIS E PROMOCIONAIS PARA TODOS OS 4 PLANOS -->
+        <div class="admin-plans-pricing-grid">
+          <div class="admin-plan-price-box">
+            <div class="admin-plan-box-title">Plano Semanal</div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="cfgNormalPriceSemanal">Valor Normal (R$)</label>
+              <input type="text" id="cfgNormalPriceSemanal" class="admin-cfg-field" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="cfgPromoPriceSemanal">Valor Promocional (R$)</label>
+              <input type="text" id="cfgPromoPriceSemanal" class="admin-cfg-field" />
+            </div>
+          </div>
+
+          <div class="admin-plan-price-box">
+            <div class="admin-plan-box-title">Plano Mensal</div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="cfgNormalPriceMensal">Valor Normal (R$)</label>
+              <input type="text" id="cfgNormalPriceMensal" class="admin-cfg-field" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="cfgPromoPriceMensal">Valor Promocional (R$)</label>
+              <input type="text" id="cfgPromoPriceMensal" class="admin-cfg-field" />
+            </div>
+          </div>
+
+          <div class="admin-plan-price-box">
+            <div class="admin-plan-box-title">Plano Anual</div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="cfgNormalPriceAnual">Valor Normal (R$)</label>
+              <input type="text" id="cfgNormalPriceAnual" class="admin-cfg-field" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="cfgPromoPriceAnual">Valor Promocional (R$)</label>
+              <input type="text" id="cfgPromoPriceAnual" class="admin-cfg-field" />
+            </div>
+          </div>
+
+          <div class="admin-plan-price-box">
+            <div class="admin-plan-box-title">Plano Vitalício</div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="cfgNormalPriceVitalicio">Valor Normal (R$)</label>
+              <input type="text" id="cfgNormalPriceVitalicio" class="admin-cfg-field" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="cfgPromoPriceVitalicio">Valor Promocional (R$)</label>
+              <input type="text" id="cfgPromoPriceVitalicio" class="admin-cfg-field" />
+            </div>
+          </div>
         </div>
 
         <button type="button" class="btn-primary" id="btnSaveAdminConfig">Salvar Alterações</button>
