@@ -37,7 +37,7 @@
     }
 
     .landing-wrapper {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -98,13 +98,13 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.15fr;
+      grid-template-columns: 0.9fr 1.2fr;
       gap: 22px;
       align-items: start;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 920px) {
       .hero-grid { grid-template-columns: 1fr; }
     }
 
@@ -128,7 +128,7 @@
     }
 
     .hero-subtitle {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #4b5563;
       margin-bottom: 18px;
     }
@@ -171,171 +171,84 @@
       font-weight: 700;
     }
 
-    /* ================= SIMULADOR INTERATIVO REALISTA ================= */
-    .live-demo-box {
-      background: #111827;
-      color: #f9fafb;
+    /* ================= JANELA DE NAVEGADOR REALISTA PARA O PDV ================= */
+    .browser-mockup {
+      background: #1f2937;
       border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
       border: 1px solid #374151;
-      position: relative;
       overflow: hidden;
+      position: relative;
     }
 
-    .demo-topbar {
+    .browser-chrome {
+      background: #111827;
+      padding: 9px 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       border-bottom: 1px solid #374151;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      font-size: 0.78rem;
-      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .live-dot {
+    .window-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .browser-url-bar {
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #d1d5db;
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 290px;
+    }
+
+    .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      color: #4ade80;
+      gap: 5px;
+      font-size: 0.72rem;
       font-weight: 700;
+      color: #4ade80;
     }
 
-    .live-dot::before {
+    .live-badge::before {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       background: #4ade80;
       border-radius: 50%;
-      animation: pulse 1.4s infinite;
+      animation: blinkDot 1.3s infinite;
     }
 
-    .live-dot.manual { color: #fbbf24; }
-    .live-dot.manual::before { background: #fbbf24; animation: none; }
+    .live-badge.manual { color: #fbbf24; }
+    .live-badge.manual::before { background: #fbbf24; animation: none; }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.25); }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
 
-    .demo-controls-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .btn-demo-mode {
+    .btn-sim-control {
       background: #2563eb;
       color: #fff;
-      border: none;
       padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-demo-mode.manual-active {
-      background: #16a34a;
-    }
-
-    .demo-screen {
-      background: #f3f4f6;
-      color: #111827;
-      border-radius: 10px;
-      padding: 10px;
-      min-height: 390px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* Cursor virtual animado */
-    .sim-cursor {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      pointer-events: none;
-      z-index: 60;
-      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
-      left: 50%;
-      top: 50%;
-      opacity: 0;
-    }
-
-    .sim-cursor svg {
-      width: 20px;
-      height: 20px;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
-    }
-
-    .sim-cursor.clicking svg {
-      transform: scale(0.82);
-    }
-
-    .sim-click-ring {
-      position: absolute;
-      top: -6px;
-      left: -6px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid #2563eb;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .sim-cursor.clicking .sim-click-ring {
-      animation: clickRipple 0.45s ease-out;
-    }
-
-    @keyframes clickRipple {
-      0% { transform: scale(0.4); opacity: 1; }
-      100% { transform: scale(1.6); opacity: 0; }
-    }
-
-    .sim-narrator {
-      background: #1e3a8a;
-      color: #eff6ff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .sim-app-header {
-      background: #111827;
-      color: #fff;
-      padding: 7px 10px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      margin-bottom: 8px;
-    }
-
-    .sim-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: #e5e7eb;
-      padding: 3px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
-
-    .sim-tab-btn {
-      background: transparent;
-      color: #4b5563;
-      padding: 5px 4px;
       border-radius: 6px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -343,149 +256,139 @@
       cursor: pointer;
     }
 
-    .sim-tab-btn.active {
-      background: #fff;
-      color: #2563eb;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    .btn-sim-control.active-manual {
+      background: #16a34a;
     }
 
-    .sim-card {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 9px;
-      margin-bottom: 8px;
-    }
-
-    .sim-label {
-      font-size: 0.68rem;
+    .sim-status-ribbon {
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 6px 12px;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: #6b7280;
-      margin-bottom: 2px;
-      display: block;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .sim-input {
-      width: 100%;
-      padding: 6px 8px;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      background: #fff;
+    .sim-viewport {
+      background: #f3f4f6;
+      padding: 12px;
+      position: relative;
+      min-height: 455px;
       color: #111827;
     }
 
-    .sim-input.sim-focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
-    }
-
-    .sim-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
-    .sim-grid-3 { display: grid; grid-template-columns: 2fr 0.8fr 1fr; gap: 6px; margin-bottom: 6px; }
-
-    .sim-ac-dropdown {
+    /* Cursor de Mouse Realista (Seta / Mão / Texto) */
+    .real-cursor {
       position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
+      z-index: 90;
+      pointer-events: none;
+      transition: left 0.42s cubic-bezier(0.25, 1, 0.5, 1), top 0.42s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s;
+      left: 40%;
+      top: 40%;
+      opacity: 0;
+    }
+
+    .real-cursor .cursor-ripple {
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #2563eb;
+      opacity: 0;
+    }
+
+    .real-cursor.clicking .cursor-ripple {
+      animation: rippleClick 0.4s ease-out;
+    }
+
+    .real-cursor.clicking svg {
+      transform: scale(0.84);
+    }
+
+    @keyframes rippleClick {
+      0% { transform: scale(0.4); opacity: 1; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* Efeito de campo sendo digitado ao vivo */
+    .typing-active {
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+      background: #ffffff !important;
+    }
+
+    .sim-mini-card {
       background: #fff;
-      border: 1px solid #2563eb;
-      border-radius: 0 0 8px 8px;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.14);
-      z-index: 40;
-      display: none;
-    }
-
-    .sim-ac-dropdown.open { display: block; }
-
-    .sim-ac-item {
-      padding: 6px 8px;
-      font-size: 0.74rem;
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid #e5e7eb;
-      cursor: pointer;
-    }
-
-    .sim-ac-item:hover, .sim-ac-item.selected {
-      background: #eff6ff;
-      font-weight: 700;
-    }
-
-    .sim-promo-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f9fafb;
       border: 1px solid #e5e7eb;
-      padding: 5px 8px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      margin-bottom: 6px;
-      cursor: pointer;
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
 
-    .sim-promo-strip.active {
-      background: #fef3c7;
-      border-color: #f59e0b;
-      font-weight: 700;
-      color: #b45309;
-    }
-
-    .sim-btn {
-      padding: 7px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
-
-    .sim-btn-primary { background: #2563eb; color: #fff; width: 100%; }
-    .sim-btn-green { background: #16a34a; color: #fff; }
-    .sim-btn-amber { background: #f59e0b; color: #111827; }
-    .sim-btn-dark { background: #111827; color: #fff; }
-
-    .sim-order-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      padding: 5px 0;
-      border-bottom: 1px solid #f3f4f6;
-    }
-
-    .sim-receipt-paper {
-      background: #fffbeb;
-      border: 1px dashed #9ca3af;
-      padding: 9px;
-      font-family: "Courier New", Courier, monospace;
+    .sim-compact label {
       font-size: 0.7rem;
-      line-height: 1.3;
-      color: #111;
+      margin-bottom: 2px;
     }
 
-    .sim-wa-bubble {
-      background: #dcfce7;
-      border: 1px solid #86efac;
-      color: #14532d;
-      padding: 9px;
-      border-radius: 10px 10px 2px 10px;
-      font-size: 0.73rem;
-      line-height: 1.35;
+    .sim-compact input, .sim-compact select {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      border-radius: 6px;
     }
 
-    .demo-feed-log {
-      margin-top: 8px;
-      font-size: 0.73rem;
+    .sim-compact .promo-box {
+      padding: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    .sim-compact .toggle-label {
+      font-size: 0.78rem;
+    }
+
+    .sim-compact .item-row {
+      padding: 7px 0;
+    }
+
+    .sim-compact .item-title {
+      font-size: 0.84rem;
+    }
+
+    .sim-compact .item-meta {
+      font-size: 0.74rem;
+    }
+
+    .sim-compact .item-price {
+      font-size: 0.86rem;
+    }
+
+    .sim-compact .summary-total {
+      font-size: 1.02rem;
+      padding-top: 7px;
+      margin-top: 5px;
+    }
+
+    .sim-compact .btn-primary {
+      padding: 8px;
+      font-size: 0.82rem;
+    }
+
+    .sim-footer-bar {
+      background: #111827;
       color: #9ca3af;
+      font-size: 0.72rem;
+      padding: 7px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
     }
 
+    /* ================= RESTANTE DO ESTILO DO SISTEMA REAL ================= */
     .section-block { margin-bottom: 32px; }
 
     .section-heading {
@@ -781,13 +684,13 @@
 
     .tab-btn {
       flex: 1;
-      min-width: 105px;
+      min-width: 90px;
       background: transparent;
       color: var(--muted);
-      padding: 9px 6px;
+      padding: 8px 6px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       border: none;
       cursor: pointer;
     }
@@ -809,7 +712,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       align-items: center;
     }
 
@@ -819,9 +722,9 @@
       gap: 6px;
       background: #fff;
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -837,9 +740,9 @@
       background: #dbeafe;
       color: var(--primary);
       border: 1px dashed var(--primary);
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -964,12 +867,13 @@
     .autocomplete-list.open { display: block; }
 
     .autocomplete-item {
-      padding: 9px 12px;
+      padding: 8px 11px;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
     }
 
     .autocomplete-item:hover,
@@ -1087,7 +991,7 @@
     .item-price { font-weight: 700; font-size: 0.98rem; }
     .item-old-price { display: block; font-size: 0.76rem; color: var(--muted); text-decoration: line-through; }
     .btn-icon { background: transparent; color: var(--muted); padding: 6px 8px; font-size: 0.95rem; }
-    .empty-state { text-align: center; color: var(--muted); padding: 22px 0; font-size: 0.92rem; }
+    .empty-state { text-align: center; color: var(--muted); padding: 18px 0; font-size: 0.88rem; }
 
     .payment-grid {
       display: grid;
@@ -1238,163 +1142,189 @@
       </div>
     </div>
 
-    <!-- SIMULADOR INTERATIVO COMPLETO EM TEMPO REAL -->
-    <div class="live-demo-box">
-      <div class="demo-topbar">
-        <span class="live-dot" id="simModeIndicator">SIMULAÇÃO DIGITANDO AO VIVO</span>
-        <div class="demo-controls-row">
-          <button type="button" class="btn-demo-mode" id="btnToggleSimMode" onclick="toggleSimManualMode()">Testar eu mesmo</button>
+    <!-- SIMULADOR IDÊNTICO AO PDV REAL COM CURSOR INTELIGENTE E DIGITAÇÃO COM SELEÇÃO -->
+    <div class="browser-mockup">
+      <div class="browser-chrome">
+        <div class="window-dots">
+          <span style="background:#ef4444;"></span>
+          <span style="background:#f59e0b;"></span>
+          <span style="background:#22c55e;"></span>
+        </div>
+        <div class="browser-url-bar">
+          <span>🔒</span>
+          <span>app.pedidorapidopdv.com.br</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="live-badge" id="simModeBadge">AO VIVO</span>
+          <button type="button" class="btn-sim-control" id="btnToggleSimControl" onclick="toggleSimManual()">Testar eu mesmo</button>
         </div>
       </div>
 
-      <div class="demo-screen" id="simScreenContainer" onmousedown="pauseSimForUser()">
-        <!-- Cursor Virtual Animado -->
-        <div class="sim-cursor" id="simCursor">
-          <div class="sim-click-ring"></div>
-          <svg viewBox="0 0 24 24" fill="#111827" stroke="#ffffff" stroke-width="1.6">
+      <div class="sim-status-ribbon">
+        <span id="simNarratorLabel">Demonstrando o sistema real por dentro...</span>
+        <span id="simStepCounter" style="background:#dbeafe; padding:1px 7px; border-radius:99px; font-size:0.7rem;">1/5</span>
+      </div>
+
+      <div class="sim-viewport sim-compact" id="simViewport" onmousedown="activateUserControl()">
+        <!-- Cursor realista (Seta / Mão / Barra de texto) -->
+        <div class="real-cursor" id="simPointer">
+          <div class="cursor-ripple"></div>
+          <!-- Ícone Seta -->
+          <svg id="cursorArrow" width="22" height="22" viewBox="0 0 24 24" fill="#111827" stroke="#ffffff" stroke-width="1.6" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));">
             <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.45 0 .67-.53.35-.85L6.35 2.86a.5.5 0 0 0-.85.35Z"/>
+          </svg>
+          <!-- Ícone Mãozinha -->
+          <svg id="cursorHand" width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" stroke="#111827" stroke-width="1.6" style="display:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));">
+            <path d="M9 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5V11h1a1.5 1.5 0 0 1 1.5 1.5V16a5 5 0 0 1-5 5h-2a5 5 0 0 1-4.5-2.8L4.3 14.8a1.4 1.4 0 0 1 2.2-1.6L9 15v-4Z"/>
+          </svg>
+          <!-- Ícone Barra de Texto I -->
+          <svg id="cursorText" width="18" height="22" viewBox="0 0 18 24" fill="none" stroke="#111827" stroke-width="2" style="display:none; filter:drop-shadow(0 0 2px #ffffff);">
+            <path d="M5 3h8M5 21h8M9 3v18"/>
           </svg>
         </div>
 
-        <div>
-          <div class="sim-narrator">
-            <span id="simNarratorText">Iniciando demonstração interativa...</span>
-            <span id="simStepBadge">Ao vivo</span>
+        <!-- TOP BAR IDÊNTICA AO APP REAL -->
+        <div class="top-bar" style="padding: 9px 12px; margin-bottom: 10px;">
+          <div class="store-badge" style="font-size: 0.88rem;">
+            <span id="simStoreTitle">Depósito São José</span>
+            <span class="license-pill">Teste Grátis (7d)</span>
           </div>
+          <div class="attendant-info" style="font-size: 0.76rem;">
+            <span>Atendente: <strong>Balcão 1</strong></span>
+          </div>
+        </div>
 
-          <!-- TELA 1 DO SIMULADOR: CRIAÇÃO DE CONTA GRÁTIS -->
-          <div id="simViewRegister" style="display:none;">
-            <div class="sim-card">
-              <div style="font-weight:800; font-size:0.82rem; margin-bottom:7px; color:#15803d;">Ativar Nova Loja • Teste Grátis 7 Dias</div>
-              <div style="margin-bottom:6px;">
-                <span class="sim-label">Nome da Loja / Depósito *</span>
-                <input type="text" class="sim-input" id="simRegStore" placeholder="Digite o nome da loja..." />
-              </div>
-              <div style="margin-bottom:6px; background:#f0fdf4; border:1px solid #86efac; padding:6px; border-radius:6px;">
-                <span class="sim-label" style="color:#15803d;">CPF do Responsável (1 teste grátis por CPF) *</span>
-                <input type="text" class="sim-input" id="simRegCpf" placeholder="000.000.000-00" />
-                <span id="simRegCpfStatus" style="font-size:0.68rem; font-weight:700; color:#15803d; display:block; margin-top:2px;"></span>
-              </div>
-              <button type="button" class="sim-btn sim-btn-green" style="width:100%;" id="simBtnActivate" onclick="simManualActivateStore()">Validar CPF e Começar Teste Grátis (7 Dias)</button>
+        <!-- ABAS IDÊNTICAS AO APP REAL -->
+        <div class="tabs" style="margin-bottom: 10px; padding: 4px;">
+          <button type="button" class="tab-btn active" id="simTabOrder" onclick="simSelectTab('order')">Atendimento (2)</button>
+          <button type="button" class="tab-btn" id="simTabCatalog" onclick="simSelectTab('catalog')">Catálogo (<span id="simCatBadge">4</span>)</button>
+          <button type="button" class="tab-btn" id="simTabReceipt" onclick="simSelectTab('receipt')">Cupom</button>
+          <button type="button" class="tab-btn" id="simTabZap" onclick="simSelectTab('zap')">WhatsApp</button>
+        </div>
+
+        <!-- ABA 1: ATENDIMENTO REAL -->
+        <div id="simPaneOrder">
+          <div class="clients-bar">
+            <div class="client-pill active" id="simClientPill1">
+              <span>João Pedro (Obra Centro)</span>
+              <span style="opacity:0.8; font-size:0.72rem;" id="simPill1Count">(0)</span>
             </div>
+            <div class="client-pill" id="simClientPill2">
+              <span>Dona Maria</span>
+              <span style="opacity:0.8; font-size:0.72rem;">(3)</span>
+            </div>
+            <button type="button" class="client-pill-new">+ Novo Cliente</button>
           </div>
 
-          <!-- TELA 2 DO SIMULADOR: SISTEMA REAL POR DENTRO -->
-          <div id="simViewApp" style="display:none;">
-            <div class="sim-app-header">
+          <div class="sim-mini-card">
+            <div class="grid-form" style="margin-bottom: 8px;">
+              <div class="full-mobile autocomplete-wrapper">
+                <label>Produto (digite para buscar no catálogo)</label>
+                <input type="text" id="simInputProd" placeholder="Comece a digitar..." autocomplete="off" oninput="simHandleSearch(this.value)" />
+                <div class="autocomplete-list" id="simAcList"></div>
+              </div>
               <div>
-                <strong id="simHeaderStore">Depósito São José</strong>
-                <span style="background:#1e3a8a; color:#93c5fd; font-size:0.65rem; padding:1px 6px; border-radius:99px; margin-left:4px;">Teste Grátis (7d)</span>
+                <label>Quantidade</label>
+                <input type="text" id="simInputQty" value="1" />
               </div>
-              <span style="font-size:0.7rem; color:#9ca3af;">Atendente: Balcão</span>
-            </div>
-
-            <div class="sim-tabs">
-              <button type="button" class="sim-tab-btn active" id="simTabBtnOrder" onclick="simSwitchTab('order')">Atendimento</button>
-              <button type="button" class="sim-tab-btn" id="simTabBtnCatalog" onclick="simSwitchTab('catalog')">Catálogo (<span id="simCatCount">3</span>)</button>
-              <button type="button" class="sim-tab-btn" id="simTabBtnReceipt" onclick="simSwitchTab('receipt')">Cupom</button>
-              <button type="button" class="sim-tab-btn" id="simTabBtnZap" onclick="simSwitchTab('zap')">WhatsApp</button>
-            </div>
-
-            <!-- ABA ATENDIMENTO -->
-            <div id="simSubOrder">
-              <div class="sim-card">
-                <div class="sim-grid-2">
-                  <div>
-                    <span class="sim-label">Cliente</span>
-                    <input type="text" class="sim-input" id="simOrderClient" value="João Pedro (Obra Centro)" />
-                  </div>
-                  <div>
-                    <span class="sim-label">CPF (Validado ✓)</span>
-                    <input type="text" class="sim-input" id="simOrderCpf" value="124.890.312-09" />
-                  </div>
-                </div>
-
-                <div class="sim-grid-3">
-                  <div style="position:relative;">
-                    <span class="sim-label">Produto (digite para buscar)</span>
-                    <input type="text" class="sim-input" id="simProdSearch" placeholder="Ex: cimento, areia..." oninput="simFilterCatalog(this.value)" />
-                    <div class="sim-ac-dropdown" id="simAcDropdown"></div>
-                  </div>
-                  <div>
-                    <span class="sim-label">Qtd</span>
-                    <input type="number" class="sim-input" id="simProdQty" value="1" />
-                  </div>
-                  <div>
-                    <span class="sim-label">Unit. (R$)</span>
-                    <input type="number" class="sim-input" id="simProdPrice" placeholder="0,00" />
-                  </div>
-                </div>
-
-                <div class="sim-promo-strip" id="simPromoStrip" onclick="simTogglePromo()">
-                  <span id="simPromoLabel">Promoção: OFF (clique para ativar)</span>
-                  <span id="simPromoPriceTag" style="font-weight:700;">-</span>
-                </div>
-
-                <button type="button" class="sim-btn sim-btn-primary" id="simBtnAddItem" onclick="simAddOrderItem()">+ Adicionar ao Pedido</button>
-              </div>
-
-              <div class="sim-card" style="margin-bottom:0;">
-                <div id="simOrderItemsList"></div>
-                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed #d1d5db; padding-top:6px; margin-top:6px;">
-                  <span style="font-size:0.78rem; font-weight:700;">TOTAL DO PEDIDO:</span>
-                  <strong id="simOrderTotal" style="font-size:0.96rem; color:#15803d;">R$ 0,00</strong>
-                </div>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
-                  <button type="button" class="sim-btn sim-btn-amber" id="simBtnOpenReceipt" onclick="simSwitchTab('receipt')">Gerar Cupom</button>
-                  <button type="button" class="sim-btn sim-btn-green" id="simBtnSendZap" onclick="simSwitchTab('zap')">Enviar WhatsApp</button>
-                </div>
+              <div>
+                <label>Valor Unit. (R$)</label>
+                <input type="text" id="simInputPrice" placeholder="0,00" />
               </div>
             </div>
 
-            <!-- ABA CATÁLOGO -->
-            <div id="simSubCatalog" style="display:none;">
-              <div class="sim-card">
-                <div class="sim-grid-3">
-                  <div>
-                    <span class="sim-label">Novo Produto</span>
-                    <input type="text" class="sim-input" id="simCatName" placeholder="Ex: Cimento CP II" />
-                  </div>
-                  <div>
-                    <span class="sim-label">Normal</span>
-                    <input type="number" class="sim-input" id="simCatPrice" placeholder="36.90" />
-                  </div>
-                  <div>
-                    <span class="sim-label">Promo</span>
-                    <input type="number" class="sim-input" id="simCatPromo" placeholder="33.90" />
-                  </div>
-                </div>
-                <button type="button" class="sim-btn sim-btn-primary" id="simBtnSaveCat" onclick="simSaveCatalogItem()">Salvar no Catálogo da Loja</button>
-              </div>
-              <div class="sim-card" style="margin-bottom:0;">
-                <div id="simCatalogList"></div>
+            <!-- CAIXA DE PROMOÇÃO COM SWITCH DESLIZANTE REAL -->
+            <div class="promo-box" id="simPromoBox">
+              <label class="toggle-label">
+                <span class="switch">
+                  <input type="checkbox" id="simPromoSwitch" onchange="simSyncPromoSwitch()" />
+                  <span class="slider"></span>
+                </span>
+                <span>Promoção ON/OFF</span>
+              </label>
+
+              <div class="promo-inputs" id="simPromoInputs" style="opacity: 0.45; pointer-events: none;">
+                <select id="simDiscountType" style="width:105px; padding:4px 6px; font-size:0.75rem;">
+                  <option value="promoPrice">Preço Promo</option>
+                  <option value="percent">% Desconto</option>
+                </select>
+                <input type="text" id="simDiscountVal" placeholder="Valor" style="width:72px; padding:4px 6px; font-size:0.75rem;" />
               </div>
             </div>
 
-            <!-- ABA CUPOM / RECIBO -->
-            <div id="simSubReceipt" style="display:none;">
-              <div class="sim-receipt-paper" id="simReceiptContent"></div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
-                <button type="button" class="sim-btn sim-btn-dark" onclick="simSwitchTab('order')">← Voltar ao Pedido</button>
-                <button type="button" class="sim-btn sim-btn-green" onclick="simSwitchTab('zap')">Enviar no WhatsApp →</button>
-              </div>
+            <button type="button" class="btn-primary" id="simBtnAdd" onclick="simCommitAddItem()">+ Adicionar ao Pedido (Enter)</button>
+          </div>
+
+          <div class="sim-mini-card" style="margin-bottom: 0;">
+            <div id="simItemsContainer"></div>
+
+            <div class="summary-line" style="font-size:0.78rem; margin-top:6px;">
+              <span>Subtotal bruto:</span>
+              <span id="simGrossVal">R$ 0,00</span>
+            </div>
+            <div class="summary-line summary-discount" id="simDiscRow" style="display:none; font-size:0.78rem;">
+              <span>Descontos promocionais:</span>
+              <span id="simDiscVal">- R$ 0,00</span>
+            </div>
+            <div class="summary-total">
+              <span>Valor Final:</span>
+              <span id="simFinalVal" style="color:#15803d;">R$ 0,00</span>
             </div>
 
-            <!-- ABA WHATSAPP -->
-            <div id="simSubZap" style="display:none;">
-              <div class="sim-wa-bubble" id="simZapContent"></div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
-                <button type="button" class="sim-btn sim-btn-dark" onclick="simSwitchTab('order')">← Editar Pedido</button>
-                <button type="button" class="sim-btn sim-btn-primary" onclick="goToAuth('register', 'trial')">Usar na Minha Loja →</button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:9px;">
+              <button type="button" class="btn-receipt" style="grid-column:span 1; padding:8px; font-size:0.76rem;" id="simBtnGoReceipt" onclick="simSelectTab('receipt')">Gerar Recibo / Cupom</button>
+              <button type="button" class="btn-whatsapp" style="padding:8px; font-size:0.76rem;" id="simBtnGoZap" onclick="simSelectTab('zap')">Fechar e Enviar WhatsApp</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 2: CATÁLOGO REAL -->
+        <div id="simPaneCatalog" style="display:none;">
+          <div class="sim-mini-card">
+            <div style="font-weight:700; font-size:0.84rem; margin-bottom:8px;">Cadastrar Produto no Catálogo</div>
+            <div class="grid-form" style="margin-bottom:8px;">
+              <div class="full-mobile">
+                <label>Nome do Produto</label>
+                <input type="text" id="simCatInputName" placeholder="Ex: Cimento CP II 50kg" />
+              </div>
+              <div>
+                <label>Normal (R$)</label>
+                <input type="text" id="simCatInputPrice" placeholder="0,00" />
+              </div>
+              <div>
+                <label>Promoção (R$)</label>
+                <input type="text" id="simCatInputPromo" placeholder="Opcional" />
               </div>
             </div>
+            <button type="button" class="btn-primary" id="simBtnSaveProduct" onclick="simAddCatalogProduct()">Salvar no Catálogo da Loja</button>
+          </div>
+          <div class="sim-mini-card" style="margin-bottom:0;">
+            <div id="simCatListContainer"></div>
+          </div>
+        </div>
+
+        <!-- ABA 3: CUPOM TÉRMICO IDÊNTICO AO REAL -->
+        <div id="simPaneReceipt" style="display:none;">
+          <div class="receipt-paper" id="simReceiptBox" style="padding:11px; font-size:0.72rem;"></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+            <button type="button" class="btn-secondary" style="padding:8px; font-size:0.76rem;" onclick="simSelectTab('order')">← Voltar ao Pedido</button>
+            <button type="button" class="btn-whatsapp" style="padding:8px; font-size:0.76rem;" onclick="simSelectTab('zap')">Enviar WhatsApp →</button>
+          </div>
+        </div>
+
+        <!-- ABA 4: WHATSAPP PRONTO -->
+        <div id="simPaneZap" style="display:none;">
+          <div style="background:#dcfce7; border:1px solid #86efac; color:#14532d; padding:12px; border-radius:10px; font-size:0.76rem; line-height:1.4;" id="simZapBox"></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+            <button type="button" class="btn-secondary" style="padding:8px; font-size:0.76rem;" onclick="simSelectTab('order')">← Editar Pedido</button>
+            <button type="button" class="btn-primary" style="padding:8px; font-size:0.76rem;" onclick="goToAuth('register', 'trial')">Usar na Minha Loja →</button>
           </div>
         </div>
       </div>
 
-      <div class="demo-feed-log">
-        <span id="simHintFooter">Clique em qualquer campo acima para assumir o controle e testar</span>
-        <span style="color:#4ade80;">● Interativo</span>
+      <div class="sim-footer-bar">
+        <span>Clique em qualquer campo acima para digitar e testar você mesmo</span>
+        <span style="color:#4ade80;">● Sincronizado</span>
       </div>
     </div>
   </section>
@@ -1925,407 +1855,426 @@
     setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  // ================= SIMULADOR INTERATIVO COM DIGITAÇÃO E CURSOR REAL =================
-  let simCatalog = [
+  // ================= SIMULADOR ULTRA-REALISTA DO PDV =================
+  let simProducts = [
     { name: "Cimento CP II 50kg", price: 36.90, promo: 33.90 },
     { name: "Areia Média Lavada (m³)", price: 110.00, promo: null },
-    { name: "Tijolo 8 Furos (Milheiro)", price: 850.00, promo: 790.00 }
+    { name: "Tijolo 8 Furos (Milheiro)", price: 850.00, promo: 790.00 },
+    { name: "Argamassa AC-II 20kg", price: 24.50, promo: 21.90 }
   ];
-  let simOrderItems = [];
-  let simPromoOn = false;
-  let simSelectedPromoPrice = null;
+  let simCart = [];
   let simManualMode = false;
-  let simRunToken = 0;
+  let simToken = 0;
 
-  function sleepSim(ms, token) {
+  function setCursorShape(shape) {
+    document.getElementById("cursorArrow").style.display = shape === "arrow" ? "block" : "none";
+    document.getElementById("cursorHand").style.display = shape === "hand" ? "block" : "none";
+    document.getElementById("cursorText").style.display = shape === "text" ? "block" : "none";
+  }
+
+  function simWait(ms, token) {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        if (token !== simRunToken || simManualMode) reject(new Error("interrupted"));
+        if (token !== simToken || simManualMode) reject(new Error("stopped"));
         else resolve();
       }, ms);
     });
   }
 
-  async function moveSimCursorTo(elId, clickAfter = true, token) {
-    if (token !== simRunToken || simManualMode) throw new Error("interrupted");
-    const container = document.getElementById("simScreenContainer");
-    const cursor = document.getElementById("simCursor");
-    const target = document.getElementById(elId);
-    if (!container || !cursor || !target) return;
+  async function movePointerTo(targetId, shape = "arrow", clickIt = true, token) {
+    if (token !== simToken || simManualMode) throw new Error("stopped");
+    const viewport = document.getElementById("simViewport");
+    const pointer = document.getElementById("simPointer");
+    const target = document.getElementById(targetId);
+    if (!viewport || !pointer || !target) return;
 
-    const cRect = container.getBoundingClientRect();
+    const vRect = viewport.getBoundingClientRect();
     const tRect = target.getBoundingClientRect();
-    const x = Math.max(10, Math.min(cRect.width - 24, tRect.left - cRect.left + tRect.width * 0.45));
-    const y = Math.max(10, Math.min(cRect.height - 24, tRect.top - cRect.top + tRect.height * 0.55));
+    const x = Math.max(8, Math.min(vRect.width - 26, tRect.left - vRect.left + tRect.width * 0.42));
+    const y = Math.max(8, Math.min(vRect.height - 26, tRect.top - vRect.top + tRect.height * 0.55));
 
-    cursor.style.opacity = "1";
-    cursor.style.left = `${x}px`;
-    cursor.style.top = `${y}px`;
-    await sleepSim(480, token);
+    pointer.style.opacity = "1";
+    pointer.style.left = `${x}px`;
+    pointer.style.top = `${y}px`;
+    await simWait(440, token);
 
-    if (clickAfter) {
-      cursor.classList.add("clicking");
-      target.classList.add("sim-focus");
-      await sleepSim(260, token);
-      cursor.classList.remove("clicking");
+    setCursorShape(shape);
+    if (clickIt) {
+      pointer.classList.add("clicking");
+      await simWait(240, token);
+      pointer.classList.remove("clicking");
     }
   }
 
-  async function typeSimText(elId, text, speed = 55, token) {
-    const el = document.getElementById(elId);
+  // Digitação realista com cursor de texto piscando (|), seleção em azul e Backspace
+  async function typeRealistically(inputId, newText, clearFirstWithSelect = false, charDelay = 75, token) {
+    const el = document.getElementById(inputId);
     if (!el) return;
-    el.value = "";
-    for (let i = 0; i < text.length; i++) {
-      if (token !== simRunToken || simManualMode) throw new Error("interrupted");
-      el.value += text[i];
-      el.dispatchEvent(new Event("input"));
-      await sleepSim(speed, token);
+
+    el.classList.add("typing-active");
+    el.focus();
+
+    if (clearFirstWithSelect && el.value.length > 0) {
+      // Mostra a seleção azul igual usuário real selecionando antes de digitar
+      el.select();
+      await simWait(260, token);
+      el.value = "|";
+      await simWait(140, token);
     }
-    el.classList.remove("sim-focus");
+
+    let current = "";
+    for (let i = 0; i < newText.length; i++) {
+      if (token !== simToken || simManualMode) throw new Error("stopped");
+      current += newText[i];
+      // Mostra o tracinho "|" piscando na ponta do texto enquanto digita
+      el.value = current + "|";
+      el.dispatchEvent(new Event("input"));
+      await simWait(charDelay, token);
+    }
+
+    // Deixa o cursor piscando no fim por um instante e remove o "|"
+    await simWait(140, token);
+    el.value = current;
+    el.classList.remove("typing-active");
   }
 
-  window.simSwitchTab = function(tab) {
-    ["order", "catalog", "receipt", "zap"].forEach(t => {
-      const btn = document.getElementById("simTabBtn" + t.charAt(0).toUpperCase() + t.slice(1));
-      const view = document.getElementById("simSub" + t.charAt(0).toUpperCase() + t.slice(1));
-      if (btn) btn.classList.toggle("active", t === tab);
-      if (view) view.style.display = t === tab ? "block" : "none";
+  window.simSelectTab = function(tab) {
+    ["order", "catalog", "receipt", "zap"].forEach(name => {
+      const btn = document.getElementById("simTab" + name.charAt(0).toUpperCase() + name.slice(1));
+      const pane = document.getElementById("simPane" + name.charAt(0).toUpperCase() + name.slice(1));
+      if (btn) btn.classList.toggle("active", name === tab);
+      if (pane) pane.style.display = name === tab ? "block" : "none";
     });
-    if (tab === "receipt") renderSimReceipt();
-    if (tab === "zap") renderSimZap();
+    if (tab === "receipt") renderSimReceiptBox();
+    if (tab === "zap") renderSimZapBox();
   };
 
-  window.simFilterCatalog = function(q) {
-    const drop = document.getElementById("simAcDropdown");
-    const term = (q || "").toLowerCase().trim();
-    if (!term) {
-      drop.classList.remove("open");
+  window.simHandleSearch = function(rawVal) {
+    const cleanTerm = (rawVal || "").replace(/\|/g, "").toLowerCase().trim();
+    const list = document.getElementById("simAcList");
+    if (!cleanTerm) {
+      list.classList.remove("open");
       return;
     }
-    const matches = simCatalog.filter(p => p.name.toLowerCase().includes(term));
+    const matches = simProducts.filter(p => p.name.toLowerCase().includes(cleanTerm));
     if (matches.length === 0) {
-      drop.classList.remove("open");
+      list.classList.remove("open");
       return;
     }
-    drop.innerHTML = matches.map((p, idx) => `
-      <div class="sim-ac-item ${idx === 0 ? "selected" : ""}" id="simAcRow-${idx}" onclick="simPickProduct('${p.name}')">
-        <span>${p.name}</span>
-        <span style="color:${p.promo ? "#b45309" : "#374151"};">${formatBRL(p.price)} ${p.promo ? `(Promo ${formatBRL(p.promo)})` : ""}</span>
+    list.innerHTML = matches.map((p, idx) => `
+      <div class="autocomplete-item ${idx === 0 ? "selected" : ""}" id="simAcOpt-${idx}" onclick="simChooseCatalogItem('${p.name}')">
+        <span style="font-weight:600;">${p.name}</span>
+        <div style="text-align:right; font-size:0.74rem;">
+          <span>${formatBRL(p.price)}</span>
+          ${p.promo ? `<span style="color:#b45309; font-weight:700; display:block;">Promo: ${formatBRL(p.promo)}</span>` : ""}
+        </div>
       </div>
     `).join("");
-    drop.classList.add("open");
+    list.classList.add("open");
   };
 
-  window.simPickProduct = function(name) {
-    const p = simCatalog.find(item => item.name === name);
+  window.simChooseCatalogItem = function(name) {
+    const p = simProducts.find(item => item.name === name);
     if (!p) return;
-    document.getElementById("simProdSearch").value = p.name;
-    document.getElementById("simProdPrice").value = p.price.toFixed(2);
-    document.getElementById("simAcDropdown").classList.remove("open");
+    document.getElementById("simInputProd").value = p.name;
+    document.getElementById("simInputPrice").value = p.price.toFixed(2);
+    document.getElementById("simAcList").classList.remove("open");
 
-    simPromoOn = false;
-    simSelectedPromoPrice = p.promo || null;
-    updateSimPromoUI();
+    const sw = document.getElementById("simPromoSwitch");
+    sw.checked = false;
+    document.getElementById("simDiscountVal").value = p.promo ? p.promo.toFixed(2) : "";
+    simSyncPromoSwitch();
   };
 
-  function updateSimPromoUI() {
-    const strip = document.getElementById("simPromoStrip");
-    const label = document.getElementById("simPromoLabel");
-    const tag = document.getElementById("simPromoPriceTag");
-    if (!strip) return;
-
-    strip.classList.toggle("active", simPromoOn);
-    if (simPromoOn && simSelectedPromoPrice) {
-      label.textContent = "Promoção: ON ✓";
-      tag.textContent = `${formatBRL(simSelectedPromoPrice)} / un`;
-    } else if (simSelectedPromoPrice) {
-      label.textContent = "Promoção: OFF (clique para ativar)";
-      tag.textContent = `Disp: ${formatBRL(simSelectedPromoPrice)}`;
-    } else {
-      label.textContent = "Promoção: OFF";
-      tag.textContent = "-";
-    }
-  }
-
-  window.simTogglePromo = function() {
-    if (!simSelectedPromoPrice) {
-      const currentPrice = parseFloat(document.getElementById("simProdPrice").value) || 0;
-      if (currentPrice > 0) simSelectedPromoPrice = +(currentPrice * 0.9).toFixed(2);
-    }
-    simPromoOn = !simPromoOn;
-    updateSimPromoUI();
+  window.simSyncPromoSwitch = function() {
+    const checked = document.getElementById("simPromoSwitch").checked;
+    document.getElementById("simPromoBox").classList.toggle("active", checked);
+    const inputsDiv = document.getElementById("simPromoInputs");
+    inputsDiv.style.opacity = checked ? "1" : "0.45";
+    inputsDiv.style.pointerEvents = checked ? "auto" : "none";
   };
 
-  window.simAddOrderItem = function() {
-    const name = document.getElementById("simProdSearch").value.trim();
-    const qty = parseFloat(document.getElementById("simProdQty").value) || 1;
-    const price = parseFloat(document.getElementById("simProdPrice").value) || 0;
+  window.simCommitAddItem = function() {
+    const name = document.getElementById("simInputProd").value.replace(/\|/g, "").trim();
+    const qty = parseFloat(document.getElementById("simInputQty").value.replace(/\|/g, "").replace(",", ".")) || 1;
+    const price = parseFloat(document.getElementById("simInputPrice").value.replace(/\|/g, "").replace(",", ".")) || 0;
+    const promoOn = document.getElementById("simPromoSwitch").checked;
+    const promoPrice = parseFloat(document.getElementById("simDiscountVal").value.replace(",", ".")) || 0;
+
     if (!name || price <= 0) return;
 
-    const unitFinal = (simPromoOn && simSelectedPromoPrice) ? simSelectedPromoPrice : price;
-    simOrderItems.push({ name, qty, price, unitFinal, promo: simPromoOn && Boolean(simSelectedPromoPrice) });
+    const unitNet = (promoOn && promoPrice > 0 && promoPrice < price) ? promoPrice : price;
+    simCart.push({
+      name,
+      qty,
+      price,
+      unitNet,
+      promoOn: promoOn && promoPrice > 0 && promoPrice < price
+    });
 
-    document.getElementById("simProdSearch").value = "";
-    document.getElementById("simProdQty").value = "1";
-    document.getElementById("simProdPrice").value = "";
-    simPromoOn = false;
-    simSelectedPromoPrice = null;
-    updateSimPromoUI();
-    renderSimOrderList();
+    document.getElementById("simInputProd").value = "";
+    document.getElementById("simInputQty").value = "1";
+    document.getElementById("simInputPrice").value = "";
+    document.getElementById("simDiscountVal").value = "";
+    document.getElementById("simPromoSwitch").checked = false;
+    simSyncPromoSwitch();
+    renderSimCart();
   };
 
-  function renderSimOrderList() {
-    const listEl = document.getElementById("simOrderItemsList");
-    const totalEl = document.getElementById("simOrderTotal");
-    if (!listEl) return;
+  function renderSimCart() {
+    const container = document.getElementById("simItemsContainer");
+    document.getElementById("simPill1Count").textContent = `(${simCart.length})`;
 
-    if (simOrderItems.length === 0) {
-      listEl.innerHTML = '<div style="font-size:0.74rem; color:#6b7280; text-align:center; padding:8px 0;">Nenhum item no orçamento ainda.</div>';
-      totalEl.textContent = "R$ 0,00";
+    if (simCart.length === 0) {
+      container.innerHTML = '<div class="empty-state" style="padding:10px 0; font-size:0.78rem;">Nenhum item adicionado para este cliente ainda.</div>';
+      document.getElementById("simGrossVal").textContent = "R$ 0,00";
+      document.getElementById("simDiscRow").style.display = "none";
+      document.getElementById("simFinalVal").textContent = "R$ 0,00";
       return;
     }
 
-    let total = 0;
-    listEl.innerHTML = simOrderItems.map((it, i) => {
-      const sub = it.qty * it.unitFinal;
-      total += sub;
+    let grossTotal = 0;
+    let netTotal = 0;
+
+    container.innerHTML = simCart.map((it, idx) => {
+      const g = it.qty * it.price;
+      const n = it.qty * it.unitNet;
+      grossTotal += g;
+      netTotal += n;
+
       return `
-        <div class="sim-order-row">
-          <span><strong>${it.qty}x ${it.name}</strong> ${it.promo ? '<span style="background:#fef3c7; color:#b45309; padding:1px 4px; border-radius:4px; font-size:0.65rem;">Promo</span>' : ""}</span>
-          <span><strong>${formatBRL(sub)}</strong> <button type="button" style="background:none; color:#9ca3af; padding:0 4px; font-size:0.75rem;" onclick="simRemoveOrderItem(${i})">✕</button></span>
+        <div class="item-row">
+          <div>
+            <div class="item-title">
+              <span>${it.name}</span>
+              ${it.promoOn ? `<span class="badge-promo">Promo ${formatBRL(it.unitNet)}/un (ON)</span>` : ""}
+            </div>
+            <div class="item-meta">${it.qty}x ${formatBRL(it.price)}</div>
+          </div>
+          <div class="item-right">
+            <div>
+              ${g > n ? `<span class="item-old-price">${formatBRL(g)}</span>` : ""}
+              <span class="item-price">${formatBRL(n)}</span>
+            </div>
+            <button type="button" class="btn-icon" onclick="simDeleteCartItem(${idx})">✕</button>
+          </div>
         </div>
       `;
     }).join("");
-    totalEl.textContent = formatBRL(total);
+
+    const disc = grossTotal - netTotal;
+    document.getElementById("simGrossVal").textContent = formatBRL(grossTotal);
+    document.getElementById("simFinalVal").textContent = formatBRL(netTotal);
+
+    if (disc > 0) {
+      document.getElementById("simDiscRow").style.display = "flex";
+      document.getElementById("simDiscVal").textContent = `- ${formatBRL(disc)}`;
+    } else {
+      document.getElementById("simDiscRow").style.display = "none";
+    }
   }
 
-  window.simRemoveOrderItem = function(idx) {
-    simOrderItems.splice(idx, 1);
-    renderSimOrderList();
+  window.simDeleteCartItem = function(idx) {
+    simCart.splice(idx, 1);
+    renderSimCart();
   };
 
-  window.simSaveCatalogItem = function() {
-    const name = document.getElementById("simCatName").value.trim();
-    const price = parseFloat(document.getElementById("simCatPrice").value) || 0;
-    const promoRaw = document.getElementById("simCatPromo").value;
+  window.simAddCatalogProduct = function() {
+    const name = document.getElementById("simCatInputName").value.replace(/\|/g, "").trim();
+    const price = parseFloat(document.getElementById("simCatInputPrice").value.replace(/\|/g, "").replace(",", ".")) || 0;
+    const promoRaw = document.getElementById("simCatInputPromo").value.replace(/\|/g, "").replace(",", ".");
     const promo = promoRaw !== "" ? parseFloat(promoRaw) : null;
     if (!name || price <= 0) return;
 
-    simCatalog.unshift({ name, price, promo });
-    document.getElementById("simCatName").value = "";
-    document.getElementById("simCatPrice").value = "";
-    document.getElementById("simCatPromo").value = "";
-    renderSimCatalogList();
+    simProducts.unshift({ name, price, promo });
+    document.getElementById("simCatInputName").value = "";
+    document.getElementById("simCatInputPrice").value = "";
+    document.getElementById("simCatInputPromo").value = "";
+    renderSimCatalogBox();
   };
 
-  function renderSimCatalogList() {
-    document.getElementById("simCatCount").textContent = simCatalog.length;
-    const el = document.getElementById("simCatalogList");
-    if (!el) return;
-    el.innerHTML = simCatalog.map(p => `
-      <div class="sim-order-row">
-        <span><strong>${p.name}</strong></span>
-        <span>Normal: ${formatBRL(p.price)} ${p.promo ? `• <strong style="color:#b45309;">Promo: ${formatBRL(p.promo)}</strong>` : ""}</span>
+  function renderSimCatalogBox() {
+    document.getElementById("simCatBadge").textContent = simProducts.length;
+    document.getElementById("simCatListContainer").innerHTML = simProducts.map(p => `
+      <div class="item-row">
+        <div>
+          <div class="item-title">${p.name}</div>
+          <div class="item-meta">Normal: <strong>${formatBRL(p.price)}</strong> ${p.promo ? `• Promoção: <strong style="color:#b45309;">${formatBRL(p.promo)}</strong>` : ""}</div>
+        </div>
+        <button type="button" class="btn-secondary" style="padding:4px 9px; font-size:0.74rem;" onclick="simSelectTab('order'); simChooseCatalogItem('${p.name}')">Usar</button>
       </div>
     `).join("");
   }
 
-  function renderSimReceipt() {
-    const store = document.getElementById("simHeaderStore").textContent || "DEPÓSITO SÃO JOSÉ";
-    const client = document.getElementById("simOrderClient").value || "Cliente";
-    const cpf = document.getElementById("simOrderCpf").value || "";
-    let total = 0;
-    const rows = (simOrderItems.length ? simOrderItems : [{ name: "Cimento CP II 50kg", qty: 10, unitFinal: 33.90 }]).map((it, idx) => {
-      const sub = it.qty * it.unitFinal;
-      total += sub;
-      return `<div>0${idx + 1} ${it.qty}x ${it.name} ........ ${formatBRL(sub)}</div>`;
+  function renderSimReceiptBox() {
+    const itemsToShow = simCart.length ? simCart : [{ name: "Cimento CP II 50kg", qty: 10, price: 36.90, unitNet: 33.90, promoOn: true }];
+    let gross = 0, net = 0;
+    const rows = itemsToShow.map((it, idx) => {
+      const g = it.qty * it.price;
+      const n = it.qty * it.unitNet;
+      gross += g;
+      net += n;
+      return `
+        <tr>
+          <td>0${idx + 1}</td>
+          <td><strong>${it.name}</strong><br/>${it.qty} x ${formatBRL(it.price)} ${g > n ? `<em>(Promo: -${formatBRL(g - n)})</em>` : ""}</td>
+          <td class="receipt-right"><strong>${formatBRL(n)}</strong></td>
+        </tr>
+      `;
     }).join("");
 
-    document.getElementById("simReceiptContent").innerHTML = `
-      <div style="text-align:center; font-weight:700;">${store.toUpperCase()}</div>
-      <div style="text-align:center; font-size:0.64rem;">COMPROVANTE #4083 • SEM VALOR FISCAL</div>
-      <div style="border-top:1px dashed #6b7280; margin:4px 0;"></div>
-      <div>Cliente: ${client} ${cpf ? `(${cpf})` : ""}</div>
-      <div style="border-top:1px dashed #6b7280; margin:4px 0;"></div>
-      ${rows}
-      <div style="border-top:1px dashed #6b7280; margin:4px 0;"></div>
-      <div style="display:flex; justify-content:space-between; font-weight:700;">
-        <span>TOTAL A PAGAR:</span><span>${formatBRL(total)}</span>
-      </div>
-      <div style="text-align:center; margin-top:6px;">______________________<br/>Assinatura / Conferência</div>
+    document.getElementById("simReceiptBox").innerHTML = `
+      <div class="receipt-center"><strong>DEPÓSITO SÃO JOSÉ</strong><br/>CNPJ: 12.345.678/0001-90 • Tel: (31) 99999-0000</div>
+      <div class="receipt-divider"></div>
+      <div class="receipt-center"><strong>COMPROVANTE DE PEDIDO #4083</strong><br/><span style="font-size:0.65rem;">DOCUMENTO AUXILIAR - SEM VALOR FISCAL</span></div>
+      <div class="receipt-divider"></div>
+      <div>Cliente: <strong>João Pedro (Obra Centro)</strong> • Atendente: Balcão 1</div>
+      <div class="receipt-divider"></div>
+      <table class="receipt-table">
+        <thead><tr><th>#</th><th>DESCRIÇÃO / QTD x UNIT</th><th class="receipt-right">TOTAL</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="receipt-divider"></div>
+      <div style="display:flex; justify-content:space-between;"><span>Subtotal Bruto:</span><span>${formatBRL(gross)}</span></div>
+      ${gross > net ? `<div style="display:flex; justify-content:space-between;"><span>Descontos Promo:</span><span>-${formatBRL(gross - net)}</span></div>` : ""}
+      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.84rem; margin-top:3px;"><span>TOTAL A PAGAR:</span><span>${formatBRL(net)}</span></div>
+      <div class="receipt-divider"></div>
+      <div class="receipt-center" style="margin-top:8px;">_________________________<br/>Assinatura / Conferência</div>
     `;
   }
 
-  function renderSimZap() {
-    const store = document.getElementById("simHeaderStore").textContent || "DEPÓSITO SÃO JOSÉ";
-    const client = document.getElementById("simOrderClient").value || "Cliente";
-    let total = 0;
-    const rows = (simOrderItems.length ? simOrderItems : [{ name: "Cimento CP II 50kg", qty: 10, unitFinal: 33.90, promo: true }]).map(it => {
-      const sub = it.qty * it.unitFinal;
-      total += sub;
-      return `• ${it.qty}x ${it.name} — ${formatBRL(sub)} ${it.promo ? "<em>(Promo)</em>" : ""}`;
+  function renderSimZapBox() {
+    const itemsToShow = simCart.length ? simCart : [{ name: "Cimento CP II 50kg", qty: 10, price: 36.90, unitNet: 33.90, promoOn: true }];
+    let net = 0;
+    const lines = itemsToShow.map(it => {
+      const sub = it.qty * it.unitNet;
+      net += sub;
+      return `• ${it.qty}x ${it.name} — ${formatBRL(sub)} ${it.promoOn ? "<em>(Promo)</em>" : ""}`;
     }).join("<br/>");
 
-    document.getElementById("simZapContent").innerHTML = `
-      <strong>*${store.toUpperCase()}*</strong><br/>
-      Pedido #4083 • Cliente: ${client}<br/>
+    document.getElementById("simZapBox").innerHTML = `
+      <strong>*DEPÓSITO SÃO JOSÉ*</strong><br/>
+      Pedido #4083 • Cliente: João Pedro (Obra Centro)<br/>
       ------------------------------<br/>
-      ${rows}<br/>
+      ${lines}<br/>
       ------------------------------<br/>
-      <strong>*TOTAL FINAL: ${formatBRL(total)}*</strong>
+      <strong>*TOTAL FINAL: ${formatBRL(net)}*</strong>
     `;
   }
 
-  window.simManualActivateStore = function() {
-    const st = document.getElementById("simRegStore").value.trim() || "Depósito São José";
-    document.getElementById("simHeaderStore").textContent = st;
-    document.getElementById("simViewRegister").style.display = "none";
-    document.getElementById("simViewApp").style.display = "block";
-    simSwitchTab("order");
-  };
-
-  window.pauseSimForUser = function() {
+  window.activateUserControl = function() {
     if (simManualMode) return;
     simManualMode = true;
-    simRunToken++;
-    document.getElementById("simCursor").style.opacity = "0";
-    document.getElementById("simAcDropdown").classList.remove("open");
-    const ind = document.getElementById("simModeIndicator");
-    ind.textContent = "MODO INTERATIVO LIVRE (VOCÊ NO CONTROLE)";
-    ind.classList.add("manual");
-    const btn = document.getElementById("btnToggleSimMode");
-    btn.textContent = "Retomar automático";
-    btn.classList.add("manual-active");
-    document.getElementById("simNarratorText").textContent = "Digite produtos, clique nas abas ou teste o cupom!";
-    document.getElementById("simStepBadge").textContent = "Manual";
+    simToken++;
+    document.getElementById("simPointer").style.opacity = "0";
+    document.getElementById("simAcList").classList.remove("open");
+    document.querySelectorAll(".typing-active").forEach(el => {
+      el.value = el.value.replace(/\|/g, "");
+      el.classList.remove("typing-active");
+    });
+    const badge = document.getElementById("simModeBadge");
+    badge.textContent = "MODO MANUAL";
+    badge.classList.add("manual");
+    const btn = document.getElementById("btnToggleSimControl");
+    btn.textContent = "Retomar demonstração";
+    btn.classList.add("active-manual");
+    document.getElementById("simNarratorLabel").textContent = "Você está no controle! Digite produtos, altere quantidades ou teste o cupom.";
+    document.getElementById("simStepCounter").textContent = "Livre";
   };
 
-  window.toggleSimManualMode = function() {
+  window.toggleSimManual = function() {
     if (!simManualMode) {
-      pauseSimForUser();
+      activateUserControl();
     } else {
       simManualMode = false;
-      const ind = document.getElementById("simModeIndicator");
-      ind.textContent = "SIMULAÇÃO DIGITANDO AO VIVO";
-      ind.classList.remove("manual");
-      const btn = document.getElementById("btnToggleSimMode");
+      const badge = document.getElementById("simModeBadge");
+      badge.textContent = "AO VIVO";
+      badge.classList.remove("manual");
+      const btn = document.getElementById("btnToggleSimControl");
       btn.textContent = "Testar eu mesmo";
-      btn.classList.remove("manual-active");
-      runInteractiveSimLoop();
+      btn.classList.remove("active-manual");
+      startRealisticDemo();
     }
   };
 
-  async function runInteractiveSimLoop() {
-    const token = ++simRunToken;
-    while (token === simRunToken && !simManualMode) {
+  async function startRealisticDemo() {
+    const token = ++simToken;
+    while (token === simToken && !simManualMode) {
       try {
-        // Reseta estado inicial da cena
-        simCatalog = [
-          { name: "Cimento CP II 50kg", price: 36.90, promo: 33.90 },
-          { name: "Areia Média Lavada (m³)", price: 110.00, promo: null },
-          { name: "Tijolo 8 Furos (Milheiro)", price: 850.00, promo: 790.00 }
-        ];
-        simOrderItems = [];
-        simPromoOn = false;
-        simSelectedPromoPrice = null;
-        renderSimCatalogList();
-        renderSimOrderList();
+        simCart = [];
+        renderSimCatalogBox();
+        renderSimCart();
+        simSelectTab("order");
+        document.getElementById("simInputProd").value = "";
+        document.getElementById("simInputQty").value = "1";
+        document.getElementById("simInputPrice").value = "";
+        document.getElementById("simPromoSwitch").checked = false;
+        simSyncPromoSwitch();
 
-        // 1. Tela de Criação de Conta Grátis digitando loja e CPF
-        document.getElementById("simViewRegister").style.display = "block";
-        document.getElementById("simViewApp").style.display = "none";
-        document.getElementById("simRegStore").value = "";
-        document.getElementById("simRegCpf").value = "";
-        document.getElementById("simRegCpfStatus").textContent = "";
-        document.getElementById("simNarratorText").textContent = "1. Criando conta grátis e validando CPF...";
-        document.getElementById("simStepBadge").textContent = "1/6";
+        // Etapa 1: Pesquisando Cimento letra por letra com cursor de texto "|"
+        document.getElementById("simNarratorLabel").textContent = "1. Digitando produto no balcão (busca automática no catálogo)...";
+        document.getElementById("simStepCounter").textContent = "1/5";
+        await movePointerTo("simInputProd", "text", true, token);
+        await typeRealistically("simInputProd", "cim", false, 120, token);
+        await simWait(600, token);
 
-        await moveSimCursorTo("simRegStore", true, token);
-        await typeSimText("simRegStore", "Depósito São José", 55, token);
+        // Clica no item da lista suspensa com mãozinha
+        await movePointerTo("simAcOpt-0", "hand", true, token);
+        simChooseCatalogItem("Cimento CP II 50kg");
 
-        await moveSimCursorTo("simRegCpf", true, token);
-        await typeSimText("simRegCpf", "148.920.310-05", 45, token);
-        document.getElementById("simRegCpfStatus").textContent = "✓ CPF válido e liberado para teste grátis!";
-        await sleepSim(500, token);
+        // Etapa 2: Seleciona o "1" da quantidade em azul e digita "10" tecla por tecla
+        document.getElementById("simNarratorLabel").textContent = "2. Selecionando quantidade, ativando promoção e lançando...";
+        document.getElementById("simStepCounter").textContent = "2/5";
+        await movePointerTo("simInputQty", "text", true, token);
+        await typeRealistically("simInputQty", "10", true, 130, token);
 
-        await moveSimCursorTo("simBtnActivate", true, token);
-        simManualActivateStore();
+        // Liga a chave deslizante laranja de Promoção
+        await movePointerTo("simPromoBox", "hand", true, token);
+        document.getElementById("simPromoSwitch").checked = true;
+        simSyncPromoSwitch();
+        await simWait(550, token);
 
-        // 2. Cadastrando um produto novo no Catálogo
-        document.getElementById("simNarratorText").textContent = "2. Cadastrando produto no Catálogo...";
-        document.getElementById("simStepBadge").textContent = "2/6";
-        await moveSimCursorTo("simTabBtnCatalog", true, token);
-        simSwitchTab("catalog");
+        // Clica no botão azul "+ Adicionar ao Pedido"
+        await movePointerTo("simBtnAdd", "hand", true, token);
+        simCommitAddItem();
+        await simWait(600, token);
 
-        await moveSimCursorTo("simCatName", true, token);
-        await typeSimText("simCatName", "Vergalhão 3/8 (12m)", 50, token);
-        await moveSimCursorTo("simCatPrice", true, token);
-        await typeSimText("simCatPrice", "52.00", 60, token);
-        await moveSimCursorTo("simCatPromo", true, token);
-        await typeSimText("simCatPromo", "48.00", 60, token);
-        await moveSimCursorTo("simBtnSaveCat", true, token);
-        simSaveCatalogItem();
-        await sleepSim(650, token);
+        // Etapa 3: Adiciona segundo item (Areia)
+        document.getElementById("simNarratorLabel").textContent = "3. Adicionando segundo item ao mesmo cliente...";
+        document.getElementById("simStepCounter").textContent = "3/5";
+        await movePointerTo("simInputProd", "text", true, token);
+        await typeRealistically("simInputProd", "areia", false, 95, token);
+        await simWait(500, token);
+        await movePointerTo("simAcOpt-0", "hand", true, token);
+        simChooseCatalogItem("Areia Média Lavada (m³)");
 
-        // 3. Indo para Atendimento e pesquisando produto digitando
-        document.getElementById("simNarratorText").textContent = "3. Pesquisando produto no atendimento...";
-        document.getElementById("simStepBadge").textContent = "3/6";
-        await moveSimCursorTo("simTabBtnOrder", true, token);
-        simSwitchTab("order");
+        await movePointerTo("simInputQty", "text", true, token);
+        await typeRealistically("simInputQty", "2", true, 130, token);
 
-        await moveSimCursorTo("simProdSearch", true, token);
-        await typeSimText("simProdSearch", "cim", 110, token);
-        await sleepSim(600, token);
+        await movePointerTo("simBtnAdd", "hand", true, token);
+        simCommitAddItem();
+        await simWait(850, token);
 
-        // Clica no item da lista suspensa
-        await moveSimCursorTo("simAcRow-0", true, token);
-        simPickProduct("Cimento CP II 50kg");
+        // Etapa 4: Gera o Recibo / Cupom Térmico
+        document.getElementById("simNarratorLabel").textContent = "4. Gerando Comprovante / Cupom para impressão ou conferência...";
+        document.getElementById("simStepCounter").textContent = "4/5";
+        await movePointerTo("simBtnGoReceipt", "hand", true, token);
+        simSelectTab("receipt");
+        await simWait(2300, token);
 
-        // 4. Altera quantidade, liga promoção e adiciona
-        document.getElementById("simNarratorText").textContent = "4. Ativando promoção e lançando item...";
-        document.getElementById("simStepBadge").textContent = "4/6";
-        await moveSimCursorTo("simProdQty", true, token);
-        await typeSimText("simProdQty", "10", 90, token);
-
-        await moveSimCursorTo("simPromoStrip", true, token);
-        simTogglePromo();
-        await sleepSim(450, token);
-
-        await moveSimCursorTo("simBtnAddItem", true, token);
-        simAddOrderItem();
-
-        // Adiciona segundo produto rápido
-        await moveSimCursorTo("simProdSearch", true, token);
-        await typeSimText("simProdSearch", "areia", 85, token);
-        await sleepSim(450, token);
-        await moveSimCursorTo("simAcRow-0", true, token);
-        simPickProduct("Areia Média Lavada (m³)");
-        await moveSimCursorTo("simProdQty", true, token);
-        await typeSimText("simProdQty", "2", 90, token);
-        await moveSimCursorTo("simBtnAddItem", true, token);
-        simAddOrderItem();
-        await sleepSim(700, token);
-
-        // 5. Gera o Cupom / Recibo
-        document.getElementById("simNarratorText").textContent = "5. Gerando Cupom / Recibo para imprimir...";
-        document.getElementById("simStepBadge").textContent = "5/6";
-        await moveSimCursorTo("simBtnOpenReceipt", true, token);
-        simSwitchTab("receipt");
-        await sleepSim(2200, token);
-
-        // 6. Envia no WhatsApp
-        document.getElementById("simNarratorText").textContent = "6. Enviando orçamento pronto no WhatsApp...";
-        document.getElementById("simStepBadge").textContent = "6/6";
-        await moveSimCursorTo("simTabBtnZap", true, token);
-        simSwitchTab("zap");
-        await sleepSim(2400, token);
+        // Etapa 5: Envia o resumo formatado no WhatsApp
+        document.getElementById("simNarratorLabel").textContent = "5. Enviando orçamento formatado direto no WhatsApp do cliente...";
+        document.getElementById("simStepCounter").textContent = "5/5";
+        await movePointerTo("simTabZap", "hand", true, token);
+        simSelectTab("zap");
+        await simWait(2400, token);
       } catch (_) {
         break;
       }
     }
   }
 
-  runInteractiveSimLoop();
+  startRealisticDemo();
 
   // ================= MURAL DE AVALIAÇÕES PÚBLICAS =================
   onSnapshot(query(collection(db, "avaliacoes"), orderBy("createdAt", "desc")), (snap) => {
