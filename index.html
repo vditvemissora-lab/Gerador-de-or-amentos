@@ -37,7 +37,7 @@
     }
 
     .landing-wrapper {
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -98,13 +98,13 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1.05fr;
+      grid-template-columns: 0.95fr 1.15fr;
       gap: 22px;
-      align-items: center;
+      align-items: start;
       margin-bottom: 32px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .hero-grid { grid-template-columns: 1fr; }
     }
 
@@ -120,7 +120,7 @@
     }
 
     .hero-title {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 800;
       line-height: 1.18;
       margin-bottom: 12px;
@@ -128,7 +128,7 @@
     }
 
     .hero-subtitle {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: #4b5563;
       margin-bottom: 18px;
     }
@@ -138,7 +138,7 @@
       margin-bottom: 20px;
       display: grid;
       gap: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #1f2937;
     }
 
@@ -155,7 +155,7 @@
       color: #fff;
       padding: 13px 20px;
       border-radius: 10px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       flex: 1;
       min-width: 210px;
@@ -167,18 +167,20 @@
       border: 1px solid #d1d5db;
       padding: 13px 18px;
       border-radius: 10px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
-    /* ================= SIMULAÇÃO AO VIVO COMPLETA (6 ETAPAS) ================= */
+    /* ================= SIMULADOR INTERATIVO REALISTA ================= */
     .live-demo-box {
       background: #111827;
       color: #f9fafb;
       border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      padding: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
       border: 1px solid #374151;
+      position: relative;
+      overflow: hidden;
     }
 
     .demo-topbar {
@@ -210,155 +212,278 @@
       animation: pulse 1.4s infinite;
     }
 
+    .live-dot.manual { color: #fbbf24; }
+    .live-dot.manual::before { background: #fbbf24; animation: none; }
+
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(1.25); }
     }
 
-    .demo-dots-nav {
+    .demo-controls-row {
       display: flex;
-      gap: 4px;
+      gap: 6px;
+      align-items: center;
     }
 
-    .demo-dot-btn {
-      background: #1f2937;
-      color: #9ca3af;
-      border: 1px solid #374151;
-      padding: 3px 8px;
+    .btn-demo-mode {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
       border-radius: 6px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .demo-dot-btn.active {
-      background: #2563eb;
-      color: #fff;
-      border-color: #2563eb;
+    .btn-demo-mode.manual-active {
+      background: #16a34a;
     }
 
     .demo-screen {
-      background: #ffffff;
+      background: #f3f4f6;
       color: #111827;
       border-radius: 10px;
-      padding: 12px;
-      min-height: 335px;
+      padding: 10px;
+      min-height: 390px;
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .demo-step-banner {
-      background: #eff6ff;
-      color: #1d4ed8;
+    /* Cursor virtual animado */
+    .sim-cursor {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      z-index: 60;
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+      left: 50%;
+      top: 50%;
+      opacity: 0;
+    }
+
+    .sim-cursor svg {
+      width: 20px;
+      height: 20px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    }
+
+    .sim-cursor.clicking svg {
+      transform: scale(0.82);
+    }
+
+    .sim-click-ring {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #2563eb;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sim-cursor.clicking .sim-click-ring {
+      animation: clickRipple 0.45s ease-out;
+    }
+
+    @keyframes clickRipple {
+      0% { transform: scale(0.4); opacity: 1; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .sim-narrator {
+      background: #1e3a8a;
+      color: #eff6ff;
       font-size: 0.76rem;
       font-weight: 700;
       padding: 6px 10px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .demo-anim-body {
-      animation: fadeInSlide 0.35s ease;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    @keyframes fadeInSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .demo-mock-field {
-      background: #f9fafb;
-      border: 1px solid #d1d5db;
-      border-radius: 7px;
+    .sim-app-header {
+      background: #111827;
+      color: #fff;
       padding: 7px 10px;
-      font-size: 0.8rem;
-      margin-bottom: 7px;
+      border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .demo-dropdown-box {
-      border: 1px solid #2563eb;
-      border-radius: 8px;
-      background: #fff;
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
-      overflow: hidden;
-      margin-top: -4px;
+      font-size: 0.78rem;
       margin-bottom: 8px;
     }
 
-    .demo-dropdown-row {
-      padding: 7px 10px;
+    .sim-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #e5e7eb;
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sim-tab-btn {
+      background: transparent;
+      color: #4b5563;
+      padding: 5px 4px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .sim-tab-btn.active {
+      background: #fff;
+      color: #2563eb;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .sim-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+
+    .sim-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #6b7280;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    .sim-input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
       font-size: 0.78rem;
+      background: #fff;
+      color: #111827;
+    }
+
+    .sim-input.sim-focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .sim-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+    .sim-grid-3 { display: grid; grid-template-columns: 2fr 0.8fr 1fr; gap: 6px; margin-bottom: 6px; }
+
+    .sim-ac-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid #2563eb;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.14);
+      z-index: 40;
+      display: none;
+    }
+
+    .sim-ac-dropdown.open { display: block; }
+
+    .sim-ac-item {
+      padding: 6px 8px;
+      font-size: 0.74rem;
       display: flex;
       justify-content: space-between;
       border-bottom: 1px solid #e5e7eb;
+      cursor: pointer;
     }
 
-    .demo-dropdown-row.highlight {
+    .sim-ac-item:hover, .sim-ac-item.selected {
       background: #eff6ff;
       font-weight: 700;
     }
 
-    .demo-item-line {
+    .sim-promo-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
-      padding: 6px 8px;
-      background: #f3f4f6;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 5px 8px;
       border-radius: 6px;
-      margin-bottom: 5px;
+      font-size: 0.74rem;
+      margin-bottom: 6px;
+      cursor: pointer;
     }
 
-    .demo-mini-receipt {
+    .sim-promo-strip.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    .sim-btn {
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .sim-btn-primary { background: #2563eb; color: #fff; width: 100%; }
+    .sim-btn-green { background: #16a34a; color: #fff; }
+    .sim-btn-amber { background: #f59e0b; color: #111827; }
+    .sim-btn-dark { background: #111827; color: #fff; }
+
+    .sim-order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      padding: 5px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .sim-receipt-paper {
       background: #fffbeb;
       border: 1px dashed #9ca3af;
-      padding: 9px 10px;
+      padding: 9px;
       font-family: "Courier New", Courier, monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       line-height: 1.3;
-      color: #111827;
-      border-radius: 6px;
+      color: #111;
     }
 
-    .demo-wa-bubble {
+    .sim-wa-bubble {
       background: #dcfce7;
       border: 1px solid #86efac;
       color: #14532d;
-      padding: 10px;
+      padding: 9px;
       border-radius: 10px 10px 2px 10px;
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       line-height: 1.35;
     }
 
-    .demo-footer-bar {
-      border-top: 1px dashed #e5e7eb;
-      padding-top: 8px;
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 0.86rem;
-    }
-
     .demo-feed-log {
-      margin-top: 10px;
-      font-size: 0.74rem;
+      margin-top: 8px;
+      font-size: 0.73rem;
       color: #9ca3af;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .section-block { margin-bottom: 32px; }
@@ -1113,31 +1238,163 @@
       </div>
     </div>
 
-    <!-- SIMULAÇÃO AO VIVO DO CICLO COMPLETO (6 ETAPAS) -->
+    <!-- SIMULADOR INTERATIVO COMPLETO EM TEMPO REAL -->
     <div class="live-demo-box">
       <div class="demo-topbar">
-        <span class="live-dot">DEMONSTRAÇÃO AO VIVO</span>
-        <div class="demo-dots-nav" id="demoDotsNav">
-          <button type="button" class="demo-dot-btn active" onclick="jumpDemoStep(0)">1</button>
-          <button type="button" class="demo-dot-btn" onclick="jumpDemoStep(1)">2</button>
-          <button type="button" class="demo-dot-btn" onclick="jumpDemoStep(2)">3</button>
-          <button type="button" class="demo-dot-btn" onclick="jumpDemoStep(3)">4</button>
-          <button type="button" class="demo-dot-btn" onclick="jumpDemoStep(4)">5</button>
-          <button type="button" class="demo-dot-btn" onclick="jumpDemoStep(5)">6</button>
+        <span class="live-dot" id="simModeIndicator">SIMULAÇÃO DIGITANDO AO VIVO</span>
+        <div class="demo-controls-row">
+          <button type="button" class="btn-demo-mode" id="btnToggleSimMode" onclick="toggleSimManualMode()">Testar eu mesmo</button>
         </div>
       </div>
 
-      <div class="demo-screen">
-        <div class="demo-step-banner">
-          <span id="demoStepTitle">1. Criando conta grátis em 30 segundos</span>
-          <span id="demoStepCounter">1/6</span>
+      <div class="demo-screen" id="simScreenContainer" onmousedown="pauseSimForUser()">
+        <!-- Cursor Virtual Animado -->
+        <div class="sim-cursor" id="simCursor">
+          <div class="sim-click-ring"></div>
+          <svg viewBox="0 0 24 24" fill="#111827" stroke="#ffffff" stroke-width="1.6">
+            <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.45 0 .67-.53.35-.85L6.35 2.86a.5.5 0 0 0-.85.35Z"/>
+          </svg>
         </div>
-        <div id="demoBodyContent" class="demo-anim-body"></div>
+
+        <div>
+          <div class="sim-narrator">
+            <span id="simNarratorText">Iniciando demonstração interativa...</span>
+            <span id="simStepBadge">Ao vivo</span>
+          </div>
+
+          <!-- TELA 1 DO SIMULADOR: CRIAÇÃO DE CONTA GRÁTIS -->
+          <div id="simViewRegister" style="display:none;">
+            <div class="sim-card">
+              <div style="font-weight:800; font-size:0.82rem; margin-bottom:7px; color:#15803d;">Ativar Nova Loja • Teste Grátis 7 Dias</div>
+              <div style="margin-bottom:6px;">
+                <span class="sim-label">Nome da Loja / Depósito *</span>
+                <input type="text" class="sim-input" id="simRegStore" placeholder="Digite o nome da loja..." />
+              </div>
+              <div style="margin-bottom:6px; background:#f0fdf4; border:1px solid #86efac; padding:6px; border-radius:6px;">
+                <span class="sim-label" style="color:#15803d;">CPF do Responsável (1 teste grátis por CPF) *</span>
+                <input type="text" class="sim-input" id="simRegCpf" placeholder="000.000.000-00" />
+                <span id="simRegCpfStatus" style="font-size:0.68rem; font-weight:700; color:#15803d; display:block; margin-top:2px;"></span>
+              </div>
+              <button type="button" class="sim-btn sim-btn-green" style="width:100%;" id="simBtnActivate" onclick="simManualActivateStore()">Validar CPF e Começar Teste Grátis (7 Dias)</button>
+            </div>
+          </div>
+
+          <!-- TELA 2 DO SIMULADOR: SISTEMA REAL POR DENTRO -->
+          <div id="simViewApp" style="display:none;">
+            <div class="sim-app-header">
+              <div>
+                <strong id="simHeaderStore">Depósito São José</strong>
+                <span style="background:#1e3a8a; color:#93c5fd; font-size:0.65rem; padding:1px 6px; border-radius:99px; margin-left:4px;">Teste Grátis (7d)</span>
+              </div>
+              <span style="font-size:0.7rem; color:#9ca3af;">Atendente: Balcão</span>
+            </div>
+
+            <div class="sim-tabs">
+              <button type="button" class="sim-tab-btn active" id="simTabBtnOrder" onclick="simSwitchTab('order')">Atendimento</button>
+              <button type="button" class="sim-tab-btn" id="simTabBtnCatalog" onclick="simSwitchTab('catalog')">Catálogo (<span id="simCatCount">3</span>)</button>
+              <button type="button" class="sim-tab-btn" id="simTabBtnReceipt" onclick="simSwitchTab('receipt')">Cupom</button>
+              <button type="button" class="sim-tab-btn" id="simTabBtnZap" onclick="simSwitchTab('zap')">WhatsApp</button>
+            </div>
+
+            <!-- ABA ATENDIMENTO -->
+            <div id="simSubOrder">
+              <div class="sim-card">
+                <div class="sim-grid-2">
+                  <div>
+                    <span class="sim-label">Cliente</span>
+                    <input type="text" class="sim-input" id="simOrderClient" value="João Pedro (Obra Centro)" />
+                  </div>
+                  <div>
+                    <span class="sim-label">CPF (Validado ✓)</span>
+                    <input type="text" class="sim-input" id="simOrderCpf" value="124.890.312-09" />
+                  </div>
+                </div>
+
+                <div class="sim-grid-3">
+                  <div style="position:relative;">
+                    <span class="sim-label">Produto (digite para buscar)</span>
+                    <input type="text" class="sim-input" id="simProdSearch" placeholder="Ex: cimento, areia..." oninput="simFilterCatalog(this.value)" />
+                    <div class="sim-ac-dropdown" id="simAcDropdown"></div>
+                  </div>
+                  <div>
+                    <span class="sim-label">Qtd</span>
+                    <input type="number" class="sim-input" id="simProdQty" value="1" />
+                  </div>
+                  <div>
+                    <span class="sim-label">Unit. (R$)</span>
+                    <input type="number" class="sim-input" id="simProdPrice" placeholder="0,00" />
+                  </div>
+                </div>
+
+                <div class="sim-promo-strip" id="simPromoStrip" onclick="simTogglePromo()">
+                  <span id="simPromoLabel">Promoção: OFF (clique para ativar)</span>
+                  <span id="simPromoPriceTag" style="font-weight:700;">-</span>
+                </div>
+
+                <button type="button" class="sim-btn sim-btn-primary" id="simBtnAddItem" onclick="simAddOrderItem()">+ Adicionar ao Pedido</button>
+              </div>
+
+              <div class="sim-card" style="margin-bottom:0;">
+                <div id="simOrderItemsList"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed #d1d5db; padding-top:6px; margin-top:6px;">
+                  <span style="font-size:0.78rem; font-weight:700;">TOTAL DO PEDIDO:</span>
+                  <strong id="simOrderTotal" style="font-size:0.96rem; color:#15803d;">R$ 0,00</strong>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
+                  <button type="button" class="sim-btn sim-btn-amber" id="simBtnOpenReceipt" onclick="simSwitchTab('receipt')">Gerar Cupom</button>
+                  <button type="button" class="sim-btn sim-btn-green" id="simBtnSendZap" onclick="simSwitchTab('zap')">Enviar WhatsApp</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ABA CATÁLOGO -->
+            <div id="simSubCatalog" style="display:none;">
+              <div class="sim-card">
+                <div class="sim-grid-3">
+                  <div>
+                    <span class="sim-label">Novo Produto</span>
+                    <input type="text" class="sim-input" id="simCatName" placeholder="Ex: Cimento CP II" />
+                  </div>
+                  <div>
+                    <span class="sim-label">Normal</span>
+                    <input type="number" class="sim-input" id="simCatPrice" placeholder="36.90" />
+                  </div>
+                  <div>
+                    <span class="sim-label">Promo</span>
+                    <input type="number" class="sim-input" id="simCatPromo" placeholder="33.90" />
+                  </div>
+                </div>
+                <button type="button" class="sim-btn sim-btn-primary" id="simBtnSaveCat" onclick="simSaveCatalogItem()">Salvar no Catálogo da Loja</button>
+              </div>
+              <div class="sim-card" style="margin-bottom:0;">
+                <div id="simCatalogList"></div>
+              </div>
+            </div>
+
+            <!-- ABA CUPOM / RECIBO -->
+            <div id="simSubReceipt" style="display:none;">
+              <div class="sim-receipt-paper" id="simReceiptContent"></div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
+                <button type="button" class="sim-btn sim-btn-dark" onclick="simSwitchTab('order')">← Voltar ao Pedido</button>
+                <button type="button" class="sim-btn sim-btn-green" onclick="simSwitchTab('zap')">Enviar no WhatsApp →</button>
+              </div>
+            </div>
+
+            <!-- ABA WHATSAPP -->
+            <div id="simSubZap" style="display:none;">
+              <div class="sim-wa-bubble" id="simZapContent"></div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
+                <button type="button" class="sim-btn sim-btn-dark" onclick="simSwitchTab('order')">← Editar Pedido</button>
+                <button type="button" class="sim-btn sim-btn-primary" onclick="goToAuth('register', 'trial')">Usar na Minha Loja →</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="demo-feed-log">
-        <span>Clique nos números 1 a 6 acima para navegar</span>
-        <span style="color:#4ade80;">● Tudo salvo na nuvem</span>
+        <span id="simHintFooter">Clique em qualquer campo acima para assumir o controle e testar</span>
+        <span style="color:#4ade80;">● Interativo</span>
       </div>
     </div>
   </section>
@@ -1668,194 +1925,407 @@
     setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  // ================= SIMULAÇÃO AO VIVO COMPLETA (6 ETAPAS) =================
-  const DEMO_STEPS = [
-    {
-      title: "1. Criando conta grátis em 30 segundos",
-      html: `
-        <div>
-          <div class="demo-mock-field">
-            <span><strong>Loja:</strong> Depósito São José</span>
-            <span style="color:#15803d; font-weight:700;">✓</span>
-          </div>
-          <div class="demo-mock-field">
-            <span><strong>CPF:</strong> 148.920.310-05</span>
-            <span style="background:#dcfce7; color:#15803d; padding:2px 6px; border-radius:4px; font-size:0.7rem; font-weight:700;">CPF Liberado</span>
-          </div>
-          <div class="demo-mock-field">
-            <span><strong>Plano:</strong> Teste Grátis 7 Dias</span>
-            <strong>R$ 0,00</strong>
-          </div>
-        </div>
-        <div class="demo-footer-bar" style="color:#15803d;">
-          <span>✓ Loja ativada na hora!</span>
-          <span style="background:#16a34a; color:#fff; padding:4px 8px; border-radius:6px; font-size:0.75rem;">7 dias grátis</span>
-        </div>
-      `
-    },
-    {
-      title: "2. Cadastrando produtos no Catálogo",
-      html: `
-        <div>
-          <div style="font-size:0.74rem; color:#6b7280; margin-bottom:6px;">Aba <strong>Catálogo</strong> • Salvo na nuvem para todos os celulares:</div>
-          <div class="demo-item-line">
-            <span><strong>Cimento CP II 50kg</strong></span>
-            <span>Normal: R$ 36,90 • <strong style="color:#b45309;">Promo: R$ 33,90</strong></span>
-          </div>
-          <div class="demo-item-line">
-            <span><strong>Areia Média Lavada (m³)</strong></span>
-            <span>Normal: <strong>R$ 110,00</strong></span>
-          </div>
-          <div class="demo-item-line">
-            <span><strong>Vergalhão 3/8 (12m)</strong></span>
-            <span>Normal: R$ 52,00 • <strong style="color:#b45309;">Promo: R$ 48,00</strong></span>
-          </div>
-        </div>
-        <div class="demo-footer-bar">
-          <span style="color:#2563eb;">+ Produto salvo no catálogo</span>
-          <span style="font-size:0.76rem; color:#6b7280;">3 itens ativos</span>
-        </div>
-      `
-    },
-    {
-      title: "3. Pesquisando produto no atendimento",
-      html: `
-        <div>
-          <div class="demo-mock-field" style="border-color:#2563eb; background:#eff6ff;">
-            <span><strong>Buscar Produto:</strong> cim<span style="color:#2563eb;">|</span></span>
-            <span style="font-size:0.72rem; color:#2563eb; font-weight:700;">Digitando...</span>
-          </div>
-          <div class="demo-dropdown-box">
-            <div class="demo-dropdown-row highlight">
-              <span>Cimento CP II 50kg</span>
-              <span style="color:#b45309;">R$ 36,90 (Promo: R$ 33,90)</span>
-            </div>
-            <div class="demo-dropdown-row">
-              <span>Cimento Branco 1kg</span>
-              <span>R$ 12,50</span>
-            </div>
-            <div class="demo-dropdown-row" style="border-bottom:none;">
-              <span>Argamassa AC-II Cimentcola</span>
-              <span>R$ 24,90</span>
-            </div>
-          </div>
-        </div>
-        <div class="demo-footer-bar">
-          <span style="font-size:0.78rem; color:#374151;">Clique ou pressione Enter para lançar</span>
-          <span style="background:#2563eb; color:#fff; padding:3px 8px; border-radius:6px; font-size:0.74rem;">Selecionar</span>
-        </div>
-      `
-    },
-    {
-      title: "4. Montando orçamento com promoção ON",
-      html: `
-        <div>
-          <div style="font-size:0.76rem; background:#f9fafb; padding:6px 8px; border-radius:6px; border:1px solid #e5e7eb; margin-bottom:7px;">
-            <strong>Cliente:</strong> João Pedro • <strong>CPF:</strong> 124.***.***-09 (Validado)
-          </div>
-          <div class="demo-item-line">
-            <span><strong>10x Cimento CP II 50kg</strong> <span style="background:#fef3c7; color:#b45309; padding:1px 5px; border-radius:4px; font-size:0.68rem;">Promo ON</span></span>
-            <strong>R$ 339,00</strong>
-          </div>
-          <div class="demo-item-line">
-            <span><strong>2m³ Areia Média Lavada</strong></span>
-            <strong>R$ 220,00</strong>
-          </div>
-          <div class="demo-item-line">
-            <span><strong>4x Vergalhão 3/8</strong> <span style="background:#fef3c7; color:#b45309; padding:1px 5px; border-radius:4px; font-size:0.68rem;">Promo ON</span></span>
-            <strong>R$ 192,00</strong>
-          </div>
-        </div>
-        <div class="demo-footer-bar">
-          <span>Economia: <span style="color:#b45309;">-R$ 46,00</span></span>
-          <span style="color:#15803d; font-size:0.98rem;">TOTAL: R$ 751,00</span>
-        </div>
-      `
-    },
-    {
-      title: "5. Gerando Cupom / Recibo para impressão",
-      html: `
-        <div class="demo-mini-receipt">
-          <div style="text-align:center; font-weight:700;">DEPÓSITO SÃO JOSÉ</div>
-          <div style="text-align:center; font-size:0.66rem;">COMPROVANTE #4083 • SEM VALOR FISCAL</div>
-          <div style="border-top:1px dashed #6b7280; margin:5px 0;"></div>
-          <div>Cliente: João Pedro (CPF 124.***.***-09)</div>
-          <div>End: Rua das Acácias, 140 - Centro</div>
-          <div style="border-top:1px dashed #6b7280; margin:5px 0;"></div>
-          <div>01 10x Cimento CP II ........ R$ 339,00</div>
-          <div>02 2m³ Areia Lavada ......... R$ 220,00</div>
-          <div>03 4x Vergalhão 3/8 ......... R$ 192,00</div>
-          <div style="border-top:1px dashed #6b7280; margin:5px 0;"></div>
-          <div style="font-weight:700; display:flex; justify-content:space-between;">
-            <span>TOTAL (Pix):</span><span>R$ 751,00</span>
-          </div>
-          <div style="text-align:center; margin-top:6px;">_______________________<br/>Assinatura / Conferência</div>
-        </div>
-        <div class="demo-footer-bar">
-          <span style="font-size:0.76rem; color:#374151;">Térmica 80mm ou Folha A4</span>
-          <span style="background:#f59e0b; color:#111827; padding:3px 8px; border-radius:6px; font-size:0.74rem;">Imprimir Cupom</span>
-        </div>
-      `
-    },
-    {
-      title: "6. Fechando e enviando no WhatsApp",
-      html: `
-        <div class="demo-wa-bubble">
-          <strong>*DEPÓSITO SÃO JOSÉ*</strong><br/>
-          Pedido #4083 • Cliente: João Pedro<br/>
-          Entrega: Rua das Acácias, 140 - Centro<br/>
-          ------------------------------<br/>
-          • 10x Cimento CP II 50kg — R$ 339,00 <em>(Promo)</em><br/>
-          • 2m³ Areia Lavada — R$ 220,00<br/>
-          • 4x Vergalhão 3/8 — R$ 192,00 <em>(Promo)</em><br/>
-          ------------------------------<br/>
-          <strong>*TOTAL FINAL: R$ 751,00*</strong> (Pix)
-        </div>
-        <div class="demo-footer-bar">
-          <span style="color:#15803d; font-size:0.78rem;">✓ Pedido salvo em "Fechados"</span>
-          <span style="background:#16a34a; color:#fff; padding:4px 9px; border-radius:6px; font-size:0.74rem;">Enviado no Zap ✓✓</span>
-        </div>
-      `
-    }
+  // ================= SIMULADOR INTERATIVO COM DIGITAÇÃO E CURSOR REAL =================
+  let simCatalog = [
+    { name: "Cimento CP II 50kg", price: 36.90, promo: 33.90 },
+    { name: "Areia Média Lavada (m³)", price: 110.00, promo: null },
+    { name: "Tijolo 8 Furos (Milheiro)", price: 850.00, promo: 790.00 }
   ];
+  let simOrderItems = [];
+  let simPromoOn = false;
+  let simSelectedPromoPrice = null;
+  let simManualMode = false;
+  let simRunToken = 0;
 
-  let demoCurrentIdx = 0;
-  let demoTimer = null;
-
-  function renderDemoStep(idx) {
-    demoCurrentIdx = idx;
-    const step = DEMO_STEPS[idx];
-    const titleEl = document.getElementById("demoStepTitle");
-    const counterEl = document.getElementById("demoStepCounter");
-    const bodyEl = document.getElementById("demoBodyContent");
-    if (!titleEl || !bodyEl) return;
-
-    titleEl.textContent = step.title;
-    counterEl.textContent = `${idx + 1}/${DEMO_STEPS.length}`;
-
-    // Reinicia animação suave
-    bodyEl.style.animation = "none";
-    bodyEl.offsetHeight;
-    bodyEl.style.animation = null;
-    bodyEl.innerHTML = step.html;
-
-    document.querySelectorAll(".demo-dot-btn").forEach((btn, i) => {
-      btn.classList.toggle("active", i === idx);
+  function sleepSim(ms, token) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (token !== simRunToken || simManualMode) reject(new Error("interrupted"));
+        else resolve();
+      }, ms);
     });
   }
 
-  window.jumpDemoStep = function(idx) {
-    renderDemoStep(idx);
-    clearInterval(demoTimer);
-    demoTimer = setInterval(() => {
-      renderDemoStep((demoCurrentIdx + 1) % DEMO_STEPS.length);
-    }, 3400);
+  async function moveSimCursorTo(elId, clickAfter = true, token) {
+    if (token !== simRunToken || simManualMode) throw new Error("interrupted");
+    const container = document.getElementById("simScreenContainer");
+    const cursor = document.getElementById("simCursor");
+    const target = document.getElementById(elId);
+    if (!container || !cursor || !target) return;
+
+    const cRect = container.getBoundingClientRect();
+    const tRect = target.getBoundingClientRect();
+    const x = Math.max(10, Math.min(cRect.width - 24, tRect.left - cRect.left + tRect.width * 0.45));
+    const y = Math.max(10, Math.min(cRect.height - 24, tRect.top - cRect.top + tRect.height * 0.55));
+
+    cursor.style.opacity = "1";
+    cursor.style.left = `${x}px`;
+    cursor.style.top = `${y}px`;
+    await sleepSim(480, token);
+
+    if (clickAfter) {
+      cursor.classList.add("clicking");
+      target.classList.add("sim-focus");
+      await sleepSim(260, token);
+      cursor.classList.remove("clicking");
+    }
+  }
+
+  async function typeSimText(elId, text, speed = 55, token) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.value = "";
+    for (let i = 0; i < text.length; i++) {
+      if (token !== simRunToken || simManualMode) throw new Error("interrupted");
+      el.value += text[i];
+      el.dispatchEvent(new Event("input"));
+      await sleepSim(speed, token);
+    }
+    el.classList.remove("sim-focus");
+  }
+
+  window.simSwitchTab = function(tab) {
+    ["order", "catalog", "receipt", "zap"].forEach(t => {
+      const btn = document.getElementById("simTabBtn" + t.charAt(0).toUpperCase() + t.slice(1));
+      const view = document.getElementById("simSub" + t.charAt(0).toUpperCase() + t.slice(1));
+      if (btn) btn.classList.toggle("active", t === tab);
+      if (view) view.style.display = t === tab ? "block" : "none";
+    });
+    if (tab === "receipt") renderSimReceipt();
+    if (tab === "zap") renderSimZap();
   };
 
-  renderDemoStep(0);
-  demoTimer = setInterval(() => {
-    renderDemoStep((demoCurrentIdx + 1) % DEMO_STEPS.length);
-  }, 3400);
+  window.simFilterCatalog = function(q) {
+    const drop = document.getElementById("simAcDropdown");
+    const term = (q || "").toLowerCase().trim();
+    if (!term) {
+      drop.classList.remove("open");
+      return;
+    }
+    const matches = simCatalog.filter(p => p.name.toLowerCase().includes(term));
+    if (matches.length === 0) {
+      drop.classList.remove("open");
+      return;
+    }
+    drop.innerHTML = matches.map((p, idx) => `
+      <div class="sim-ac-item ${idx === 0 ? "selected" : ""}" id="simAcRow-${idx}" onclick="simPickProduct('${p.name}')">
+        <span>${p.name}</span>
+        <span style="color:${p.promo ? "#b45309" : "#374151"};">${formatBRL(p.price)} ${p.promo ? `(Promo ${formatBRL(p.promo)})` : ""}</span>
+      </div>
+    `).join("");
+    drop.classList.add("open");
+  };
+
+  window.simPickProduct = function(name) {
+    const p = simCatalog.find(item => item.name === name);
+    if (!p) return;
+    document.getElementById("simProdSearch").value = p.name;
+    document.getElementById("simProdPrice").value = p.price.toFixed(2);
+    document.getElementById("simAcDropdown").classList.remove("open");
+
+    simPromoOn = false;
+    simSelectedPromoPrice = p.promo || null;
+    updateSimPromoUI();
+  };
+
+  function updateSimPromoUI() {
+    const strip = document.getElementById("simPromoStrip");
+    const label = document.getElementById("simPromoLabel");
+    const tag = document.getElementById("simPromoPriceTag");
+    if (!strip) return;
+
+    strip.classList.toggle("active", simPromoOn);
+    if (simPromoOn && simSelectedPromoPrice) {
+      label.textContent = "Promoção: ON ✓";
+      tag.textContent = `${formatBRL(simSelectedPromoPrice)} / un`;
+    } else if (simSelectedPromoPrice) {
+      label.textContent = "Promoção: OFF (clique para ativar)";
+      tag.textContent = `Disp: ${formatBRL(simSelectedPromoPrice)}`;
+    } else {
+      label.textContent = "Promoção: OFF";
+      tag.textContent = "-";
+    }
+  }
+
+  window.simTogglePromo = function() {
+    if (!simSelectedPromoPrice) {
+      const currentPrice = parseFloat(document.getElementById("simProdPrice").value) || 0;
+      if (currentPrice > 0) simSelectedPromoPrice = +(currentPrice * 0.9).toFixed(2);
+    }
+    simPromoOn = !simPromoOn;
+    updateSimPromoUI();
+  };
+
+  window.simAddOrderItem = function() {
+    const name = document.getElementById("simProdSearch").value.trim();
+    const qty = parseFloat(document.getElementById("simProdQty").value) || 1;
+    const price = parseFloat(document.getElementById("simProdPrice").value) || 0;
+    if (!name || price <= 0) return;
+
+    const unitFinal = (simPromoOn && simSelectedPromoPrice) ? simSelectedPromoPrice : price;
+    simOrderItems.push({ name, qty, price, unitFinal, promo: simPromoOn && Boolean(simSelectedPromoPrice) });
+
+    document.getElementById("simProdSearch").value = "";
+    document.getElementById("simProdQty").value = "1";
+    document.getElementById("simProdPrice").value = "";
+    simPromoOn = false;
+    simSelectedPromoPrice = null;
+    updateSimPromoUI();
+    renderSimOrderList();
+  };
+
+  function renderSimOrderList() {
+    const listEl = document.getElementById("simOrderItemsList");
+    const totalEl = document.getElementById("simOrderTotal");
+    if (!listEl) return;
+
+    if (simOrderItems.length === 0) {
+      listEl.innerHTML = '<div style="font-size:0.74rem; color:#6b7280; text-align:center; padding:8px 0;">Nenhum item no orçamento ainda.</div>';
+      totalEl.textContent = "R$ 0,00";
+      return;
+    }
+
+    let total = 0;
+    listEl.innerHTML = simOrderItems.map((it, i) => {
+      const sub = it.qty * it.unitFinal;
+      total += sub;
+      return `
+        <div class="sim-order-row">
+          <span><strong>${it.qty}x ${it.name}</strong> ${it.promo ? '<span style="background:#fef3c7; color:#b45309; padding:1px 4px; border-radius:4px; font-size:0.65rem;">Promo</span>' : ""}</span>
+          <span><strong>${formatBRL(sub)}</strong> <button type="button" style="background:none; color:#9ca3af; padding:0 4px; font-size:0.75rem;" onclick="simRemoveOrderItem(${i})">✕</button></span>
+        </div>
+      `;
+    }).join("");
+    totalEl.textContent = formatBRL(total);
+  }
+
+  window.simRemoveOrderItem = function(idx) {
+    simOrderItems.splice(idx, 1);
+    renderSimOrderList();
+  };
+
+  window.simSaveCatalogItem = function() {
+    const name = document.getElementById("simCatName").value.trim();
+    const price = parseFloat(document.getElementById("simCatPrice").value) || 0;
+    const promoRaw = document.getElementById("simCatPromo").value;
+    const promo = promoRaw !== "" ? parseFloat(promoRaw) : null;
+    if (!name || price <= 0) return;
+
+    simCatalog.unshift({ name, price, promo });
+    document.getElementById("simCatName").value = "";
+    document.getElementById("simCatPrice").value = "";
+    document.getElementById("simCatPromo").value = "";
+    renderSimCatalogList();
+  };
+
+  function renderSimCatalogList() {
+    document.getElementById("simCatCount").textContent = simCatalog.length;
+    const el = document.getElementById("simCatalogList");
+    if (!el) return;
+    el.innerHTML = simCatalog.map(p => `
+      <div class="sim-order-row">
+        <span><strong>${p.name}</strong></span>
+        <span>Normal: ${formatBRL(p.price)} ${p.promo ? `• <strong style="color:#b45309;">Promo: ${formatBRL(p.promo)}</strong>` : ""}</span>
+      </div>
+    `).join("");
+  }
+
+  function renderSimReceipt() {
+    const store = document.getElementById("simHeaderStore").textContent || "DEPÓSITO SÃO JOSÉ";
+    const client = document.getElementById("simOrderClient").value || "Cliente";
+    const cpf = document.getElementById("simOrderCpf").value || "";
+    let total = 0;
+    const rows = (simOrderItems.length ? simOrderItems : [{ name: "Cimento CP II 50kg", qty: 10, unitFinal: 33.90 }]).map((it, idx) => {
+      const sub = it.qty * it.unitFinal;
+      total += sub;
+      return `<div>0${idx + 1} ${it.qty}x ${it.name} ........ ${formatBRL(sub)}</div>`;
+    }).join("");
+
+    document.getElementById("simReceiptContent").innerHTML = `
+      <div style="text-align:center; font-weight:700;">${store.toUpperCase()}</div>
+      <div style="text-align:center; font-size:0.64rem;">COMPROVANTE #4083 • SEM VALOR FISCAL</div>
+      <div style="border-top:1px dashed #6b7280; margin:4px 0;"></div>
+      <div>Cliente: ${client} ${cpf ? `(${cpf})` : ""}</div>
+      <div style="border-top:1px dashed #6b7280; margin:4px 0;"></div>
+      ${rows}
+      <div style="border-top:1px dashed #6b7280; margin:4px 0;"></div>
+      <div style="display:flex; justify-content:space-between; font-weight:700;">
+        <span>TOTAL A PAGAR:</span><span>${formatBRL(total)}</span>
+      </div>
+      <div style="text-align:center; margin-top:6px;">______________________<br/>Assinatura / Conferência</div>
+    `;
+  }
+
+  function renderSimZap() {
+    const store = document.getElementById("simHeaderStore").textContent || "DEPÓSITO SÃO JOSÉ";
+    const client = document.getElementById("simOrderClient").value || "Cliente";
+    let total = 0;
+    const rows = (simOrderItems.length ? simOrderItems : [{ name: "Cimento CP II 50kg", qty: 10, unitFinal: 33.90, promo: true }]).map(it => {
+      const sub = it.qty * it.unitFinal;
+      total += sub;
+      return `• ${it.qty}x ${it.name} — ${formatBRL(sub)} ${it.promo ? "<em>(Promo)</em>" : ""}`;
+    }).join("<br/>");
+
+    document.getElementById("simZapContent").innerHTML = `
+      <strong>*${store.toUpperCase()}*</strong><br/>
+      Pedido #4083 • Cliente: ${client}<br/>
+      ------------------------------<br/>
+      ${rows}<br/>
+      ------------------------------<br/>
+      <strong>*TOTAL FINAL: ${formatBRL(total)}*</strong>
+    `;
+  }
+
+  window.simManualActivateStore = function() {
+    const st = document.getElementById("simRegStore").value.trim() || "Depósito São José";
+    document.getElementById("simHeaderStore").textContent = st;
+    document.getElementById("simViewRegister").style.display = "none";
+    document.getElementById("simViewApp").style.display = "block";
+    simSwitchTab("order");
+  };
+
+  window.pauseSimForUser = function() {
+    if (simManualMode) return;
+    simManualMode = true;
+    simRunToken++;
+    document.getElementById("simCursor").style.opacity = "0";
+    document.getElementById("simAcDropdown").classList.remove("open");
+    const ind = document.getElementById("simModeIndicator");
+    ind.textContent = "MODO INTERATIVO LIVRE (VOCÊ NO CONTROLE)";
+    ind.classList.add("manual");
+    const btn = document.getElementById("btnToggleSimMode");
+    btn.textContent = "Retomar automático";
+    btn.classList.add("manual-active");
+    document.getElementById("simNarratorText").textContent = "Digite produtos, clique nas abas ou teste o cupom!";
+    document.getElementById("simStepBadge").textContent = "Manual";
+  };
+
+  window.toggleSimManualMode = function() {
+    if (!simManualMode) {
+      pauseSimForUser();
+    } else {
+      simManualMode = false;
+      const ind = document.getElementById("simModeIndicator");
+      ind.textContent = "SIMULAÇÃO DIGITANDO AO VIVO";
+      ind.classList.remove("manual");
+      const btn = document.getElementById("btnToggleSimMode");
+      btn.textContent = "Testar eu mesmo";
+      btn.classList.remove("manual-active");
+      runInteractiveSimLoop();
+    }
+  };
+
+  async function runInteractiveSimLoop() {
+    const token = ++simRunToken;
+    while (token === simRunToken && !simManualMode) {
+      try {
+        // Reseta estado inicial da cena
+        simCatalog = [
+          { name: "Cimento CP II 50kg", price: 36.90, promo: 33.90 },
+          { name: "Areia Média Lavada (m³)", price: 110.00, promo: null },
+          { name: "Tijolo 8 Furos (Milheiro)", price: 850.00, promo: 790.00 }
+        ];
+        simOrderItems = [];
+        simPromoOn = false;
+        simSelectedPromoPrice = null;
+        renderSimCatalogList();
+        renderSimOrderList();
+
+        // 1. Tela de Criação de Conta Grátis digitando loja e CPF
+        document.getElementById("simViewRegister").style.display = "block";
+        document.getElementById("simViewApp").style.display = "none";
+        document.getElementById("simRegStore").value = "";
+        document.getElementById("simRegCpf").value = "";
+        document.getElementById("simRegCpfStatus").textContent = "";
+        document.getElementById("simNarratorText").textContent = "1. Criando conta grátis e validando CPF...";
+        document.getElementById("simStepBadge").textContent = "1/6";
+
+        await moveSimCursorTo("simRegStore", true, token);
+        await typeSimText("simRegStore", "Depósito São José", 55, token);
+
+        await moveSimCursorTo("simRegCpf", true, token);
+        await typeSimText("simRegCpf", "148.920.310-05", 45, token);
+        document.getElementById("simRegCpfStatus").textContent = "✓ CPF válido e liberado para teste grátis!";
+        await sleepSim(500, token);
+
+        await moveSimCursorTo("simBtnActivate", true, token);
+        simManualActivateStore();
+
+        // 2. Cadastrando um produto novo no Catálogo
+        document.getElementById("simNarratorText").textContent = "2. Cadastrando produto no Catálogo...";
+        document.getElementById("simStepBadge").textContent = "2/6";
+        await moveSimCursorTo("simTabBtnCatalog", true, token);
+        simSwitchTab("catalog");
+
+        await moveSimCursorTo("simCatName", true, token);
+        await typeSimText("simCatName", "Vergalhão 3/8 (12m)", 50, token);
+        await moveSimCursorTo("simCatPrice", true, token);
+        await typeSimText("simCatPrice", "52.00", 60, token);
+        await moveSimCursorTo("simCatPromo", true, token);
+        await typeSimText("simCatPromo", "48.00", 60, token);
+        await moveSimCursorTo("simBtnSaveCat", true, token);
+        simSaveCatalogItem();
+        await sleepSim(650, token);
+
+        // 3. Indo para Atendimento e pesquisando produto digitando
+        document.getElementById("simNarratorText").textContent = "3. Pesquisando produto no atendimento...";
+        document.getElementById("simStepBadge").textContent = "3/6";
+        await moveSimCursorTo("simTabBtnOrder", true, token);
+        simSwitchTab("order");
+
+        await moveSimCursorTo("simProdSearch", true, token);
+        await typeSimText("simProdSearch", "cim", 110, token);
+        await sleepSim(600, token);
+
+        // Clica no item da lista suspensa
+        await moveSimCursorTo("simAcRow-0", true, token);
+        simPickProduct("Cimento CP II 50kg");
+
+        // 4. Altera quantidade, liga promoção e adiciona
+        document.getElementById("simNarratorText").textContent = "4. Ativando promoção e lançando item...";
+        document.getElementById("simStepBadge").textContent = "4/6";
+        await moveSimCursorTo("simProdQty", true, token);
+        await typeSimText("simProdQty", "10", 90, token);
+
+        await moveSimCursorTo("simPromoStrip", true, token);
+        simTogglePromo();
+        await sleepSim(450, token);
+
+        await moveSimCursorTo("simBtnAddItem", true, token);
+        simAddOrderItem();
+
+        // Adiciona segundo produto rápido
+        await moveSimCursorTo("simProdSearch", true, token);
+        await typeSimText("simProdSearch", "areia", 85, token);
+        await sleepSim(450, token);
+        await moveSimCursorTo("simAcRow-0", true, token);
+        simPickProduct("Areia Média Lavada (m³)");
+        await moveSimCursorTo("simProdQty", true, token);
+        await typeSimText("simProdQty", "2", 90, token);
+        await moveSimCursorTo("simBtnAddItem", true, token);
+        simAddOrderItem();
+        await sleepSim(700, token);
+
+        // 5. Gera o Cupom / Recibo
+        document.getElementById("simNarratorText").textContent = "5. Gerando Cupom / Recibo para imprimir...";
+        document.getElementById("simStepBadge").textContent = "5/6";
+        await moveSimCursorTo("simBtnOpenReceipt", true, token);
+        simSwitchTab("receipt");
+        await sleepSim(2200, token);
+
+        // 6. Envia no WhatsApp
+        document.getElementById("simNarratorText").textContent = "6. Enviando orçamento pronto no WhatsApp...";
+        document.getElementById("simStepBadge").textContent = "6/6";
+        await moveSimCursorTo("simTabBtnZap", true, token);
+        simSwitchTab("zap");
+        await sleepSim(2400, token);
+      } catch (_) {
+        break;
+      }
+    }
+  }
+
+  runInteractiveSimLoop();
 
   // ================= MURAL DE AVALIAÇÕES PÚBLICAS =================
   onSnapshot(query(collection(db, "avaliacoes"), orderBy("createdAt", "desc")), (snap) => {
