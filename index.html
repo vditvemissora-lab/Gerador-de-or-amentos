@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistema de Pedidos & Catálogo Rápido</title>
+  <title>Sistema Comercial & Orçamentos em Nuvem</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -18,6 +18,7 @@
       --whatsapp: #16a34a;
       --whatsapp-hover: #15803d;
       --danger: #dc2626;
+      --receipt-bg: #fffbeb;
     }
 
     * {
@@ -30,33 +31,110 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
+      padding: 14px;
       line-height: 1.4;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
-    /* Abas de Navegação */
+    /* Tela de Login */
+    .login-box {
+      max-width: 400px;
+      margin: 50px auto;
+      background: var(--card);
+      padding: 28px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-box h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .login-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    /* Barra Superior da Loja */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #111827;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .store-badge {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .attendant-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .btn-logout {
+      background: #374151;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      background: #4b5563;
+    }
+
+    /* Abas Principais */
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
       background: #e5e7eb;
       padding: 5px;
       border-radius: 12px;
     }
 
+    @media (max-width: 600px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     .tab-btn {
       background: transparent;
       color: var(--muted);
-      padding: 10px;
+      padding: 9px 6px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       border: none;
       cursor: pointer;
       transition: all 0.15s;
@@ -76,31 +154,61 @@
       display: block;
     }
 
+    /* Barra de Clientes Simultâneos */
+    .clients-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .client-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .client-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .client-pill-new {
+      background: #dbeafe;
+      color: var(--primary);
+      border: 1px dashed var(--primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
-    .header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header h1, .card-title {
-      font-size: 1.2rem;
+    .card-title {
+      font-size: 1.1rem;
       font-weight: 700;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
     }
 
     button {
@@ -117,7 +225,7 @@
       background: var(--primary);
       color: #fff;
       width: 100%;
-      font-size: 1rem;
+      font-size: 0.98rem;
       padding: 12px;
     }
 
@@ -129,7 +237,7 @@
       background: #e5e7eb;
       color: var(--text);
       padding: 8px 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .btn-secondary:hover {
@@ -140,7 +248,7 @@
       background: #fee2e2;
       color: var(--danger);
       padding: 8px 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .btn-danger-outline:hover {
@@ -154,15 +262,8 @@
       margin-bottom: 12px;
     }
 
-    .grid-catalog {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
     @media (max-width: 600px) {
-      .grid-form, .grid-catalog {
+      .grid-form {
         grid-template-columns: 1fr 1fr;
       }
       .full-mobile {
@@ -172,7 +273,7 @@
 
     label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 4px;
@@ -180,10 +281,10 @@
 
     input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background: #fff;
       color: var(--text);
     }
@@ -193,7 +294,7 @@
       border-color: var(--primary);
     }
 
-    /* Autocomplete Dropdown */
+    /* Autocomplete */
     .autocomplete-wrapper {
       position: relative;
     }
@@ -207,7 +308,7 @@
       border: 1px solid var(--primary);
       border-top: none;
       border-radius: 0 0 10px 10px;
-      max-height: 230px;
+      max-height: 220px;
       overflow-y: auto;
       z-index: 100;
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
@@ -219,7 +320,7 @@
     }
 
     .autocomplete-item {
-      padding: 10px 12px;
+      padding: 9px 12px;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
@@ -227,29 +328,9 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .autocomplete-item:last-child {
-      border-bottom: none;
-    }
-
     .autocomplete-item:hover,
     .autocomplete-item.selected {
       background: #eff6ff;
-    }
-
-    .ac-name {
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .ac-prices {
-      text-align: right;
-      font-size: 0.82rem;
-    }
-
-    .ac-promo-tag {
-      color: #b45309;
-      font-weight: 700;
-      display: block;
     }
 
     /* Chave de Promoção */
@@ -258,12 +339,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: #f9fafb;
       border: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .promo-box.active {
@@ -277,7 +358,7 @@
       gap: 10px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text);
       margin: 0;
     }
@@ -285,8 +366,8 @@
     .switch {
       position: relative;
       display: inline-block;
-      width: 44px;
-      height: 24px;
+      width: 42px;
+      height: 22px;
     }
 
     .switch input {
@@ -301,14 +382,14 @@
       inset: 0;
       background-color: #cbd5e1;
       transition: 0.2s;
-      border-radius: 24px;
+      border-radius: 22px;
     }
 
     .slider:before {
       position: absolute;
       content: "";
-      height: 18px;
-      width: 18px;
+      height: 16px;
+      width: 16px;
       left: 3px;
       bottom: 3px;
       background-color: white;
@@ -331,22 +412,24 @@
     }
 
     .promo-inputs select {
-      width: 95px;
-      padding: 8px;
+      width: 115px;
+      padding: 7px;
+      font-size: 0.85rem;
     }
 
     .promo-inputs input {
-      width: 115px;
-      padding: 8px;
+      width: 105px;
+      padding: 7px;
+      font-size: 0.85rem;
     }
 
-    /* Lista de Itens e Catálogo */
+    /* Itens */
     .item-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 12px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -354,13 +437,9 @@
       border-bottom: none;
     }
 
-    .item-info {
-      flex: 1;
-    }
-
     .item-title {
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -389,7 +468,7 @@
     }
 
     .item-meta {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -403,12 +482,12 @@
 
     .item-price {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .item-old-price {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       text-decoration: line-through;
     }
@@ -425,30 +504,28 @@
       background: #fee2e2;
     }
 
-    .btn-use {
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 6px 10px;
-      font-size: 0.8rem;
-    }
-
-    .btn-use:hover {
-      background: #dbeafe;
-    }
-
     .empty-state {
       text-align: center;
       color: var(--muted);
-      padding: 24px 0;
-      font-size: 0.95rem;
+      padding: 22px 0;
+      font-size: 0.92rem;
     }
 
-    /* Resumo */
+    /* Resumo e Fechamento */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
     .summary-line {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
@@ -462,52 +539,133 @@
       justify-content: space-between;
       align-items: center;
       border-top: 2px solid var(--border);
-      padding-top: 12px;
+      padding-top: 10px;
       margin-top: 8px;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      color: var(--text);
     }
 
-    .actions-footer {
+    .actions-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-top: 14px;
     }
 
-    @media (max-width: 500px) {
-      .actions-footer {
+    @media (max-width: 520px) {
+      .actions-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    .btn-close-save {
+      background: #111827;
+      color: #fff;
+      padding: 12px;
+    }
+
+    .btn-close-save:hover {
+      background: #374151;
     }
 
     .btn-whatsapp {
       background: var(--whatsapp);
       color: #fff;
       padding: 12px;
-      font-size: 0.95rem;
     }
 
     .btn-whatsapp:hover {
       background: var(--whatsapp-hover);
     }
 
-    .btn-copy {
-      background: #111827;
+    .btn-receipt {
+      background: #f59e0b;
+      color: #111827;
+      padding: 11px;
+      grid-column: span 2;
+    }
+
+    @media (max-width: 520px) {
+      .btn-receipt {
+        grid-column: span 1;
+      }
+    }
+
+    .btn-receipt:hover {
+      background: #d97706;
       color: #fff;
-      padding: 12px;
-      font-size: 0.95rem;
     }
 
-    .btn-copy:hover {
-      background: #374151;
+    /* Modal do Recibo Estilo Supermercado */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 500;
+      overflow-y: auto;
     }
 
-    .hint {
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .receipt-modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      padding: 18px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .receipt-paper {
+      background: var(--receipt-bg);
+      border: 1px dashed #9ca3af;
+      padding: 16px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.83rem;
+      color: #111;
+      line-height: 1.35;
+    }
+
+    .receipt-paper * {
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .receipt-center {
+      text-align: center;
+    }
+
+    .receipt-divider {
+      border-top: 1px dashed #4b5563;
+      margin: 8px 0;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+    }
+
+    .receipt-table th {
+      text-align: left;
+      border-bottom: 1px dashed #4b5563;
+      padding-bottom: 4px;
       font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 6px;
+    }
+
+    .receipt-table td {
+      padding: 4px 0;
+      vertical-align: top;
+    }
+
+    .receipt-right {
+      text-align: right;
     }
 
     .toast {
@@ -529,106 +687,194 @@
     .toast.show {
       opacity: 1;
     }
+
+    /* Estilo de Impressão (Cupom) */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receiptPaper, #receiptPaper * {
+        visibility: visible;
+      }
+      #receiptPaper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <!-- Navegação por Abas -->
+<!-- TELA DE LOGIN DA LOJA -->
+<div id="loginScreen" class="login-box" style="display: none;">
+  <h1>Acesso da Loja</h1>
+  <p>Entre com a conta da loja para sincronizar pedidos e catálogo entre todos os aparelhos.</p>
+  <div class="form-group">
+    <label for="attendantNameInput">Seu Nome (Atendente neste aparelho)</label>
+    <input type="text" id="attendantNameInput" placeholder="Ex: Victor, João, Balcão 1..." />
+  </div>
+  <div class="form-group">
+    <label for="loginEmail">E-mail da Loja</label>
+    <input type="email" id="loginEmail" placeholder="loja@email.com" />
+  </div>
+  <div class="form-group">
+    <label for="loginPassword">Senha</label>
+    <input type="password" id="loginPassword" placeholder="••••••••" />
+  </div>
+  <button class="btn-primary" id="btnLogin">Entrar no Sistema</button>
+</div>
+
+<!-- SISTEMA PRINCIPAL -->
+<div id="appScreen" class="container" style="display: none;">
+  <!-- Topo -->
+  <div class="top-bar">
+    <div class="store-badge">
+      <span id="headerStoreName">Minha Loja</span>
+      <span style="font-size: 0.72rem; background: #16a34a; padding: 2px 7px; border-radius: 99px;">Nuvem Ativa</span>
+    </div>
+    <div class="attendant-info">
+      <span>Atendente: <strong id="currentAttendantDisplay">-</strong></span>
+      <button class="btn-logout" id="btnLogout">Sair</button>
+    </div>
+  </div>
+
+  <!-- Abas -->
   <div class="tabs">
-    <button class="tab-btn active" id="tabBtnOrder" onclick="switchTab('order')">Novo Pedido</button>
+    <button class="tab-btn active" id="tabBtnOrder" onclick="switchTab('order')">Atendimento (<span id="openCount">0</span>)</button>
+    <button class="tab-btn" id="tabBtnClosed" onclick="switchTab('closed')">Fechados (<span id="closedCount">0</span>)</button>
     <button class="tab-btn" id="tabBtnCatalog" onclick="switchTab('catalog')">Catálogo (<span id="catalogCount">0</span>)</button>
+    <button class="tab-btn" id="tabBtnSettings" onclick="switchTab('settings')">Dados da Loja</button>
   </div>
 
-  <!-- ABA 1: NOVO PEDIDO -->
+  <!-- ABA 1: ATENDIMENTO SIMULTÂNEO -->
   <div id="tabOrder" class="tab-content active">
-    <div class="card header">
-      <div style="flex: 1; min-width: 200px;">
-        <h1>Orçamento & Pedido</h1>
-        <input type="text" id="clientName" placeholder="Nome do cliente (opcional)" style="margin-top: 8px; padding: 7px 10px; font-size: 0.85rem;" />
-      </div>
-      <div class="header-actions">
-        <button class="btn-secondary" onclick="duplicateOrder()">Duplicar</button>
-        <button class="btn-danger-outline" onclick="clearOrder()">Limpar</button>
-      </div>
-    </div>
+    <!-- Barra de Clientes Abertos -->
+    <div class="clients-bar" id="clientsBar"></div>
 
-    <div class="card">
-      <div class="grid-form">
-        <div class="full-mobile autocomplete-wrapper">
-          <label for="prodName">Produto (digite para buscar no catálogo)</label>
-          <input type="text" id="prodName" placeholder="Comece a digitar o nome..." autocomplete="off" />
-          <div class="autocomplete-list" id="autocompleteList"></div>
+    <div id="activeOrderArea">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+          <div style="flex: 1; min-width: 200px;">
+            <label for="clientName">Cliente / Identificação do Pedido</label>
+            <input type="text" id="clientName" placeholder="Ex: Dona Maria / Mesa 02 / Balcão" />
+          </div>
+          <div style="display: flex; gap: 6px; align-self: flex-end;">
+            <button class="btn-secondary" onclick="duplicateCurrentOrder()">Duplicar</button>
+            <button class="btn-danger-outline" onclick="deleteCurrentOrder()">Excluir</button>
+          </div>
         </div>
-        <div>
-          <label for="prodQty">Quantidade</label>
-          <input type="number" id="prodQty" value="1" min="0.01" step="any" />
+
+        <!-- Adição de Produto -->
+        <div class="grid-form">
+          <div class="full-mobile autocomplete-wrapper">
+            <label for="prodName">Produto (digite para buscar no catálogo)</label>
+            <input type="text" id="prodName" placeholder="Comece a digitar..." autocomplete="off" />
+            <div class="autocomplete-list" id="autocompleteList"></div>
+          </div>
+          <div>
+            <label for="prodQty">Quantidade</label>
+            <input type="number" id="prodQty" value="1" min="0.01" step="any" />
+          </div>
+          <div>
+            <label for="prodPrice">Valor Unit. (R$)</label>
+            <input type="number" id="prodPrice" placeholder="0,00" min="0" step="0.01" />
+          </div>
         </div>
-        <div>
-          <label for="prodPrice">Valor Unit. (R$)</label>
-          <input type="number" id="prodPrice" placeholder="0,00" min="0" step="0.01" />
+
+        <!-- Chave de Promoção -->
+        <div class="promo-box" id="promoBox">
+          <label class="toggle-label">
+            <span class="switch">
+              <input type="checkbox" id="promoToggle" onchange="togglePromoUI()" />
+              <span class="slider"></span>
+            </span>
+            <span>Promoção ON/OFF</span>
+          </label>
+
+          <div class="promo-inputs" id="promoInputs" style="opacity: 0.45; pointer-events: none;">
+            <select id="discountType">
+              <option value="promoPrice">Preço Promo (R$)</option>
+              <option value="percent">% Desconto</option>
+              <option value="fixed">R$ Desconto</option>
+            </select>
+            <input type="number" id="discountValue" placeholder="Valor" min="0" step="0.01" />
+          </div>
         </div>
+
+        <button class="btn-primary" onclick="addItem()">+ Adicionar ao Pedido (Enter)</button>
       </div>
 
-      <!-- Chave de Promoção -->
-      <div class="promo-box" id="promoBox">
-        <label class="toggle-label">
-          <span class="switch">
-            <input type="checkbox" id="promoToggle" onchange="togglePromoUI()" />
-            <span class="slider"></span>
-          </span>
-          <span>Promoção ON/OFF</span>
-        </label>
+      <!-- Lista de Itens do Cliente Atual -->
+      <div class="card">
+        <div id="itemsList"></div>
+      </div>
 
-        <div class="promo-inputs" id="promoInputs" style="opacity: 0.45; pointer-events: none;">
-          <select id="discountType" onchange="updatePromoHint()">
-            <option value="promoPrice">Preço Promo (R$)</option>
-            <option value="percent">% Desconto</option>
-            <option value="fixed">R$ Desconto</option>
-          </select>
-          <input type="number" id="discountValue" placeholder="Valor" min="0" step="0.01" />
+      <!-- Fechamento, Pagamento e Recibo -->
+      <div class="card">
+        <div class="summary-line">
+          <span>Subtotal bruto:</span>
+          <span id="grossTotal">R$ 0,00</span>
         </div>
-      </div>
+        <div class="summary-line summary-discount" id="discountRow" style="display: none;">
+          <span>Descontos promocionais:</span>
+          <span id="discountTotal">- R$ 0,00</span>
+        </div>
+        <div class="summary-total">
+          <span>Valor Final:</span>
+          <span id="finalTotal">R$ 0,00</span>
+        </div>
 
-      <button class="btn-primary" onclick="addItem()">+ Adicionar ao Pedido (Enter)</button>
-      <div class="hint">Dica: Digite o produto, use ↑ ↓ e Enter para selecionar do catálogo, ajuste a promoção e aperte Enter novamente.</div>
-    </div>
+        <div class="payment-grid">
+          <div>
+            <label for="paymentMethod">Forma de Pagamento</label>
+            <select id="paymentMethod" onchange="saveOrderMeta()">
+              <option value="A definir">A definir</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Pix">Pix</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Anotado / A Prazo">Anotado / A Prazo</option>
+            </select>
+          </div>
+          <div>
+            <label for="amountPaid">Valor Recebido (para Troco)</label>
+            <input type="number" id="amountPaid" placeholder="Opcional (R$)" min="0" step="0.01" oninput="saveOrderMeta()" />
+          </div>
+        </div>
 
-    <!-- Lista de Itens do Pedido -->
-    <div class="card">
-      <div id="itemsList"></div>
-    </div>
-
-    <!-- Resumo -->
-    <div class="card">
-      <div class="summary-line">
-        <span>Subtotal bruto:</span>
-        <span id="grossTotal">R$ 0,00</span>
-      </div>
-      <div class="summary-line summary-discount" id="discountRow" style="display: none;">
-        <span>Descontos promocionais:</span>
-        <span id="discountTotal">- R$ 0,00</span>
-      </div>
-      <div class="summary-total">
-        <span>Valor Final:</span>
-        <span id="finalTotal">R$ 0,00</span>
-      </div>
-
-      <div class="actions-footer">
-        <button class="btn-copy" onclick="copyBudget()">Copiar Resumo</button>
-        <button class="btn-whatsapp" onclick="sendWhatsApp()">Enviar no WhatsApp</button>
+        <div class="actions-grid">
+          <button class="btn-close-save" onclick="closeOrder(false)">Fechar Orçamento (Salvar)</button>
+          <button class="btn-whatsapp" onclick="closeOrder(true)">Fechar e Enviar WhatsApp</button>
+          <button class="btn-receipt" onclick="openReceiptModal(currentOrder)">Gerar Recibo / Cupom (Balcão & Papel)</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ABA 2: CATÁLOGO DE PRODUTOS -->
+  <!-- ABA 2: ORÇAMENTOS FECHADOS / HISTÓRICO -->
+  <div id="tabClosed" class="tab-content">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap;">
+        <h2 class="card-title">Orçamentos Fechados</h2>
+        <input type="text" id="closedSearch" placeholder="Buscar cliente..." oninput="renderClosedOrders()" style="max-width: 240px; padding: 7px 10px; font-size: 0.85rem;" />
+      </div>
+      <div id="closedList"></div>
+    </div>
+  </div>
+
+  <!-- ABA 3: CATÁLOGO COMPARTILHADO -->
   <div id="tabCatalog" class="tab-content">
     <div class="card">
-      <h2 class="card-title" style="margin-bottom: 12px;">Cadastrar Produto no Catálogo</h2>
-      <div class="grid-catalog">
+      <h2 class="card-title" style="margin-bottom: 12px;">Cadastrar / Atualizar Produto no Catálogo</h2>
+      <div class="grid-form">
         <div class="full-mobile">
           <label for="catName">Nome do Produto</label>
-          <input type="text" id="catName" placeholder="Ex: Queijo Minas Meia Cura" />
+          <input type="text" id="catName" placeholder="Ex: Queijo Minas Artesanal" />
         </div>
         <div>
           <label for="catPrice">Preço Normal (R$)</label>
@@ -639,449 +885,365 @@
           <input type="number" id="catPromoPrice" placeholder="Opcional" min="0" step="0.01" />
         </div>
       </div>
-      <button class="btn-primary" onclick="addCatalogProduct()">Salvar Produto no Catálogo (Enter)</button>
+      <button class="btn-primary" onclick="addCatalogProduct()">Salvar no Catálogo da Loja</button>
     </div>
 
     <div class="card">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap;">
-        <h2 class="card-title">Produtos Salvos</h2>
+        <h2 class="card-title">Produtos da Loja</h2>
         <input type="text" id="catalogSearch" placeholder="Filtrar catálogo..." oninput="renderCatalog()" style="max-width: 240px; padding: 7px 10px; font-size: 0.85rem;" />
       </div>
       <div id="catalogList"></div>
+    </div>
+  </div>
+
+  <!-- ABA 4: DADOS DA LOJA (PARA O RECIBO) -->
+  <div id="tabSettings" class="tab-content">
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom: 12px;">Configurações do Estabelecimento (Cabeçalho do Recibo)</h2>
+      <div class="form-group">
+        <label for="setStoreName">Nome da Loja / Estabelecimento</label>
+        <input type="text" id="setStoreName" placeholder="Ex: Empório Vargem do Itacolomi" />
+      </div>
+      <div class="form-group">
+        <label for="setStoreDoc">CNPJ ou CPF (opcional)</label>
+        <input type="text" id="setStoreDoc" placeholder="00.000.000/0001-00" />
+      </div>
+      <div class="form-group">
+        <label for="setStorePhone">Telefone / WhatsApp da Loja</label>
+        <input type="text" id="setStorePhone" placeholder="(31) 99999-9999" />
+      </div>
+      <div class="form-group">
+        <label for="setStoreAddress">Endereço / Cidade</label>
+        <input type="text" id="setStoreAddress" placeholder="Rua Principal, Centro - Mariana/MG" />
+      </div>
+      <button class="btn-primary" onclick="saveStoreSettings()">Salvar Dados da Loja</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE RECIBO / CUPOM -->
+<div class="modal-backdrop" id="receiptModal">
+  <div class="receipt-modal">
+    <div class="receipt-paper" id="receiptPaper"></div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;">
+      <button class="btn-primary" onclick="window.print()">Imprimir Cupom</button>
+      <button class="btn-secondary" onclick="copyReceiptText()">Copiar Texto</button>
+      <button class="btn-danger-outline" style="grid-column: span 2;" onclick="closeReceiptModal()">Fechar Visualização</button>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<script>
-  let items = JSON.parse(localStorage.getItem('orcamento_rapido_items')) || [];
-  let catalog = JSON.parse(localStorage.getItem('orcamento_rapido_catalog')) || [];
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
+    onSnapshot, query, orderBy, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB9mD_j41PkVt7AiJw07jTI-gYScdTItlw",
+    authDomain: "orcamentos-online-2e98e.firebaseapp.com",
+    projectId: "orcamentos-online-2e98e",
+    storageBucket: "orcamentos-online-2e98e.firebasestorage.app",
+    messagingSenderId: "855035391412",
+    appId: "1:855035391412:web:531035cf7032133ad216e1",
+    measurementId: "G-RGC8RY8T9S"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Estado Global
+  let allOrders = [];
+  let catalog = [];
+  let storeSettings = {
+    name: "Minha Loja",
+    doc: "",
+    phone: "",
+    address: ""
+  };
+  let activeOrderId = localStorage.getItem("active_order_id") || null;
+  let attendantName = localStorage.getItem("attendant_name") || "Balcão";
   let selectedAcIndex = -1;
   let filteredSuggestions = [];
+  let currentReceiptText = "";
 
-  const clientInput = document.getElementById('clientName');
-  const prodNameInput = document.getElementById('prodName');
-  const prodQtyInput = document.getElementById('prodQty');
-  const prodPriceInput = document.getElementById('prodPrice');
-  const promoToggle = document.getElementById('promoToggle');
-  const discountTypeSelect = document.getElementById('discountType');
-  const discountValueInput = document.getElementById('discountValue');
-  const acList = document.getElementById('autocompleteList');
-
-  clientInput.value = localStorage.getItem('orcamento_rapido_client') || '';
-  clientInput.addEventListener('input', () => {
-    localStorage.setItem('orcamento_rapido_client', clientInput.value);
-  });
-
+  // Utilidades
   function formatBRL(value) {
-    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    return (Number(value) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   }
 
   function showToast(msg) {
-    const toast = document.getElementById('toast');
+    const toast = document.getElementById("toast");
     toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2500);
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  // Alternar Abas
-  function switchTab(tab) {
-    document.getElementById('tabOrder').classList.toggle('active', tab === 'order');
-    document.getElementById('tabCatalog').classList.toggle('active', tab === 'catalog');
-    document.getElementById('tabBtnOrder').classList.toggle('active', tab === 'order');
-    document.getElementById('tabBtnCatalog').classList.toggle('active', tab === 'catalog');
+  // --- AUTENTICAÇÃO ---
+  document.getElementById("attendantNameInput").value = attendantName !== "Balcão" ? attendantName : "";
 
-    if (tab === 'order') {
-      prodNameInput.focus();
-    } else {
-      document.getElementById('catName').focus();
+  document.getElementById("btnLogin").addEventListener("click", async () => {
+    const email = document.getElementById("loginEmail").value.trim();
+    const pass = document.getElementById("loginPassword").value;
+    const att = document.getElementById("attendantNameInput").value.trim() || "Balcão";
+
+    if (!email || !pass) {
+      showToast("Informe o e-mail e a senha da loja.");
+      return;
     }
-  }
 
-  // --- LÓGICA DO CATÁLOGO ---
-  ['catName', 'catPrice', 'catPromoPrice'].forEach(id => {
-    document.getElementById(id).addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addCatalogProduct();
-      }
-    });
+    localStorage.setItem("attendant_name", att);
+    attendantName = att;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (err) {
+      showToast("Erro ao entrar: verifique e-mail e senha.");
+      console.error(err);
+    }
   });
 
-  function addCatalogProduct() {
-    const name = document.getElementById('catName').value.trim();
-    const price = parseFloat(document.getElementById('catPrice').value);
-    const promoRaw = document.getElementById('catPromoPrice').value;
-    const promoPrice = promoRaw !== '' ? parseFloat(promoRaw) : null;
+  document.getElementById("btnLogout").addEventListener("click", () => signOut(auth));
 
-    if (!name) {
-      showToast('Digite o nome do produto.');
-      document.getElementById('catName').focus();
-      return;
-    }
-    if (isNaN(price) || price < 0) {
-      showToast('Informe o preço normal.');
-      document.getElementById('catPrice').focus();
-      return;
-    }
-    if (promoPrice !== null && (isNaN(promoPrice) || promoPrice < 0)) {
-      showToast('Preço promocional inválido.');
-      return;
-    }
-
-    // Atualiza se já existir produto com mesmo nome, senão cria novo
-    const existingIdx = catalog.findIndex(p => p.name.toLowerCase() === name.toLowerCase());
-    if (existingIdx >= 0) {
-      catalog[existingIdx] = { ...catalog[existingIdx], name, price, promoPrice };
-      showToast('Produto atualizado no catálogo!');
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("appScreen").style.display = "block";
+      document.getElementById("currentAttendantDisplay").textContent = attendantName;
+      startRealtimeListeners();
     } else {
-      catalog.push({
-        id: Date.now(),
-        name,
-        price,
-        promoPrice
+      document.getElementById("loginScreen").style.display = "block";
+      document.getElementById("appScreen").style.display = "none";
+    }
+  });
+
+  // --- TEMPO REAL (FIRESTORE) ---
+  let listenersStarted = false;
+  function startRealtimeListeners() {
+    if (listenersStarted) return;
+    listenersStarted = true;
+
+    // 1. Configurações da Loja
+    onSnapshot(doc(db, "config", "loja"), (snap) => {
+      if (snap.exists()) {
+        storeSettings = { ...storeSettings, ...snap.data() };
+        document.getElementById("headerStoreName").textContent = storeSettings.name || "Minha Loja";
+        document.getElementById("setStoreName").value = storeSettings.name || "";
+        document.getElementById("setStoreDoc").value = storeSettings.doc || "";
+        document.getElementById("setStorePhone").value = storeSettings.phone || "";
+        document.getElementById("setStoreAddress").value = storeSettings.address || "";
+      }
+    });
+
+    // 2. Catálogo Compartilhado
+    onSnapshot(query(collection(db, "catalogo"), orderBy("name")), (snap) => {
+      catalog = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderCatalog();
+    });
+
+    // 3. Pedidos / Orçamentos
+    onSnapshot(query(collection(db, "pedidos"), orderBy("createdAt", "desc")), async (snap) => {
+      allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const openOrders = allOrders.filter(o => o.status === "open");
+
+      if (openOrders.length === 0) {
+        await createNewOrder(true);
+        return;
+      }
+
+      if (!activeOrderId || !openOrders.some(o => o.id === activeOrderId)) {
+        activeOrderId = openOrders[0].id;
+        localStorage.setItem("active_order_id", activeOrderId);
+      }
+
+      renderClientsBar();
+      renderActiveOrder();
+      renderClosedOrders();
+    });
+  }
+
+  // --- NAVEGAÇÃO POR ABAS ---
+  window.switchTab = function(tab) {
+    ["order", "closed", "catalog", "settings"].forEach(t => {
+      document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+    });
+  };
+
+  // --- GERENCIAMENTO DE MÚLTIPLOS CLIENTES ---
+  function getCurrentOrder() {
+    return allOrders.find(o => o.id === activeOrderId) || null;
+  }
+
+  window.selectOrder = function(id) {
+    activeOrderId = id;
+    localStorage.setItem("active_order_id", id);
+    renderClientsBar();
+    renderActiveOrder();
+  };
+
+  window.createNewOrder = async function(silent = false) {
+    const openCount = allOrders.filter(o => o.status === "open").length;
+    const code = Math.floor(1000 + Math.random() * 9000);
+    const docRef = await addDoc(collection(db, "pedidos"), {
+      code,
+      clientName: `Cliente ${openCount + 1}`,
+      status: "open",
+      sentWhatsApp: false,
+      attendant: attendantName,
+      paymentMethod: "A definir",
+      amountPaid: 0,
+      items: [],
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    });
+    activeOrderId = docRef.id;
+    localStorage.setItem("active_order_id", activeOrderId);
+    if (!silent) showToast("Novo atendimento aberto!");
+  };
+
+  function renderClientsBar() {
+    const openOrders = allOrders.filter(o => o.status === "open");
+    document.getElementById("openCount").textContent = openOrders.length;
+
+    const bar = document.getElementById("clientsBar");
+    bar.innerHTML = openOrders.map(o => `
+      <div class="client-pill ${o.id === activeOrderId ? "active" : ""}" onclick="selectOrder('${o.id}')">
+        <span>${o.clientName || "Sem nome"}</span>
+        <span style="opacity: 0.75; font-size: 0.78rem;">(${(o.items || []).length})</span>
+      </div>
+    `).join("") + `<button class="client-pill-new" onclick="createNewOrder()">+ Novo Cliente</button>`;
+  }
+
+  // Salva nome do cliente com debounce leve
+  let clientSaveTimer = null;
+  document.getElementById("clientName").addEventListener("input", (e) => {
+    const order = getCurrentOrder();
+    if (!order) return;
+    clearTimeout(clientSaveTimer);
+    clientSaveTimer = setTimeout(() => {
+      updateDoc(doc(db, "pedidos", order.id), {
+        clientName: e.target.value,
+        attendant: attendantName,
+        updatedAt: Date.now()
       });
-      showToast('Produto salvo no catálogo!');
-    }
-
-    saveCatalog();
-    document.getElementById('catName').value = '';
-    document.getElementById('catPrice').value = '';
-    document.getElementById('catPromoPrice').value = '';
-    document.getElementById('catName').focus();
-  }
-
-  function removeCatalogProduct(id) {
-    catalog = catalog.filter(p => p.id !== id);
-    saveCatalog();
-    showToast('Produto removido do catálogo.');
-  }
-
-  function selectFromCatalogButton(id) {
-    const prod = catalog.find(p => p.id === id);
-    if (!prod) return;
-    switchTab('order');
-    applyCatalogProduct(prod);
-  }
-
-  function saveCatalog() {
-    localStorage.setItem('orcamento_rapido_catalog', JSON.stringify(catalog));
-    renderCatalog();
-  }
-
-  function renderCatalog() {
-    document.getElementById('catalogCount').textContent = catalog.length;
-    const listEl = document.getElementById('catalogList');
-    const filter = (document.getElementById('catalogSearch').value || '').toLowerCase().trim();
-
-    const filtered = catalog.filter(p => p.name.toLowerCase().includes(filter));
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">Nenhum produto encontrado no catálogo.</div>';
-      return;
-    }
-
-    listEl.innerHTML = filtered.map(prod => `
-      <div class="item-row">
-        <div class="item-info">
-          <div class="item-title">${prod.name}</div>
-          <div class="item-meta">
-            Normal: <strong>${formatBRL(prod.price)}</strong>
-            ${prod.promoPrice !== null ? ` • Promoção: <strong style="color:#b45309">${formatBRL(prod.promoPrice)}</strong>` : ''}
-          </div>
-        </div>
-        <div class="item-right">
-          <button class="btn-use" onclick="selectFromCatalogButton(${prod.id})">Usar</button>
-          <button class="btn-icon" onclick="removeCatalogProduct(${prod.id})" title="Excluir do catálogo">✕</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  // --- AUTOCOMPLETE INTELIGENTE NO PEDIDO ---
-  prodNameInput.addEventListener('input', () => {
-    const query = prodNameInput.value.toLowerCase().trim();
-    selectedAcIndex = -1;
-
-    if (!query || catalog.length === 0) {
-      closeAutocomplete();
-      return;
-    }
-
-    filteredSuggestions = catalog.filter(p => p.name.toLowerCase().includes(query));
-
-    if (filteredSuggestions.length === 0) {
-      closeAutocomplete();
-      return;
-    }
-
-    renderAutocomplete();
+    }, 400);
   });
 
-  prodNameInput.addEventListener('keydown', (e) => {
-    if (acList.classList.contains('open')) {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        selectedAcIndex = (selectedAcIndex + 1) % filteredSuggestions.length;
-        renderAutocomplete();
-        return;
-      }
-      if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        selectedAcIndex = (selectedAcIndex - 1 + filteredSuggestions.length) % filteredSuggestions.length;
-        renderAutocomplete();
-        return;
-      }
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        const chosen = selectedAcIndex >= 0 ? filteredSuggestions[selectedAcIndex] : filteredSuggestions[0];
-        if (chosen) {
-          applyCatalogProduct(chosen);
-        }
-        return;
-      }
-      if (e.key === 'Escape') {
-        closeAutocomplete();
-        return;
-      }
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      addItem();
-    }
-  });
-
-  // Enter nos demais campos adiciona o item direto ao pedido
-  [prodQtyInput, prodPriceInput, discountValueInput].forEach(el => {
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addItem();
-      }
+  window.saveOrderMeta = async function() {
+    const order = getCurrentOrder();
+    if (!order) return;
+    await updateDoc(doc(db, "pedidos", order.id), {
+      paymentMethod: document.getElementById("paymentMethod").value,
+      amountPaid: parseFloat(document.getElementById("amountPaid").value) || 0,
+      attendant: attendantName,
+      updatedAt: Date.now()
     });
-  });
+  };
 
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.autocomplete-wrapper')) {
-      closeAutocomplete();
-    }
-  });
-
-  function renderAutocomplete() {
-    acList.innerHTML = filteredSuggestions.map((prod, idx) => `
-      <div class="autocomplete-item ${idx === selectedAcIndex ? 'selected' : ''}" onclick="applyCatalogProductById(${prod.id})">
-        <span class="ac-name">${prod.name}</span>
-        <div class="ac-prices">
-          <span>${formatBRL(prod.price)}</span>
-          ${prod.promoPrice !== null ? `<span class="ac-promo-tag">Promo: ${formatBRL(prod.promoPrice)}</span>` : ''}
-        </div>
-      </div>
-    `).join('');
-    acList.classList.add('open');
-  }
-
-  function closeAutocomplete() {
-    acList.classList.remove('open');
-    selectedAcIndex = -1;
-  }
-
-  function applyCatalogProductById(id) {
-    const prod = catalog.find(p => p.id === id);
-    if (prod) applyCatalogProduct(prod);
-  }
-
-  function applyCatalogProduct(prod) {
-    prodNameInput.value = prod.name;
-    prodPriceInput.value = prod.price;
-
-    if (prod.promoPrice !== null && prod.promoPrice < prod.price) {
-      discountTypeSelect.value = 'promoPrice';
-      discountValueInput.value = prod.promoPrice;
-    } else {
-      discountTypeSelect.value = 'percent';
-      discountValueInput.value = '';
-    }
-
-    // Mantém a chave desligada para o vendedor decidir se ativa promoção ou não
-    promoToggle.checked = false;
-    togglePromoUI(false);
-    closeAutocomplete();
-
-    // Foca na quantidade (já selecionada) para só dar Enter se for 1 unidade
-    prodQtyInput.focus();
-    prodQtyInput.select();
-  }
-
-  // --- CONTROLE DE PROMOÇÃO & PEDIDO ---
-  function togglePromoUI(shouldFocus = true) {
-    const isChecked = promoToggle.checked;
-    const promoBox = document.getElementById('promoBox');
-    const promoInputs = document.getElementById('promoInputs');
-
-    if (isChecked) {
-      promoBox.classList.add('active');
-      promoInputs.style.opacity = '1';
-      promoInputs.style.pointerEvents = 'auto';
-      if (shouldFocus && !discountValueInput.value) {
-        discountValueInput.focus();
-      }
-    } else {
-      promoBox.classList.remove('active');
-      promoInputs.style.opacity = '0.45';
-      promoInputs.style.pointerEvents = 'none';
-    }
-  }
-
-  function updatePromoHint() {
-    const type = discountTypeSelect.value;
-    if (type === 'promoPrice') discountValueInput.placeholder = 'Preço promo';
-    else if (type === 'percent') discountValueInput.placeholder = '% Off';
-    else discountValueInput.placeholder = 'R$ Off';
-  }
-
-  function addItem() {
-    const name = prodNameInput.value.trim();
-    const qty = parseFloat(prodQtyInput.value);
-    const price = parseFloat(prodPriceInput.value);
-    const promoActive = promoToggle.checked;
-    const discountType = discountTypeSelect.value;
-    const discountValue = parseFloat(discountValueInput.value);
-
-    if (!name) {
-      showToast('Digite ou escolha um produto.');
-      prodNameInput.focus();
-      return;
-    }
-    if (isNaN(qty) || qty <= 0) {
-      showToast('Informe uma quantidade válida.');
-      prodQtyInput.focus();
-      return;
-    }
-    if (isNaN(price) || price < 0) {
-      showToast('Informe o valor unitário.');
-      prodPriceInput.focus();
-      return;
-    }
-
-    items.push({
-      id: Date.now(),
-      name,
-      qty,
-      price,
-      promoActive,
-      discountType,
-      discountValue: isNaN(discountValue) ? 0 : discountValue
+  window.duplicateCurrentOrder = async function() {
+    const order = getCurrentOrder();
+    if (!order) return;
+    const code = Math.floor(1000 + Math.random() * 9000);
+    const docRef = await addDoc(collection(db, "pedidos"), {
+      code,
+      clientName: `${order.clientName} (Cópia)`,
+      status: "open",
+      sentWhatsApp: false,
+      attendant: attendantName,
+      paymentMethod: order.paymentMethod || "A definir",
+      amountPaid: 0,
+      items: [...(order.items || [])],
+      createdAt: Date.now(),
+      updatedAt: Date.now()
     });
+    activeOrderId = docRef.id;
+    showToast("Atendimento duplicado!");
+  };
 
-    saveAndRender();
-
-    // Reseta para o próximo produto
-    prodNameInput.value = '';
-    prodQtyInput.value = '1';
-    prodPriceInput.value = '';
-    discountValueInput.value = '';
-    promoToggle.checked = false;
-    togglePromoUI(false);
-    closeAutocomplete();
-    prodNameInput.focus();
-  }
-
-  function toggleItemPromo(id) {
-    items = items.map(item => {
-      if (item.id === id) {
-        return { ...item, promoActive: !item.promoActive };
-      }
-      return item;
-    });
-    saveAndRender();
-  }
-
-  function removeItem(id) {
-    items = items.filter(item => item.id !== id);
-    saveAndRender();
-  }
-
-  function duplicateOrder() {
-    if (items.length === 0) {
-      showToast('Não há itens para duplicar.');
-      return;
+  window.deleteCurrentOrder = async function() {
+    const order = getCurrentOrder();
+    if (!order) return;
+    if (confirm(`Excluir o atendimento de "${order.clientName}"?`)) {
+      await deleteDoc(doc(db, "pedidos", order.id));
+      showToast("Atendimento excluído.");
     }
-    const copies = items.map((item, idx) => ({
-      ...item,
-      id: Date.now() + idx + 1
-    }));
-    items = [...items, ...copies];
-    saveAndRender();
-    showToast('Itens duplicados no pedido!');
-  }
+  };
 
-  function clearOrder() {
-    if (items.length === 0 && !clientInput.value) return;
-    if (confirm('Limpar todo o orçamento atual?')) {
-      items = [];
-      clientInput.value = '';
-      localStorage.removeItem('orcamento_rapido_client');
-      saveAndRender();
-      showToast('Orçamento limpo.');
-    }
-  }
-
+  // --- CÁLCULOS E RENDERIZAÇÃO DO PEDIDO ATIVO ---
   function calcItemTotals(item) {
     const gross = item.qty * item.price;
     let discount = 0;
 
     if (item.promoActive && item.discountValue > 0) {
-      if (item.discountType === 'promoPrice') {
-        const unitDiff = Math.max(0, item.price - item.discountValue);
-        discount = Math.min(unitDiff * item.qty, gross);
-      } else if (item.discountType === 'percent') {
+      if (item.discountType === "promoPrice") {
+        const diff = Math.max(0, item.price - item.discountValue);
+        discount = Math.min(diff * item.qty, gross);
+      } else if (item.discountType === "percent") {
         discount = gross * (Math.min(item.discountValue, 100) / 100);
       } else {
         discount = Math.min(item.discountValue * item.qty, gross);
       }
     }
-
-    return {
-      gross,
-      discount,
-      net: gross - discount
-    };
+    return { gross, discount, net: gross - discount };
   }
 
-  function saveAndRender() {
-    localStorage.setItem('orcamento_rapido_items', JSON.stringify(items));
-
-    const listEl = document.getElementById('itemsList');
+  function calcOrderTotals(order) {
     let totalGross = 0;
     let totalDiscount = 0;
+    (order.items || []).forEach(item => {
+      const { gross, discount } = calcItemTotals(item);
+      totalGross += gross;
+      totalDiscount += discount;
+    });
+    return { totalGross, totalDiscount, finalTotal: totalGross - totalDiscount };
+  }
+
+  function renderActiveOrder() {
+    const order = getCurrentOrder();
+    if (!order) return;
+
+    const clientInput = document.getElementById("clientName");
+    if (document.activeElement !== clientInput) {
+      clientInput.value = order.clientName || "";
+    }
+
+    document.getElementById("paymentMethod").value = order.paymentMethod || "A definir";
+    const paidInput = document.getElementById("amountPaid");
+    if (document.activeElement !== paidInput) {
+      paidInput.value = order.amountPaid > 0 ? order.amountPaid : "";
+    }
+
+    const listEl = document.getElementById("itemsList");
+    const items = order.items || [];
 
     if (items.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">Nenhum item adicionado ainda.</div>';
+      listEl.innerHTML = '<div class="empty-state">Nenhum item adicionado para este cliente ainda.</div>';
     } else {
-      listEl.innerHTML = items.map(item => {
+      listEl.innerHTML = items.map((item, idx) => {
         const { gross, discount, net } = calcItemTotals(item);
-        totalGross += gross;
-        totalDiscount += discount;
-
-        let promoBadge = '';
+        let promoBadge = "";
         if (item.discountValue > 0) {
-          let label = '';
-          if (item.discountType === 'promoPrice') {
-            label = `Promo ${formatBRL(item.discountValue)}/un`;
-          } else if (item.discountType === 'percent') {
-            label = `${item.discountValue}% OFF`;
-          } else {
-            label = `-${formatBRL(item.discountValue)}/un`;
-          }
+          let label = item.discountType === "promoPrice"
+            ? `Promo ${formatBRL(item.discountValue)}/un`
+            : item.discountType === "percent"
+              ? `${item.discountValue}% OFF`
+              : `-${formatBRL(item.discountValue)}/un`;
 
           promoBadge = item.promoActive
-            ? `<span class="badge-promo" onclick="toggleItemPromo(${item.id})" title="Clique para desligar promoção">${label} (ON)</span>`
-            : `<span class="badge-promo-off" onclick="toggleItemPromo(${item.id})" title="Clique para ativar promoção">${label} (OFF)</span>`;
+            ? `<span class="badge-promo" onclick="toggleItemPromo(${idx})">${label} (ON)</span>`
+            : `<span class="badge-promo-off" onclick="toggleItemPromo(${idx})">${label} (OFF)</span>`;
         }
 
         return `
           <div class="item-row">
-            <div class="item-info">
+            <div>
               <div class="item-title">
                 <span>${item.name}</span>
                 ${promoBadge}
@@ -1090,88 +1252,188 @@
             </div>
             <div class="item-right">
               <div>
-                ${discount > 0 ? `<span class="item-old-price">${formatBRL(gross)}</span>` : ''}
+                ${discount > 0 ? `<span class="item-old-price">${formatBRL(gross)}</span>` : ""}
                 <span class="item-price">${formatBRL(net)}</span>
               </div>
-              <button class="btn-icon" onclick="removeItem(${item.id})" title="Remover">✕</button>
+              <button class="btn-icon" onclick="removeItem(${idx})">✕</button>
             </div>
           </div>
         `;
-      }).join('');
+      }).join("");
     }
 
-    const totalFinal = totalGross - totalDiscount;
-    document.getElementById('grossTotal').textContent = formatBRL(totalGross);
-    document.getElementById('finalTotal').textContent = formatBRL(totalFinal);
+    const { totalGross, totalDiscount, finalTotal } = calcOrderTotals(order);
+    document.getElementById("grossTotal").textContent = formatBRL(totalGross);
+    document.getElementById("finalTotal").textContent = formatBRL(finalTotal);
 
-    const discountRow = document.getElementById('discountRow');
+    const discountRow = document.getElementById("discountRow");
     if (totalDiscount > 0) {
-      discountRow.style.display = 'flex';
-      document.getElementById('discountTotal').textContent = `- ${formatBRL(totalDiscount)}`;
+      discountRow.style.display = "flex";
+      document.getElementById("discountTotal").textContent = `- ${formatBRL(totalDiscount)}`;
     } else {
-      discountRow.style.display = 'none';
+      discountRow.style.display = "none";
     }
   }
 
-  function generateMessage() {
-    if (items.length === 0) return '';
+  // --- AUTOCOMPLETE E ADIÇÃO DE ITENS ---
+  const prodNameInput = document.getElementById("prodName");
+  const prodQtyInput = document.getElementById("prodQty");
+  const prodPriceInput = document.getElementById("prodPrice");
+  const promoToggle = document.getElementById("promoToggle");
+  const discountTypeSelect = document.getElementById("discountType");
+  const discountValueInput = document.getElementById("discountValue");
+  const acList = document.getElementById("autocompleteList");
 
-    const client = clientInput.value.trim();
-    let lines = [];
-    lines.push('*RESUMO DO PEDIDO*');
-    if (client) lines.push(`Cliente: ${client}`);
-    lines.push('------------------------------');
+  prodNameInput.addEventListener("input", () => {
+    const q = prodNameInput.value.toLowerCase().trim();
+    selectedAcIndex = -1;
+    if (!q || catalog.length === 0) {
+      acList.classList.remove("open");
+      return;
+    }
+    filteredSuggestions = catalog.filter(p => p.name.toLowerCase().includes(q));
+    if (filteredSuggestions.length === 0) {
+      acList.classList.remove("open");
+      return;
+    }
+    renderAutocomplete();
+  });
 
-    let totalGross = 0;
-    let totalDiscount = 0;
-
-    items.forEach(item => {
-      const { gross, discount, net } = calcItemTotals(item);
-      totalGross += gross;
-      totalDiscount += discount;
-
-      let line = `• ${item.qty}x ${item.name} — ${formatBRL(net)}`;
-      if (discount > 0) {
-        line += ` _(Promo aplicada)_`;
+  prodNameInput.addEventListener("keydown", (e) => {
+    if (acList.classList.contains("open")) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        selectedAcIndex = (selectedAcIndex + 1) % filteredSuggestions.length;
+        renderAutocomplete();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        selectedAcIndex = (selectedAcIndex - 1 + filteredSuggestions.length) % filteredSuggestions.length;
+        renderAutocomplete();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = selectedAcIndex >= 0 ? filteredSuggestions[selectedAcIndex] : filteredSuggestions[0];
+        if (chosen) applyCatalogProduct(chosen);
+      } else if (e.key === "Escape") {
+        acList.classList.remove("open");
       }
-      lines.push(line);
-    });
-
-    lines.push('------------------------------');
-    if (totalDiscount > 0) {
-      lines.push(`Subtotal: ${formatBRL(totalGross)}`);
-      lines.push(`Descontos: -${formatBRL(totalDiscount)}`);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      addItem();
     }
-    lines.push(`*TOTAL FINAL: ${formatBRL(totalGross - totalDiscount)}*`);
+  });
 
-    return lines.join('\n');
+  [prodQtyInput, prodPriceInput, discountValueInput].forEach(el => {
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addItem();
+      }
+    });
+  });
+
+  function renderAutocomplete() {
+    acList.innerHTML = filteredSuggestions.map((p, idx) => `
+      <div class="autocomplete-item ${idx === selectedAcIndex ? "selected" : ""}" onclick="applyCatalogProductById('${p.id}')">
+        <span style="font-weight:600;">${p.name}</span>
+        <div style="text-align:right; font-size:0.82rem;">
+          <span>${formatBRL(p.price)}</span>
+          ${p.promoPrice !== null ? `<span style="color:#b45309; font-weight:700; display:block;">Promo: ${formatBRL(p.promoPrice)}</span>` : ""}
+        </div>
+      </div>
+    `).join("");
+    acList.classList.add("open");
   }
 
-  function copyBudget() {
-    const text = generateMessage();
-    if (!text) {
-      showToast('Adicione pelo menos um item.');
+  window.applyCatalogProductById = function(id) {
+    const p = catalog.find(item => item.id === id);
+    if (p) applyCatalogProduct(p);
+  };
+
+  function applyCatalogProduct(p) {
+    prodNameInput.value = p.name;
+    prodPriceInput.value = p.price;
+    if (p.promoPrice !== null && p.promoPrice < p.price) {
+      discountTypeSelect.value = "promoPrice";
+      discountValueInput.value = p.promoPrice;
+    } else {
+      discountTypeSelect.value = "percent";
+      discountValueInput.value = "";
+    }
+    promoToggle.checked = false;
+    togglePromoUI(false);
+    acList.classList.remove("open");
+    prodQtyInput.focus();
+    prodQtyInput.select();
+  }
+
+  window.togglePromoUI = function(shouldFocus = true) {
+    const isChecked = promoToggle.checked;
+    const promoBox = document.getElementById("promoBox");
+    const promoInputs = document.getElementById("promoInputs");
+    promoBox.classList.toggle("active", isChecked);
+    promoInputs.style.opacity = isChecked ? "1" : "0.45";
+    promoInputs.style.pointerEvents = isChecked ? "auto" : "none";
+    if (isChecked && shouldFocus && !discountValueInput.value) {
+      discountValueInput.focus();
+    }
+  };
+
+  window.addItem = async function() {
+    const order = getCurrentOrder();
+    if (!order) return;
+
+    const name = prodNameInput.value.trim();
+    const qty = parseFloat(prodQtyInput.value);
+    const price = parseFloat(prodPriceInput.value);
+    const promoActive = promoToggle.checked;
+    const discountType = discountTypeSelect.value;
+    const discountValue = parseFloat(discountValueInput.value) || 0;
+
+    if (!name || isNaN(qty) || qty <= 0 || isNaN(price) || price < 0) {
+      showToast("Preencha produto, quantidade e valor.");
       return;
     }
-    navigator.clipboard.writeText(text).then(() => {
-      showToast('Orçamento copiado!');
+
+    const updatedItems = [...(order.items || []), {
+      name, qty, price, promoActive, discountType, discountValue
+    }];
+
+    await updateDoc(doc(db, "pedidos", order.id), {
+      items: updatedItems,
+      attendant: attendantName,
+      updatedAt: Date.now()
     });
-  }
 
-  function sendWhatsApp() {
-    const text = generateMessage();
-    if (!text) {
-      showToast('Adicione pelo menos um item.');
-      return;
-    }
-    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
-  }
+    prodNameInput.value = "";
+    prodQtyInput.value = "1";
+    prodPriceInput.value = "";
+    discountValueInput.value = "";
+    promoToggle.checked = false;
+    togglePromoUI(false);
+    prodNameInput.focus();
+  };
 
-  // Inicializa telas
-  renderCatalog();
-  saveAndRender();
-</script>
+  window.toggleItemPromo = async function(idx) {
+    const order = getCurrentOrder();
+    if (!order) return;
+    const updatedItems = [...order.items];
+    updatedItems[idx].promoActive = !updatedItems[idx].promoActive;
+    await updateDoc(doc(db, "pedidos", order.id), {
+      items: updatedItems,
+      attendant: attendantName,
+      updatedAt: Date.now()
+    });
+  };
 
-</body>
-</html>
+  window.removeItem = async function(idx) {
+    const order = getCurrentOrder();
+    if (!order) return;
+    const updatedItems = order.items.filter((_, i) => i !== idx);
+    await updateDoc(doc(db, "pedidos", order.id), {
+      items: updatedItems,
+      attendant: attendantName,
+      updatedAt: Date.now()
+    });
+  };
+
+  // --- FECHAR ORÇAMENTO / ENVIAR WHATSAPP ---
