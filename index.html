@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Orçamento & Pedido Rápido</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --promo: #f59e0b;
+      --promo-bg: #fef3c7;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      font-size: 1rem;
+      padding: 12px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .btn-danger-outline {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger-outline:hover {
+      background: #fecaca;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid-form .full-mobile {
+        grid-column: span 2;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Chave de Promoção */
+    .promo-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .promo-box.active {
+      background: var(--promo-bg);
+      border-color: var(--promo);
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--promo);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .promo-inputs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .promo-inputs select {
+      width: 80px;
+      padding: 8px;
+    }
+
+    .promo-inputs input {
+      width: 110px;
+      padding: 8px;
+    }
+
+    /* Lista de Itens */
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-promo {
+      background: var(--promo-bg);
+      color: #b45309;
+      border: 1px solid var(--promo);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .badge-promo-off {
+      background: #f3f4f6;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .item-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .item-right {
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-price {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .item-old-price {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .btn-icon {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 8px;
+      font-size: 1rem;
+    }
+
+    .btn-icon:hover {
+      color: var(--danger);
+      background: #fee2e2;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Resumo */
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .summary-discount {
+      color: #b45309;
+      font-weight: 600;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid var(--border);
+      padding-top: 12px;
+      margin-top: 8px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .actions-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 500px) {
+      .actions-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 12px;
+      font-size: 0.95rem;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-copy {
+      background: #111827;
+      color: #fff;
+      padding: 12px;
+      font-size: 0.95rem;
+    }
+
+    .btn-copy:hover {
+      background: #374151;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Cabeçalho -->
+  <div class="card header">
+    <div>
+      <h1>Orçamento & Pedido Rápido</h1>
+      <input type="text" id="clientName" placeholder="Nome do cliente ou identificação (opcional)" style="margin-top: 8px; padding: 6px 10px; font-size: 0.85rem;" />
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" onclick="duplicateOrder()" title="Duplicar itens atuais">Duplicar</button>
+      <button class="btn-danger-outline" onclick="clearOrder()" title="Apagar todos os itens">Limpar</button>
+    </div>
+  </div>
+
+  <!-- Formulário de Adição -->
+  <div class="card">
+    <div class="grid-form">
+      <div class="full-mobile">
+        <label for="prodName">Produto / Serviço</label>
+        <input type="text" id="prodName" placeholder="Ex: Queijo Minas Artesanal" />
+      </div>
+      <div>
+        <label for="prodQty">Quantidade</label>
+        <input type="number" id="prodQty" value="1" min="0.01" step="any" />
+      </div>
+      <div>
+        <label for="prodPrice">Valor Unit. (R$)</label>
+        <input type="number" id="prodPrice" placeholder="0,00" min="0" step="0.01" />
+      </div>
+    </div>
+
+    <!-- Chave de Promoção -->
+    <div class="promo-box" id="promoBox">
+      <label class="toggle-label">
+        <span class="switch">
+          <input type="checkbox" id="promoToggle" onchange="togglePromoUI()" />
+          <span class="slider"></span>
+        </span>
+        <span>Promoção ON/OFF</span>
+      </label>
+
+      <div class="promo-inputs" id="promoInputs" style="opacity: 0.45; pointer-events: none;">
+        <select id="discountType">
+          <option value="percent">% Off</option>
+          <option value="fixed">R$ Off</option>
+        </select>
+        <input type="number" id="discountValue" placeholder="Desconto" min="0" step="0.01" />
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="addItem()">+ Adicionar ao Pedido</button>
+  </div>
+
+  <!-- Lista de Itens -->
+  <div class="card">
+    <div id="itemsList"></div>
+  </div>
+
+  <!-- Resumo e Fechamento -->
+  <div class="card">
+    <div class="summary-line">
+      <span>Subtotal bruto:</span>
+      <span id="grossTotal">R$ 0,00</span>
+    </div>
+    <div class="summary-line summary-discount" id="discountRow" style="display: none;">
+      <span>Descontos promocionais:</span>
+      <span id="discountTotal">- R$ 0,00</span>
+    </div>
+    <div class="summary-total">
+      <span>Valor Final:</span>
+      <span id="finalTotal">R$ 0,00</span>
+    </div>
+
+    <div class="actions-footer">
+      <button class="btn-copy" onclick="copyBudget()">Copiar Resumo</button>
+      <button class="btn-whatsapp" onclick="sendWhatsApp()">Enviar no WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiado para a área de transferência!</div>
+
+<script>
+  let items = JSON.parse(localStorage.getItem('orcamento_rapido_items')) || [];
+  const clientInput = document.getElementById('clientName');
+  clientInput.value = localStorage.getItem('orcamento_rapido_client') || '';
+
+  clientInput.addEventListener('input', () => {
+    localStorage.setItem('orcamento_rapido_client', clientInput.value);
+  });
+
+  // Permite adicionar pressionando Enter nos campos
+  ['prodName', 'prodQty', 'prodPrice', 'discountValue'].forEach(id => {
+    document.getElementById(id).addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addItem();
+    });
+  });
+
+  function formatBRL(value) {
+    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  function togglePromoUI() {
+    const isChecked = document.getElementById('promoToggle').checked;
+    const promoBox = document.getElementById('promoBox');
+    const promoInputs = document.getElementById('promoInputs');
+
+    if (isChecked) {
+      promoBox.classList.add('active');
+      promoInputs.style.opacity = '1';
+      promoInputs.style.pointerEvents = 'auto';
+      document.getElementById('discountValue').focus();
+    } else {
+      promoBox.classList.remove('active');
+      promoInputs.style.opacity = '0.45';
+      promoInputs.style.pointerEvents = 'none';
+    }
+  }
+
+  function addItem() {
+    const name = document.getElementById('prodName').value.trim();
+    const qty = parseFloat(document.getElementById('prodQty').value);
+    const price = parseFloat(document.getElementById('prodPrice').value);
+    const promoActive = document.getElementById('promoToggle').checked;
+    const discountType = document.getElementById('discountType').value;
+    const discountValue = parseFloat(document.getElementById('discountValue').value) || 0;
+
+    if (!name) {
+      showToast('Digite o nome do produto.');
+      document.getElementById('prodName').focus();
+      return;
+    }
+    if (isNaN(qty) || qty <= 0) {
+      showToast('Informe uma quantidade válida.');
+      return;
+    }
+    if (isNaN(price) || price < 0) {
+      showToast('Informe o valor unitário.');
+      return;
+    }
+
+    items.push({
+      id: Date.now(),
+      name,
+      qty,
+      price,
+      promoActive,
+      discountType,
+      discountValue
+    });
+
+    saveAndRender();
+
+    // Limpa campos do produto mantendo configuração rápida
+    document.getElementById('prodName').value = '';
+    document.getElementById('prodQty').value = '1';
+    document.getElementById('prodPrice').value = '';
+    document.getElementById('prodName').focus();
+  }
+
+  function toggleItemPromo(id) {
+    items = items.map(item => {
+      if (item.id === id) {
+        return { ...item, promoActive: !item.promoActive };
+      }
+      return item;
+    });
+    saveAndRender();
+  }
+
+  function removeItem(id) {
+    items = items.filter(item => item.id !== id);
+    saveAndRender();
+  }
+
+  function duplicateOrder() {
+    if (items.length === 0) {
+      showToast('Não há itens para duplicar.');
+      return;
+    }
+    const copies = items.map((item, idx) => ({
+      ...item,
+      id: Date.now() + idx + 1
+    }));
+    items = [...items, ...copies];
+    saveAndRender();
+    showToast('Itens duplicados no pedido!');
+  }
+
+  function clearOrder() {
+    if (items.length === 0 && !clientInput.value) return;
+    if (confirm('Limpar todo o orçamento atual?')) {
+      items = [];
+      clientInput.value = '';
+      localStorage.removeItem('orcamento_rapido_client');
+      saveAndRender();
+      showToast('Orçamento limpo.');
+    }
+  }
+
+  function calcItemTotals(item) {
+    const gross = item.qty * item.price;
+    let discount = 0;
+
+    if (item.promoActive && item.discountValue > 0) {
+      if (item.discountType === 'percent') {
+        discount = gross * (Math.min(item.discountValue, 100) / 100);
+      } else {
+        discount = Math.min(item.discountValue * item.qty, gross);
+      }
+    }
+
+    return {
+      gross,
+      discount,
+      net: gross - discount
+    };
+  }
+
+  function saveAndRender() {
+    localStorage.setItem('orcamento_rapido_items', JSON.stringify(items));
+
+    const listEl = document.getElementById('itemsList');
+    let totalGross = 0;
+    let totalDiscount = 0;
+
+    if (items.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">Nenhum item adicionado ainda.</div>';
+    } else {
+      listEl.innerHTML = items.map(item => {
+        const { gross, discount, net } = calcItemTotals(item);
+        totalGross += gross;
+        totalDiscount += discount;
+
+        let promoBadge = '';
+        if (item.discountValue > 0) {
+          const label = item.discountType === 'percent'
+            ? `${item.discountValue}% OFF`
+            : `-${formatBRL(item.discountValue)}/un`;
+
+          promoBadge = item.promoActive
+            ? `<span class="badge-promo" onclick="toggleItemPromo(${item.id})" style="cursor:pointer" title="Clique para desligar promoção">${label} (ON)</span>`
+            : `<span class="badge-promo-off" onclick="toggleItemPromo(${item.id})" title="Clique para ativar promoção">${label} (OFF)</span>`;
+        }
+
+        return `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-title">
+                <span>${item.name}</span>
+                ${promoBadge}
+              </div>
+              <div class="item-meta">${item.qty}x ${formatBRL(item.price)}</div>
+            </div>
+            <div class="item-right">
+              <div>
+                ${discount > 0 ? `<span class="item-old-price">${formatBRL(gross)}</span>` : ''}
+                <span class="item-price">${formatBRL(net)}</span>
+              </div>
+              <button class="btn-icon" onclick="removeItem(${item.id})" title="Remover">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const totalFinal = totalGross - totalDiscount;
+    document.getElementById('grossTotal').textContent = formatBRL(totalGross);
+    document.getElementById('finalTotal').textContent = formatBRL(totalFinal);
+
+    const discountRow = document.getElementById('discountRow');
+    if (totalDiscount > 0) {
+      discountRow.style.display = 'flex';
+      document.getElementById('discountTotal').textContent = `- ${formatBRL(totalDiscount)}`;
+    } else {
+      discountRow.style.display = 'none';
+    }
+  }
+
+  function generateMessage() {
+    if (items.length === 0) return '';
+
+    const client = clientInput.value.trim();
+    let lines = [];
+    lines.push('*RESUMO DO PEDIDO*');
+    if (client) lines.push(`Cliente: ${client}`);
+    lines.push('------------------------------');
+
+    let totalGross = 0;
+    let totalDiscount = 0;
+
+    items.forEach(item => {
+      const { gross, discount, net } = calcItemTotals(item);
+      totalGross += gross;
+      totalDiscount += discount;
+
+      let line = `• ${item.qty}x ${item.name} — ${formatBRL(net)}`;
+      if (discount > 0) {
+        line += ` _(Promo aplicada)_`;
+      }
+      lines.push(line);
+    });
+
+    lines.push('------------------------------');
+    if (totalDiscount > 0) {
+      lines.push(`Subtotal: ${formatBRL(totalGross)}`);
+      lines.push(`Descontos: -${formatBRL(totalDiscount)}`);
+    }
+    lines.push(`*TOTAL FINAL: ${formatBRL(totalGross - totalDiscount)}*`);
+
+    return lines.join('\n');
+  }
+
+  function copyBudget() {
+    const text = generateMessage();
+    if (!text) {
+      showToast('Adicione pelo menos um item.');
+      return;
+    }
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Orçamento copiado!');
+    });
+  }
+
+  function sendWhatsApp() {
+    const text = generateMessage();
+    if (!text) {
+      showToast('Adicione pelo menos um item.');
+      return;
+    }
+    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  }
+
+  // Inicializa na tela
+  saveAndRender();
+</script>
+
+</body>
+</html>
