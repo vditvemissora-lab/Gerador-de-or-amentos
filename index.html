@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerador de Orçamento & Pedido Rápido</title>
+  <title>Sistema de Pedidos & Catálogo Rápido</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -35,8 +35,45 @@
     }
 
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
+    }
+
+    /* Abas de Navegação */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #e5e7eb;
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
     }
 
     .card {
@@ -56,8 +93,8 @@
       gap: 12px;
     }
 
-    .header h1 {
-      font-size: 1.25rem;
+    .header h1, .card-title {
+      font-size: 1.2rem;
       font-weight: 700;
     }
 
@@ -117,11 +154,18 @@
       margin-bottom: 12px;
     }
 
+    .grid-catalog {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     @media (max-width: 600px) {
-      .grid-form {
+      .grid-form, .grid-catalog {
         grid-template-columns: 1fr 1fr;
       }
-      .grid-form .full-mobile {
+      .full-mobile {
         grid-column: span 2;
       }
     }
@@ -147,6 +191,65 @@
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
+    }
+
+    /* Autocomplete Dropdown */
+    .autocomplete-wrapper {
+      position: relative;
+    }
+
+    .autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--primary);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 100;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+      display: none;
+    }
+
+    .autocomplete-list.open {
+      display: block;
+    }
+
+    .autocomplete-item {
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .autocomplete-item:last-child {
+      border-bottom: none;
+    }
+
+    .autocomplete-item:hover,
+    .autocomplete-item.selected {
+      background: #eff6ff;
+    }
+
+    .ac-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .ac-prices {
+      text-align: right;
+      font-size: 0.82rem;
+    }
+
+    .ac-promo-tag {
+      color: #b45309;
+      font-weight: 700;
+      display: block;
     }
 
     /* Chave de Promoção */
@@ -228,16 +331,16 @@
     }
 
     .promo-inputs select {
-      width: 80px;
+      width: 95px;
       padding: 8px;
     }
 
     .promo-inputs input {
-      width: 110px;
+      width: 115px;
       padding: 8px;
     }
 
-    /* Lista de Itens */
+    /* Lista de Itens e Catálogo */
     .item-row {
       display: flex;
       justify-content: space-between;
@@ -272,6 +375,7 @@
       padding: 2px 6px;
       border-radius: 6px;
       font-weight: 700;
+      cursor: pointer;
     }
 
     .badge-promo-off {
@@ -294,7 +398,7 @@
       text-align: right;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .item-price {
@@ -313,12 +417,23 @@
       background: transparent;
       color: var(--muted);
       padding: 6px 8px;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
 
     .btn-icon:hover {
       color: var(--danger);
       background: #fee2e2;
+    }
+
+    .btn-use {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-use:hover {
+      background: #dbeafe;
     }
 
     .empty-state {
@@ -389,6 +504,12 @@
       background: #374151;
     }
 
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -413,100 +534,144 @@
 <body>
 
 <div class="container">
-  <!-- Cabeçalho -->
-  <div class="card header">
-    <div>
-      <h1>Orçamento & Pedido Rápido</h1>
-      <input type="text" id="clientName" placeholder="Nome do cliente ou identificação (opcional)" style="margin-top: 8px; padding: 6px 10px; font-size: 0.85rem;" />
+  <!-- Navegação por Abas -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabBtnOrder" onclick="switchTab('order')">Novo Pedido</button>
+    <button class="tab-btn" id="tabBtnCatalog" onclick="switchTab('catalog')">Catálogo (<span id="catalogCount">0</span>)</button>
+  </div>
+
+  <!-- ABA 1: NOVO PEDIDO -->
+  <div id="tabOrder" class="tab-content active">
+    <div class="card header">
+      <div style="flex: 1; min-width: 200px;">
+        <h1>Orçamento & Pedido</h1>
+        <input type="text" id="clientName" placeholder="Nome do cliente (opcional)" style="margin-top: 8px; padding: 7px 10px; font-size: 0.85rem;" />
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" onclick="duplicateOrder()">Duplicar</button>
+        <button class="btn-danger-outline" onclick="clearOrder()">Limpar</button>
+      </div>
     </div>
-    <div class="header-actions">
-      <button class="btn-secondary" onclick="duplicateOrder()" title="Duplicar itens atuais">Duplicar</button>
-      <button class="btn-danger-outline" onclick="clearOrder()" title="Apagar todos os itens">Limpar</button>
+
+    <div class="card">
+      <div class="grid-form">
+        <div class="full-mobile autocomplete-wrapper">
+          <label for="prodName">Produto (digite para buscar no catálogo)</label>
+          <input type="text" id="prodName" placeholder="Comece a digitar o nome..." autocomplete="off" />
+          <div class="autocomplete-list" id="autocompleteList"></div>
+        </div>
+        <div>
+          <label for="prodQty">Quantidade</label>
+          <input type="number" id="prodQty" value="1" min="0.01" step="any" />
+        </div>
+        <div>
+          <label for="prodPrice">Valor Unit. (R$)</label>
+          <input type="number" id="prodPrice" placeholder="0,00" min="0" step="0.01" />
+        </div>
+      </div>
+
+      <!-- Chave de Promoção -->
+      <div class="promo-box" id="promoBox">
+        <label class="toggle-label">
+          <span class="switch">
+            <input type="checkbox" id="promoToggle" onchange="togglePromoUI()" />
+            <span class="slider"></span>
+          </span>
+          <span>Promoção ON/OFF</span>
+        </label>
+
+        <div class="promo-inputs" id="promoInputs" style="opacity: 0.45; pointer-events: none;">
+          <select id="discountType" onchange="updatePromoHint()">
+            <option value="promoPrice">Preço Promo (R$)</option>
+            <option value="percent">% Desconto</option>
+            <option value="fixed">R$ Desconto</option>
+          </select>
+          <input type="number" id="discountValue" placeholder="Valor" min="0" step="0.01" />
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="addItem()">+ Adicionar ao Pedido (Enter)</button>
+      <div class="hint">Dica: Digite o produto, use ↑ ↓ e Enter para selecionar do catálogo, ajuste a promoção e aperte Enter novamente.</div>
+    </div>
+
+    <!-- Lista de Itens do Pedido -->
+    <div class="card">
+      <div id="itemsList"></div>
+    </div>
+
+    <!-- Resumo -->
+    <div class="card">
+      <div class="summary-line">
+        <span>Subtotal bruto:</span>
+        <span id="grossTotal">R$ 0,00</span>
+      </div>
+      <div class="summary-line summary-discount" id="discountRow" style="display: none;">
+        <span>Descontos promocionais:</span>
+        <span id="discountTotal">- R$ 0,00</span>
+      </div>
+      <div class="summary-total">
+        <span>Valor Final:</span>
+        <span id="finalTotal">R$ 0,00</span>
+      </div>
+
+      <div class="actions-footer">
+        <button class="btn-copy" onclick="copyBudget()">Copiar Resumo</button>
+        <button class="btn-whatsapp" onclick="sendWhatsApp()">Enviar no WhatsApp</button>
+      </div>
     </div>
   </div>
 
-  <!-- Formulário de Adição -->
-  <div class="card">
-    <div class="grid-form">
-      <div class="full-mobile">
-        <label for="prodName">Produto / Serviço</label>
-        <input type="text" id="prodName" placeholder="Ex: Queijo Minas Artesanal" />
+  <!-- ABA 2: CATÁLOGO DE PRODUTOS -->
+  <div id="tabCatalog" class="tab-content">
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom: 12px;">Cadastrar Produto no Catálogo</h2>
+      <div class="grid-catalog">
+        <div class="full-mobile">
+          <label for="catName">Nome do Produto</label>
+          <input type="text" id="catName" placeholder="Ex: Queijo Minas Meia Cura" />
+        </div>
+        <div>
+          <label for="catPrice">Preço Normal (R$)</label>
+          <input type="number" id="catPrice" placeholder="0,00" min="0" step="0.01" />
+        </div>
+        <div>
+          <label for="catPromoPrice">Preço Promoção (R$)</label>
+          <input type="number" id="catPromoPrice" placeholder="Opcional" min="0" step="0.01" />
+        </div>
       </div>
-      <div>
-        <label for="prodQty">Quantidade</label>
-        <input type="number" id="prodQty" value="1" min="0.01" step="any" />
+      <button class="btn-primary" onclick="addCatalogProduct()">Salvar Produto no Catálogo (Enter)</button>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap;">
+        <h2 class="card-title">Produtos Salvos</h2>
+        <input type="text" id="catalogSearch" placeholder="Filtrar catálogo..." oninput="renderCatalog()" style="max-width: 240px; padding: 7px 10px; font-size: 0.85rem;" />
       </div>
-      <div>
-        <label for="prodPrice">Valor Unit. (R$)</label>
-        <input type="number" id="prodPrice" placeholder="0,00" min="0" step="0.01" />
-      </div>
-    </div>
-
-    <!-- Chave de Promoção -->
-    <div class="promo-box" id="promoBox">
-      <label class="toggle-label">
-        <span class="switch">
-          <input type="checkbox" id="promoToggle" onchange="togglePromoUI()" />
-          <span class="slider"></span>
-        </span>
-        <span>Promoção ON/OFF</span>
-      </label>
-
-      <div class="promo-inputs" id="promoInputs" style="opacity: 0.45; pointer-events: none;">
-        <select id="discountType">
-          <option value="percent">% Off</option>
-          <option value="fixed">R$ Off</option>
-        </select>
-        <input type="number" id="discountValue" placeholder="Desconto" min="0" step="0.01" />
-      </div>
-    </div>
-
-    <button class="btn-primary" onclick="addItem()">+ Adicionar ao Pedido</button>
-  </div>
-
-  <!-- Lista de Itens -->
-  <div class="card">
-    <div id="itemsList"></div>
-  </div>
-
-  <!-- Resumo e Fechamento -->
-  <div class="card">
-    <div class="summary-line">
-      <span>Subtotal bruto:</span>
-      <span id="grossTotal">R$ 0,00</span>
-    </div>
-    <div class="summary-line summary-discount" id="discountRow" style="display: none;">
-      <span>Descontos promocionais:</span>
-      <span id="discountTotal">- R$ 0,00</span>
-    </div>
-    <div class="summary-total">
-      <span>Valor Final:</span>
-      <span id="finalTotal">R$ 0,00</span>
-    </div>
-
-    <div class="actions-footer">
-      <button class="btn-copy" onclick="copyBudget()">Copiar Resumo</button>
-      <button class="btn-whatsapp" onclick="sendWhatsApp()">Enviar no WhatsApp</button>
+      <div id="catalogList"></div>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast">Copiado para a área de transferência!</div>
+<div class="toast" id="toast"></div>
 
 <script>
   let items = JSON.parse(localStorage.getItem('orcamento_rapido_items')) || [];
-  const clientInput = document.getElementById('clientName');
-  clientInput.value = localStorage.getItem('orcamento_rapido_client') || '';
+  let catalog = JSON.parse(localStorage.getItem('orcamento_rapido_catalog')) || [];
+  let selectedAcIndex = -1;
+  let filteredSuggestions = [];
 
+  const clientInput = document.getElementById('clientName');
+  const prodNameInput = document.getElementById('prodName');
+  const prodQtyInput = document.getElementById('prodQty');
+  const prodPriceInput = document.getElementById('prodPrice');
+  const promoToggle = document.getElementById('promoToggle');
+  const discountTypeSelect = document.getElementById('discountType');
+  const discountValueInput = document.getElementById('discountValue');
+  const acList = document.getElementById('autocompleteList');
+
+  clientInput.value = localStorage.getItem('orcamento_rapido_client') || '';
   clientInput.addEventListener('input', () => {
     localStorage.setItem('orcamento_rapido_client', clientInput.value);
-  });
-
-  // Permite adicionar pressionando Enter nos campos
-  ['prodName', 'prodQty', 'prodPrice', 'discountValue'].forEach(id => {
-    document.getElementById(id).addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') addItem();
-    });
   });
 
   function formatBRL(value) {
@@ -520,8 +685,236 @@
     setTimeout(() => toast.classList.remove('show'), 2500);
   }
 
-  function togglePromoUI() {
-    const isChecked = document.getElementById('promoToggle').checked;
+  // Alternar Abas
+  function switchTab(tab) {
+    document.getElementById('tabOrder').classList.toggle('active', tab === 'order');
+    document.getElementById('tabCatalog').classList.toggle('active', tab === 'catalog');
+    document.getElementById('tabBtnOrder').classList.toggle('active', tab === 'order');
+    document.getElementById('tabBtnCatalog').classList.toggle('active', tab === 'catalog');
+
+    if (tab === 'order') {
+      prodNameInput.focus();
+    } else {
+      document.getElementById('catName').focus();
+    }
+  }
+
+  // --- LÓGICA DO CATÁLOGO ---
+  ['catName', 'catPrice', 'catPromoPrice'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addCatalogProduct();
+      }
+    });
+  });
+
+  function addCatalogProduct() {
+    const name = document.getElementById('catName').value.trim();
+    const price = parseFloat(document.getElementById('catPrice').value);
+    const promoRaw = document.getElementById('catPromoPrice').value;
+    const promoPrice = promoRaw !== '' ? parseFloat(promoRaw) : null;
+
+    if (!name) {
+      showToast('Digite o nome do produto.');
+      document.getElementById('catName').focus();
+      return;
+    }
+    if (isNaN(price) || price < 0) {
+      showToast('Informe o preço normal.');
+      document.getElementById('catPrice').focus();
+      return;
+    }
+    if (promoPrice !== null && (isNaN(promoPrice) || promoPrice < 0)) {
+      showToast('Preço promocional inválido.');
+      return;
+    }
+
+    // Atualiza se já existir produto com mesmo nome, senão cria novo
+    const existingIdx = catalog.findIndex(p => p.name.toLowerCase() === name.toLowerCase());
+    if (existingIdx >= 0) {
+      catalog[existingIdx] = { ...catalog[existingIdx], name, price, promoPrice };
+      showToast('Produto atualizado no catálogo!');
+    } else {
+      catalog.push({
+        id: Date.now(),
+        name,
+        price,
+        promoPrice
+      });
+      showToast('Produto salvo no catálogo!');
+    }
+
+    saveCatalog();
+    document.getElementById('catName').value = '';
+    document.getElementById('catPrice').value = '';
+    document.getElementById('catPromoPrice').value = '';
+    document.getElementById('catName').focus();
+  }
+
+  function removeCatalogProduct(id) {
+    catalog = catalog.filter(p => p.id !== id);
+    saveCatalog();
+    showToast('Produto removido do catálogo.');
+  }
+
+  function selectFromCatalogButton(id) {
+    const prod = catalog.find(p => p.id === id);
+    if (!prod) return;
+    switchTab('order');
+    applyCatalogProduct(prod);
+  }
+
+  function saveCatalog() {
+    localStorage.setItem('orcamento_rapido_catalog', JSON.stringify(catalog));
+    renderCatalog();
+  }
+
+  function renderCatalog() {
+    document.getElementById('catalogCount').textContent = catalog.length;
+    const listEl = document.getElementById('catalogList');
+    const filter = (document.getElementById('catalogSearch').value || '').toLowerCase().trim();
+
+    const filtered = catalog.filter(p => p.name.toLowerCase().includes(filter));
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">Nenhum produto encontrado no catálogo.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(prod => `
+      <div class="item-row">
+        <div class="item-info">
+          <div class="item-title">${prod.name}</div>
+          <div class="item-meta">
+            Normal: <strong>${formatBRL(prod.price)}</strong>
+            ${prod.promoPrice !== null ? ` • Promoção: <strong style="color:#b45309">${formatBRL(prod.promoPrice)}</strong>` : ''}
+          </div>
+        </div>
+        <div class="item-right">
+          <button class="btn-use" onclick="selectFromCatalogButton(${prod.id})">Usar</button>
+          <button class="btn-icon" onclick="removeCatalogProduct(${prod.id})" title="Excluir do catálogo">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // --- AUTOCOMPLETE INTELIGENTE NO PEDIDO ---
+  prodNameInput.addEventListener('input', () => {
+    const query = prodNameInput.value.toLowerCase().trim();
+    selectedAcIndex = -1;
+
+    if (!query || catalog.length === 0) {
+      closeAutocomplete();
+      return;
+    }
+
+    filteredSuggestions = catalog.filter(p => p.name.toLowerCase().includes(query));
+
+    if (filteredSuggestions.length === 0) {
+      closeAutocomplete();
+      return;
+    }
+
+    renderAutocomplete();
+  });
+
+  prodNameInput.addEventListener('keydown', (e) => {
+    if (acList.classList.contains('open')) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedAcIndex = (selectedAcIndex + 1) % filteredSuggestions.length;
+        renderAutocomplete();
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedAcIndex = (selectedAcIndex - 1 + filteredSuggestions.length) % filteredSuggestions.length;
+        renderAutocomplete();
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const chosen = selectedAcIndex >= 0 ? filteredSuggestions[selectedAcIndex] : filteredSuggestions[0];
+        if (chosen) {
+          applyCatalogProduct(chosen);
+        }
+        return;
+      }
+      if (e.key === 'Escape') {
+        closeAutocomplete();
+        return;
+      }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      addItem();
+    }
+  });
+
+  // Enter nos demais campos adiciona o item direto ao pedido
+  [prodQtyInput, prodPriceInput, discountValueInput].forEach(el => {
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addItem();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.autocomplete-wrapper')) {
+      closeAutocomplete();
+    }
+  });
+
+  function renderAutocomplete() {
+    acList.innerHTML = filteredSuggestions.map((prod, idx) => `
+      <div class="autocomplete-item ${idx === selectedAcIndex ? 'selected' : ''}" onclick="applyCatalogProductById(${prod.id})">
+        <span class="ac-name">${prod.name}</span>
+        <div class="ac-prices">
+          <span>${formatBRL(prod.price)}</span>
+          ${prod.promoPrice !== null ? `<span class="ac-promo-tag">Promo: ${formatBRL(prod.promoPrice)}</span>` : ''}
+        </div>
+      </div>
+    `).join('');
+    acList.classList.add('open');
+  }
+
+  function closeAutocomplete() {
+    acList.classList.remove('open');
+    selectedAcIndex = -1;
+  }
+
+  function applyCatalogProductById(id) {
+    const prod = catalog.find(p => p.id === id);
+    if (prod) applyCatalogProduct(prod);
+  }
+
+  function applyCatalogProduct(prod) {
+    prodNameInput.value = prod.name;
+    prodPriceInput.value = prod.price;
+
+    if (prod.promoPrice !== null && prod.promoPrice < prod.price) {
+      discountTypeSelect.value = 'promoPrice';
+      discountValueInput.value = prod.promoPrice;
+    } else {
+      discountTypeSelect.value = 'percent';
+      discountValueInput.value = '';
+    }
+
+    // Mantém a chave desligada para o vendedor decidir se ativa promoção ou não
+    promoToggle.checked = false;
+    togglePromoUI(false);
+    closeAutocomplete();
+
+    // Foca na quantidade (já selecionada) para só dar Enter se for 1 unidade
+    prodQtyInput.focus();
+    prodQtyInput.select();
+  }
+
+  // --- CONTROLE DE PROMOÇÃO & PEDIDO ---
+  function togglePromoUI(shouldFocus = true) {
+    const isChecked = promoToggle.checked;
     const promoBox = document.getElementById('promoBox');
     const promoInputs = document.getElementById('promoInputs');
 
@@ -529,7 +922,9 @@
       promoBox.classList.add('active');
       promoInputs.style.opacity = '1';
       promoInputs.style.pointerEvents = 'auto';
-      document.getElementById('discountValue').focus();
+      if (shouldFocus && !discountValueInput.value) {
+        discountValueInput.focus();
+      }
     } else {
       promoBox.classList.remove('active');
       promoInputs.style.opacity = '0.45';
@@ -537,25 +932,34 @@
     }
   }
 
+  function updatePromoHint() {
+    const type = discountTypeSelect.value;
+    if (type === 'promoPrice') discountValueInput.placeholder = 'Preço promo';
+    else if (type === 'percent') discountValueInput.placeholder = '% Off';
+    else discountValueInput.placeholder = 'R$ Off';
+  }
+
   function addItem() {
-    const name = document.getElementById('prodName').value.trim();
-    const qty = parseFloat(document.getElementById('prodQty').value);
-    const price = parseFloat(document.getElementById('prodPrice').value);
-    const promoActive = document.getElementById('promoToggle').checked;
-    const discountType = document.getElementById('discountType').value;
-    const discountValue = parseFloat(document.getElementById('discountValue').value) || 0;
+    const name = prodNameInput.value.trim();
+    const qty = parseFloat(prodQtyInput.value);
+    const price = parseFloat(prodPriceInput.value);
+    const promoActive = promoToggle.checked;
+    const discountType = discountTypeSelect.value;
+    const discountValue = parseFloat(discountValueInput.value);
 
     if (!name) {
-      showToast('Digite o nome do produto.');
-      document.getElementById('prodName').focus();
+      showToast('Digite ou escolha um produto.');
+      prodNameInput.focus();
       return;
     }
     if (isNaN(qty) || qty <= 0) {
       showToast('Informe uma quantidade válida.');
+      prodQtyInput.focus();
       return;
     }
     if (isNaN(price) || price < 0) {
       showToast('Informe o valor unitário.');
+      prodPriceInput.focus();
       return;
     }
 
@@ -566,16 +970,20 @@
       price,
       promoActive,
       discountType,
-      discountValue
+      discountValue: isNaN(discountValue) ? 0 : discountValue
     });
 
     saveAndRender();
 
-    // Limpa campos do produto mantendo configuração rápida
-    document.getElementById('prodName').value = '';
-    document.getElementById('prodQty').value = '1';
-    document.getElementById('prodPrice').value = '';
-    document.getElementById('prodName').focus();
+    // Reseta para o próximo produto
+    prodNameInput.value = '';
+    prodQtyInput.value = '1';
+    prodPriceInput.value = '';
+    discountValueInput.value = '';
+    promoToggle.checked = false;
+    togglePromoUI(false);
+    closeAutocomplete();
+    prodNameInput.focus();
   }
 
   function toggleItemPromo(id) {
@@ -623,7 +1031,10 @@
     let discount = 0;
 
     if (item.promoActive && item.discountValue > 0) {
-      if (item.discountType === 'percent') {
+      if (item.discountType === 'promoPrice') {
+        const unitDiff = Math.max(0, item.price - item.discountValue);
+        discount = Math.min(unitDiff * item.qty, gross);
+      } else if (item.discountType === 'percent') {
         discount = gross * (Math.min(item.discountValue, 100) / 100);
       } else {
         discount = Math.min(item.discountValue * item.qty, gross);
@@ -654,12 +1065,17 @@
 
         let promoBadge = '';
         if (item.discountValue > 0) {
-          const label = item.discountType === 'percent'
-            ? `${item.discountValue}% OFF`
-            : `-${formatBRL(item.discountValue)}/un`;
+          let label = '';
+          if (item.discountType === 'promoPrice') {
+            label = `Promo ${formatBRL(item.discountValue)}/un`;
+          } else if (item.discountType === 'percent') {
+            label = `${item.discountValue}% OFF`;
+          } else {
+            label = `-${formatBRL(item.discountValue)}/un`;
+          }
 
           promoBadge = item.promoActive
-            ? `<span class="badge-promo" onclick="toggleItemPromo(${item.id})" style="cursor:pointer" title="Clique para desligar promoção">${label} (ON)</span>`
+            ? `<span class="badge-promo" onclick="toggleItemPromo(${item.id})" title="Clique para desligar promoção">${label} (ON)</span>`
             : `<span class="badge-promo-off" onclick="toggleItemPromo(${item.id})" title="Clique para ativar promoção">${label} (OFF)</span>`;
         }
 
@@ -752,7 +1168,8 @@
     window.open(url, '_blank');
   }
 
-  // Inicializa na tela
+  // Inicializa telas
+  renderCatalog();
   saveAndRender();
 </script>
 
