@@ -398,7 +398,7 @@ body {
 
 .plan-old-price {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #9ca3af;
   text-decoration: line-through;
   font-weight: 600;
@@ -435,13 +435,13 @@ body {
 
 .auth-section-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1.1fr;
+  grid-template-columns: 1.15fr 1fr;
   gap: 18px;
   align-items: start;
   margin-bottom: 32px;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 860px) {
   .auth-section-grid { grid-template-columns: 1fr; }
 }
 
@@ -484,10 +484,20 @@ body {
   gap: 10px;
 }
 
+.paid-plans-subgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .paid-plans-subgrid { grid-template-columns: 1fr; }
+}
+
 .plan-card {
   border: 2px solid var(--border);
   border-radius: 10px;
-  padding: 13px 14px;
+  padding: 12px 13px;
   cursor: pointer;
   background: #fff;
   transition: all 0.15s;
@@ -513,30 +523,60 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .plan-price {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: var(--primary);
   margin-top: 3px;
 }
 
 .trial-card .plan-price { color: #15803d; }
-.plan-desc { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+.plan-desc { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
 
 .plan-tag {
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   background: #fef3c7;
   color: #b45309;
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 99px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .trial-card .plan-tag { background: #16a34a; color: #fff; }
+
+/* Grid de preços no painel Admin */
+.admin-plans-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 600px) {
+  .admin-plans-pricing-grid { grid-template-columns: 1fr; }
+}
+
+.admin-plan-price-box {
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.admin-plan-box-title {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #111827;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
 
 .reviews-grid {
   display: grid;
